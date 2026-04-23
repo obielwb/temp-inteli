@@ -1,212 +1,211 @@
-1. Matriz de avaliação de valor – Oceano Azul (Peso 2,5)
-Nesta seção, o grupo deverá construir uma Matriz de Avaliação de Valor
-considerando a solução que está propondo para o projeto.
-O objetivo aqui é mostrar como a solução do grupo se diferencia de alternativas
-concorrentes ou da prática atual do mercado. No contexto do projeto, a
-comparação pode ser feita, por exemplo, entre: a prática tradicional de definição
-de limites, uma solução mais simples baseada em regras fixas, e a solução
-proposta pelo grupo.
-O que o grupo deve fazer?
+# Entendimento do Negócio
+## Projeto de Otimização de Limites de Crédito — Banco Pan / BTG Pactual
 
-Definir 8 atributos relevantes para o cliente e/ou para o parceiro. Esses atributos
-precisam fazer sentido para o problema do Banco Pan e para a solução que o grupo
-está desenvolvendo.
-Exemplos de atributos que podem ser considerados: precisão na definição do
-limite, controle de risco, retorno esperado, rapidez da decisão, escalabilidade,
-transparência da lógica de decisão, personalização por perfil de cliente, facilidade
-de implementação, governança da decisão, aderência à capacidade de pagamento
-Etc.
-Depois, o grupo deve analisar esses atributos a partir das quatro ações da lógica
-do Oceano Azul:
-Reduzir
-Quais atributos podem ser reduzidos em relação às práticas tradicionais ou
-concorrentes?
-Exemplo no contexto do projeto: subjetividade da decisão; excesso de concessão
-de limite; exposição desnecessária ao risco; retrabalho analítico Etc.
-Eliminar
-Quais práticas ou características podem ser eliminadas sem reduzir valor?
-Exemplo: decisões excessivamente empíricas; concessão padronizada sem
-segmentação; critérios pouco explicáveis ou pouco consistentes Etc.
-Aumentar
-Quais atributos podem ser elevados acima do padrão atual?
-Exemplo: assertividade da oferta; adequação do limite ao perfil do cliente; controle
-do risco da carteira; uso de dados na decisão Etc.
-Criar
-Quais atributos a solução cria e que não são entregues adequadamente hoje?
-Exemplo: lógica estruturada de otimização; balanceamento simultâneo entre risco
-e retorno; explicitação das restrições de negócio; visão integrada entre atratividade
-do produto e saúde da carteira Etc.
-Critérios detalhados de notas:
-▪ explicação de quem está sendo comparado
-▪ definição dos 8 atributos
-▪ justificativa das notas atribuídas
-▪ explicação de como a solução do grupo gera diferenciação
+---
 
-Erros a evitar
-▪ usar atributos genéricos demais, como “qualidade” ou “eficiência”, sem
-explicar;
-▪ confundir atributo do cliente com característica técnica sem relação com
-valor percebido;
-▪ preencher a matriz sem justificar as escolhas;
-▪ descrever o conceito de Oceano Azul sem aplicá-lo ao projeto.
+## 1. Matriz de Avaliação de Valor — Oceano Azul
 
-2. Matriz de risco (Peso 2,5)
-Nesta seção, o grupo deverá construir uma Matriz de Risco da solução
-proposta.
-O projeto do Banco Pan envolve uma decisão crítica de negócio, com impactos
-em risco de inadimplência, retorno esperado, critérios de elegibilidade,
-governança de dados e implementação da solução.
-O que o grupo deve fazer?
-Listar pelo menos 10 riscos relacionados ao projeto e distribuí-los na matriz
-conforme: probabilidade de ocorrência e impacto no projeto ou no negócio.
-Como pensar os riscos?
-Os riscos devem estar relacionados à solução do grupo. Eles podem ser:
-técnicos; operacionais; de negócio; de dados; de implementação; de
-governança; de interpretação econômica.
-Exemplos de riscos que (podem) fazer sentido nesse projeto. Reflitam!!!
-▪ concessão de limites excessivamente altos para clientes arriscados
-▪ concessão de limites muito baixos, reduzindo atratividade do produto
-▪ formulação da função objetivo sem aderência ao negócio
-▪ uso inadequado das variáveis disponíveis
-▪ simplificações que prejudicam a interpretação econômica
-▪ descumprimento de restrições de risco da carteira
-▪ dificuldade de implementação prática no ambiente do parceiro
-▪ baixa explicabilidade da solução
-▪ inconsistências entre risco físico e risco financeiro
-▪ dependência excessiva de premissas não justificadas
-▪ Etc.
+### 1.1 Contexto da Comparação
 
-Para cada risco, o grupo deve informar: descrição do risco; causa provável
-impacto esperado; probabilidade; posição na matriz e justificativa da
-classificação.
+> *[Descrever as três alternativas comparadas: (1) prática tradicional empírica do banco, (2) solução baseada em regras fixas/segmentação simples, (3) solução do grupo — modelo de otimização linear individualizado.]*
 
-Critérios detalhados de notas:
-apresentação dos 10 riscos
-explicação dos critérios usados para classificar impacto e probabilidade
-justificativa do posicionamento de cada risco
-análise dos riscos mais críticos
+### 1.2 Atributos Avaliados
 
-Erros a evitar
-▪ listar riscos genéricos como “o projeto pode dar errado”
-▪ citar riscos sem relação com a solução do grupo
-▪ não justificar a posição do risco na matriz
-▪ confundir risco do projeto com limitação natural do problema
+| # | Atributo | Descrição no contexto do projeto |
+|---|----------|----------------------------------|
+| 1 | Precisão na definição do limite | ... |
+| 2 | Controle de risco de inadimplência | ... |
+| 3 | Retorno esperado da carteira | ... |
+| 4 | Aderência à capacidade de pagamento | ... |
+| 5 | Escalabilidade da decisão | ... |
+| 6 | Transparência/explicabilidade | ... |
+| 7 | Personalização por perfil de cliente | ... |
+| 8 | Governança e auditabilidade | ... |
 
-3. Canvas da Proposta de Valor (Peso 2,5)
-Nesta seção, o grupo deverá construir o Canvas de Proposta de Valor
-considerando a solução proposta para o projeto.
-O foco aqui é mostrar qual problema relevante a solução resolve, para quem ela
-gera valor, e por que ela é útil no contexto do Banco Pan.
-Segundo o TAPI, o banco precisa melhorar a definição de limites pré-aprovados,
-equilibrando atratividade, risco de inadimplência e retorno esperado. A solução
-será utilizada em conjunto por áreas como Data Science e estratégia de crédito.
-O que o grupo deve fazer?
-Identificar com clareza:
-Segmento de cliente
-Neste projeto, o “cliente” pode ser analisado em dois níveis:
-• cliente direto da solução: times internos do banco que utilizarão o modelo,
-como crédito, estratégia e Data Science
-• cliente final impactado: correntistas elegíveis à concessão de cartão
-O grupo deve deixar claro qual nível está analisando e, idealmente, reconhecer
-os dois.
-Dores
+> *[Justificar a escolha de cada atributo e sua relevância para o Banco Pan.]*
 
-Quais problemas a situação atual gera?
-Exemplos:
-• dificuldade em equilibrar risco e rentabilidade
-• decisões pouco padronizadas ou pouco escaláveis
-• possibilidade de ofertar limites inadequados ao perfil do cliente
-• aumento de inadimplência ou perda de atratividade da oferta
-• baixa precisão na definição do limite ideal
-Ganhos
-Quais benefícios a solução pode gerar?
-Exemplos:
-• maior aderência entre limite e capacidade de pagamento
-• melhor balanceamento entre retorno e risco
-• maior racionalidade e consistência na decisão
-• melhoria da eficiência da política de crédito
-• apoio à inclusão financeira responsável
-Produtos e serviços
-O que exatamente o grupo está propondo?
-Exemplo:
-• um modelo de otimização linear que define limites pré-aprovados por
-cliente ou cluster, respeitando restrições de risco e negócio
-Aliviadores de dor
-Como a solução reduz ou elimina os problemas identificados?
-Criadores de ganho
-Como a solução gera benefícios concretos e relevantes?
+### 1.3 Gráfico da Matriz de Valor
 
-Critérios detalhados de notas:
-• definição do cliente ou usuário da solução
-• identificação clara das dores
+> *[Inserir aqui o gráfico de curva de valor comparando as três alternativas nos 8 atributos — escala de 0 a 5.]*
 
-• identificação clara dos ganhos
-• explicação de como a solução atua sobre dores e ganhos
-• coerência entre problema, solução e valor entregue
-Erros a evitar
-• tratar o canvas como texto genérico de empreendedorismo. Lembre-se de
-colocar a figura;
-• não delimitar quem é o cliente;
-• listar dores e ganhos sem conectá-los ao projeto;
-• descrever apenas a ferramenta técnica, sem explicar o valor gerado.
+### 1.4 As Quatro Ações do Oceano Azul
 
-4. Análise Financeira do Projeto (Peso 2,5)
-Nesta seção, o grupo deverá apresentar uma análise financeira preliminar da
-solução proposta, considerando um horizonte de 1 ano.
-O mais importante aqui é mostrar lógica econômica, coerência de premissas e
-capacidade de estimar o ROI (Return on Investment) da proposta.
+#### Eliminar
+> *[Quais práticas da abordagem tradicional a solução elimina? Ex: decisões excessivamente empíricas, concessão padronizada sem segmentação.]*
 
-O que o grupo deve fazer?
-Apresentar:
-• quanto o parceiro precisaria investir para implementar a solução
-• quais custos estariam associados ao projeto
-• quais receitas, ganhos ou economias poderiam ser projetados
-• cálculo do ROI
+- ...
+- ...
 
-Atenção importante!
-O TAPI não apresenta um orçamento fechado do parceiro para essa
-implementação. Portanto, o grupo deverá trabalhar com premissas justificadas,
-e não com números inventados aleatoriamente. Quando uma estimativa for
-assumida, isso deve ser explicitado no texto.
+#### Reduzir
+> *[Quais atributos são reduzidos em relação às práticas atuais? Ex: subjetividade da decisão, exposição desnecessária ao risco.]*
 
-Como estruturar a análise:
-Investimento inicial
+- ...
+- ...
 
-Exemplos de itens que podem ser considerados:
-• desenvolvimento da solução
-• testes e validação
-• integração com sistemas
-• tempo de equipe técnica
-• governança e segurança de dados
-• implantação assistida
-Custos operacionais anuais
-Exemplos:
-• manutenção do modelo
-• monitoramento
-• ajustes periódicos
-• infraestrutura computacional
-• suporte analítico
-Benefícios econômicos estimados
-Exemplos:
-• aumento do retorno esperado da carteira
-• redução de perdas associadas à inadimplência
-• melhora na eficiência da concessão
-• melhor alocação dos limites ofertados
-• aumento de conversão com melhor adequação da oferta
-Cálculo do ROI
-O grupo deve apresentar a fórmula utilizada e mostrar o cálculo.
-De forma simplificada:
-ROI = (benefício líquido / investimento) x 100
-ou, se preferirem:
-ROI = [(ganhos estimados – custos do projeto) / investimento total] x 100
-O que precisa aparecer no texto
+#### Aumentar
+> *[Quais atributos são elevados acima do padrão? Ex: assertividade da oferta, uso de dados na decisão.]*
 
-• premissas claramente declaradas
-• separação entre investimento, custo e benefício
-• cálculo do ROI
-• interpretação do resultado
-Erros a evitar
-• apresentar números sem explicar de onde vieram
-• confundir receita com economia
-• fazer conta sem premissas
-• produzir uma análise apenas descritiva, sem cálculo.
+- ...
+- ...
+
+#### Criar
+> *[Quais atributos a solução cria e que não existem hoje? Ex: balanceamento simultâneo entre risco e retorno, visão integrada de inadimplência física e financeira.]*
+
+- ...
+- ...
+
+### 1.5 Justificativa da Diferenciação
+> *[Explicar como, em conjunto, as quatro ações geram uma proposta de valor diferenciada no contexto específico do projeto.]*
+
+---
+
+## 2. Matriz de Risco
+
+### 2.1 Critérios de Classificação
+
+> *[Explicar a escala usada para probabilidade (ex: baixa / média / alta) e impacto (ex: baixo / médio / alto / crítico), e como o grupo decidiu posicionar cada risco.]*
+
+### 2.2 Riscos Identificados
+
+| # | Risco | Causa Provável | Impacto Esperado | Probabilidade | Posição na Matriz |
+|---|-------|----------------|-----------------|---------------|-------------------|
+| R01 | Concessão de limites excessivamente altos para clientes arriscados | ... | ... | ... | Alto impacto / Alta prob. |
+| R02 | Concessão de limites muito baixos, reduzindo atratividade | ... | ... | ... | ... |
+| R03 | Função objetivo mal formulada, sem aderência ao negócio | ... | ... | ... | ... |
+| R04 | Uso inadequado ou mal interpretado das variáveis disponíveis | ... | ... | ... | ... |
+| R05 | Simplificações que prejudicam a interpretação econômica | ... | ... | ... | ... |
+| R06 | Descumprimento das restrições de inadimplência física e financeira | ... | ... | ... | ... |
+| R07 | Dificuldade de implementação no ambiente Python do parceiro | ... | ... | ... | ... |
+| R08 | Baixa explicabilidade da solução para stakeholders de negócio | ... | ... | ... | ... |
+| R09 | Inconsistências entre inadimplência física e financeira na carteira | ... | ... | ... | ... |
+| R10 | Dependência excessiva de premissas não validadas com o parceiro | ... | ... | ... | ... |
+
+### 2.3 Visualização da Matriz
+
+> *[Inserir aqui o diagrama/tabela da matriz de risco com os riscos posicionados por quadrante.]*
+
+```
+                    IMPACTO
+                Baixo  |  Médio  |  Alto  | Crítico
+           -----+-------+---------+--------+---------
+Alta       |    |       |         |        |
+           -----+-------+---------+--------+---------
+Média      |    |       |         |        |
+PROBABILI- -----+-------+---------+--------+---------
+DADE Baixa |    |       |         |        |
+           -----+-------+---------+--------+---------
+```
+
+### 2.4 Análise dos Riscos Críticos
+> *[Discutir os 2–3 riscos de maior criticidade e as ações de mitigação propostas pelo grupo.]*
+
+---
+
+## 3. Canvas da Proposta de Valor
+
+### 3.1 Segmento de Cliente
+
+#### Cliente Direto (usuário da solução)
+> *[Times internos: Data Science e estratégia/políticas de crédito do Banco Pan.]*
+
+#### Cliente Final (impactado pela solução)
+> *[Correntistas elegíveis à concessão de cartão de crédito.]*
+
+### 3.2 Perfil do Cliente
+
+#### Tarefas do Cliente *(Customer Jobs)*
+> *[O que os times internos precisam fazer? Ex: definir limites pré-aprovados de forma sistemática, apresentar decisões auditáveis para liderança.]*
+
+- ...
+- ...
+
+#### Dores *(Pains)*
+> *[Problemas gerados pela situação atual. Ex: dificuldade em equilibrar risco e rentabilidade; decisões pouco escaláveis; possibilidade de limites inadequados ao perfil; aumento de inadimplência ou perda de atratividade.]*
+
+- ...
+- ...
+
+#### Ganhos *(Gains)*
+> *[Benefícios desejados. Ex: maior aderência entre limite e capacidade de pagamento; melhor balanceamento risco-retorno; maior consistência na decisão.]*
+
+- ...
+- ...
+
+### 3.3 Mapa de Valor da Solução
+
+#### Produtos e Serviços
+> *[Descrever objetivamente o que está sendo entregue: modelo de otimização linear em Python que define limites pré-aprovados por cliente ou cluster, respeitando restrições de inadimplência física, financeira e capacidade de pagamento.]*
+
+#### Aliviadores de Dor *(Pain Relievers)*
+> *[Como a solução elimina ou reduz cada dor identificada acima.]*
+
+- ...
+- ...
+
+#### Criadores de Ganho *(Gain Creators)*
+> *[Como a solução gera os benefícios identificados acima.]*
+
+- ...
+- ...
+
+### 3.4 Figura do Canvas
+
+> *[Inserir aqui a figura do Value Proposition Canvas preenchida.]*
+
+---
+
+## 4. Análise Financeira do Projeto
+
+> **Nota metodológica:** O TAPI não apresenta orçamento fechado para implementação. Todos os valores a seguir são estimativas baseadas em premissas explícitas, referenciais de mercado para projetos de Data Science bancário e benchmarks públicos disponíveis.
+
+### 4.1 Investimento Inicial
+
+| Item | Premissa Adotada | Valor Estimado (R$) |
+|------|-----------------|---------------------|
+| Desenvolvimento da solução (horas/equipe técnica) | ... | ... |
+| Testes, validação e ajustes com o parceiro | ... | ... |
+| Integração com sistemas internos (motor de crédito) | ... | ... |
+| Governança, segurança de dados e compliance | ... | ... |
+| Implantação assistida e documentação técnica | ... | ... |
+| **Total Investimento Inicial** | | **R$ ...** |
+
+### 4.2 Custos Operacionais Anuais
+
+| Item | Premissa Adotada | Valor Anual Estimado (R$) |
+|------|-----------------|--------------------------|
+| Manutenção e monitoramento do modelo | ... | ... |
+| Ajustes periódicos de parâmetros/restrições | ... | ... |
+| Infraestrutura computacional | ... | ... |
+| Suporte analítico do time de Data Science | ... | ... |
+| **Total Custo Operacional Anual** | | **R$ ...** |
+
+### 4.3 Benefícios Econômicos Estimados (1 ano)
+
+| Fonte de Benefício | Premissa Adotada | Valor Estimado (R$) |
+|--------------------|-----------------|---------------------|
+| Redução de perdas por inadimplência (melhora na seleção de limites) | ... | ... |
+| Aumento do retorno esperado da carteira (interchange otimizado) | ... | ... |
+| Ganho de eficiência na concessão (redução de retrabalho analítico) | ... | ... |
+| Melhora na conversão por oferta mais adequada ao perfil | ... | ... |
+| **Total Benefícios Estimados** | | **R$ ...** |
+
+### 4.4 Cálculo do ROI
+
+```
+Benefício Líquido = Total Benefícios – (Investimento Inicial + Custo Operacional Anual)
+                  = R$ ... – (R$ ... + R$ ...)
+                  = R$ ...
+
+ROI = (Benefício Líquido / Investimento Total) × 100
+    = (R$ ... / R$ ...) × 100
+    = ...%
+```
+
+### 4.5 Interpretação do Resultado
+
+> *[Interpretar o ROI calculado: o que ele significa para o Banco Pan? Em quanto tempo o investimento se paga? Quais premissas têm maior impacto no resultado e merecem validação com o parceiro?]*
+
+---
+
+*Documento elaborado no contexto do projeto acadêmico do Inteli — Sprint 1.*
+*Informações restritas conforme termos do TAPI. Não publicar fora do ambiente acadêmico.*
