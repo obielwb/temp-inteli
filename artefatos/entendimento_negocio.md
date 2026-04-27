@@ -174,6 +174,7 @@ As premissas abaixo combinam dados extraídos diretamente das bases fornecidas p
 | P8 | Taxa de recuperação sobre saldo inadimplente | 30% | Estimativa — benchmark mercado de crédito não consignado |
 | P9 | Cobertura do modelo no ano 1 | 10% da carteira elegível = 250.000 clientes | Estimativa — ano 1 inclui desenvolvimento, testes e entrada em produção apenas no 2º semestre |
 | P10 | Custo-hora profissional técnico sênior | R$ 180/hora | Estimativa — mercado brasileiro de Data Science bancário (CLT + encargos) |
+| P11 | Crescimento no volume transacionado da base ativa coberta pelo modelo | 3% | Estimativa conservadora — efeito esperado da melhor adequação de limites ao perfil de risco; alinhado com literatura de credit limit optimization (ex.: estudos McKinsey e BCB sobre impacto de limites personalizados no engajamento) |
 
 > **Nota sobre P9:** Diferentemente de um sistema já em produção, o primeiro ano contempla os meses de desenvolvimento, validação e homologação. A solução entra efetivamente em operação apenas na segunda metade do ano, justificando uma cobertura inicial conservadora de 10% da base elegível (~250.000 clientes).
 
@@ -231,7 +232,7 @@ Economia (redução de perda): R$ 15.015.000 – R$ 14.614.600 = R$ 400.400
 
 #### Benefício 2 — Aumento de receita via interchange *(receita incremental)*
 
-Com limites mais adequados ao perfil de cada cliente, espera-se que clientes bem calibrados transacionem mais. Adota-se **crescimento de 3%** no volume transacionado da base ativa coberta.
+Com limites mais adequados ao perfil de cada cliente, espera-se que clientes bem calibrados transacionem mais. Adota-se **crescimento de 3%** no volume transacionado da base ativa coberta(**P11**).
 
 ```
 Clientes ativos: 250.000 × 87,7% (P4) = 219.250 clientes
