@@ -185,12 +185,12 @@ Valor que o Banco Pan precisaria desembolsar para colocar a solução em produç
 
 | Item | Detalhamento | Valor (R$) |
 |------|-------------|-----------|
-| Desenvolvimento do modelo | 3 profissionais × 200h × R$ 180/h (P10) | R$ 108.000 |
+| Desenvolvimento do modelo | 4 profissionais × 200h × R$ 180/h (P10) | R$ 144.000 |
 | Integração com sistemas internos | Esforço de TI para conexão ao motor de crédito e APIs internas | R$ 150.000 |
-| Testes e validação | 1 profissional × 120h × R$ 180/h + infraestrutura de testes | R$ 50.000 |
+| Testes e validação | 2 profissionais × 120h × R$ 180/h + infraestrutura de testes | R$ 93.200 |
 | Governança e segurança de dados | Compliance LGPD, controles internos, horas jurídicas | R$ 20.000 |
 | Documentação e transferência de conhecimento | 1 profissional × 40h × R$ 180/h | R$ 7.200 |
-| **Total Investimento Inicial** | | **R$ 335.200** |
+| **Total Investimento Inicial** | | **R$ 414.400** |
 
 ---
 
@@ -273,25 +273,25 @@ Benefício Líquido:            R$ 596.476
 
 ```
 ROI = (Benefício Líquido / Investimento Inicial) × 100
-    = (R$ 596.476 / R$ 335.200) × 100
-    ≈ 177,9%
+    = (R$ 596.476 / R$ 414.400) × 100
+    ≈ 143,9%
 
 Payback = Investimento Inicial / (Benefício Líquido / 12 meses)
-        = R$ 335.200 / (R$ 596.476 / 12)
-        ≈ 6,7 meses
+        = R$ 414.400 / (R$ 596.476 / 12)
+        ≈ 8,3 meses
 ```
 
 ---
 
 ### 4.7 Interpretação do Resultado
 
-O ROI de **~178%** indica que o projeto é financeiramente viável: o ganho gerado no primeiro ano supera o investimento inicial em quase duas vezes, com **payback em torno de 7 meses**. Esse resultado é obtido mesmo com uma cobertura conservadora de apenas 10% da carteira elegível.
+O ROI de **~144%** indica que o projeto é financeiramente viável: o ganho gerado no primeiro ano supera o investimento inicial em mais de uma vez, com **payback em torno de 8 meses**. Esse resultado é obtido mesmo com uma cobertura conservadora de apenas 10% da carteira elegível.
 
 O **benefício dominante é a redução de perdas por inadimplência** (~55% do total incremental), calculado com base na taxa de default real das safras M1 e M3 (média de 7,5%). O segundo benefício, receita de interchange (~45%), reflete o efeito da melhor adequação dos limites sobre o volume transacionado pelos clientes ativos.
 
 Vale destacar que o **potencial da solução cresce substancialmente nos anos seguintes**: com o investimento inicial já amortizado e a cobertura expandida para 100% da base elegível (~2,5M clientes), os benefícios incrementais escalam proporcionalmente enquanto o custo anual permanece fixo em ~R$ 128.800, tornando o projeto ainda mais atrativo a partir do segundo ano.
 
 **Sensibilidades relevantes:**
-- Se a cobertura do ano 1 atingir 15% da carteira (375.000 clientes), o ROI sobe para ~240%.
-- Se a melhora de inadimplência for de apenas 0,1 p.p., o ROI cai para ~120%, ainda positivo e com payback dentro do ano.
-- Se o crescimento de interchange for de 1% em vez de 3%, o ROI cai para ~130%, mantendo a viabilidade do projeto.
+- Se a cobertura do ano 1 atingir 15% da carteira (375.000 clientes), o ROI sobe para ~195%.
+- Se a melhora de inadimplência for de apenas 0,1 p.p., o ROI cai para ~96%, ainda positivo e com payback dentro do ano.
+- Se o crescimento de interchange for de 1% em vez de 3%, o ROI cai para ~96%, mantendo a viabilidade do projeto.
