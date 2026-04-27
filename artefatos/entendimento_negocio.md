@@ -63,41 +63,68 @@
 
 ### 2.1 Critérios de Classificação
 
-> *[Explicar a escala usada para probabilidade (ex: baixa / média / alta) e impacto (ex: baixo / médio / alto / crítico), e como o grupo decidiu posicionar cada risco.]*
+Para posicionar cada risco na matriz, o grupo utilizou dois eixos de avaliação:
+
+**Probabilidade** — mede a chance de o risco se concretizar ao longo do projeto, considerando o contexto técnico e o escopo da solução:
+
+| Nível | Descrição |
+|-------|-----------|
+| Muito Provável | O evento tende a ocorrer na maioria dos cenários |
+| Provável | Há mais chance de ocorrer do que de não ocorrer |
+| Possível | Pode ocorrer em alguns cenários, especialmente se não houver atenção ao ponto |
+| Improvável | Pouco provável, mas não pode ser descartado |
+| Muito Improvável | Dificilmente ocorrerá dado o contexto atual do projeto |
+
+**Impacto** — mede a gravidade das consequências para o modelo, para o resultado financeiro ou para a operação do banco caso o risco se concretize:
+
+| Nível | Descrição |
+|-------|-----------|
+| Severo | Compromete diretamente o resultado financeiro do banco ou invalida a solução |
+| Significante | Prejudica de forma relevante a qualidade ou a aplicabilidade da solução |
+| Moderado | Reduz a confiança na solução ou sua utilidade prática, mas não a invalida |
+| Pouco | Efeito limitado, contornável sem grandes esforços |
+| Insignificante | Impacto negligenciável no resultado final |
+
+O posicionamento de cada risco foi decidido com base na análise do escopo do projeto, das restrições do TAPI e das características da base de dados fornecida pelo Banco Pan. Riscos de maior probabilidade e impacto foram tratados como prioritários na análise crítica.
+
+---
 
 ### 2.2 Riscos Identificados
 
 | # | Risco | Causa Provável | Impacto Esperado | Probabilidade | Posição na Matriz |
 |---|-------|----------------|-----------------|---------------|-------------------|
-| R01 | Concessão de limites excessivamente altos para clientes arriscados | ... | ... | ... | Alto impacto / Alta prob. |
-| R02 | Concessão de limites muito baixos, reduzindo atratividade | ... | ... | ... | ... |
-| R03 | Função objetivo mal formulada, sem aderência ao negócio | ... | ... | ... | ... |
-| R04 | Uso inadequado ou mal interpretado das variáveis disponíveis | ... | ... | ... | ... |
-| R05 | Simplificações que prejudicam a interpretação econômica | ... | ... | ... | ... |
-| R06 | Descumprimento das restrições de inadimplência física e financeira | ... | ... | ... | ... |
-| R07 | Dificuldade de implementação no ambiente Python do parceiro | ... | ... | ... | ... |
-| R08 | Baixa explicabilidade da solução para stakeholders de negócio | ... | ... | ... | ... |
-| R09 | Inconsistências entre inadimplência física e financeira na carteira | ... | ... | ... | ... |
-| R10 | Dependência excessiva de premissas não validadas com o parceiro | ... | ... | ... | ... |
+| R01 | Concessão de limites altos para clientes com alto risco de inadimplência | Sem a restrição de alavancagem individual, o solver pode encontrar soluções aparentemente rentáveis na agregação que alocam crédito alto demais para clientes com PD elevado | Piora da inadimplência financeira da carteira, comprometendo a saúde financeira do banco e invalidando a solução perante o parceiro | Possível | Alta criticidade — Possível x Severo |
+| R02 | Concessão de limites excessivamente baixos, reduzindo a atratividade do produto | Restrições de risco mal calibradas podem fazer o solver priorizar a redução de inadimplência em detrimento do retorno esperado, tornando a oferta pouco atraente | Redução da taxa de conversão do produto e queda no retorno financeiro gerado pela carteira | Possível | Alta criticidade — Possível x Severo |
+| R03 | Formulação da função objetivo sem aderência ao negócio | Traduzir a lógica de rentabilidade do produto para uma expressão linear não é trivial, com risco de omitir componentes como receita de interchange ou perda esperada, ou de ponderá-los incorretamente | O modelo passaria a otimizar algo que não reflete o retorno financeiro real, invalidando os resultados perante o parceiro | Provável | Alta criticidade — Provável x Severo |
+| R04 | Uso inadequado ou mal interpretado das variáveis disponíveis | Com mais de 15 variáveis na base, é natural priorizar as mais óbvias — renda e PD — sem explorar campos como `delta_capacidade_pagamento` ou `score_credito_cross` | Enfraquecimento das restrições do modelo e comprometimento da qualidade dos limites sugeridos para perfis específicos | Provável | Alta criticidade — Provável x Severo |
+| R05 | Dependência excessiva de premissas não justificadas economicamente | Para manter o problema linear, simplificações são inevitáveis, mas há risco de tratá-las como neutras sem avaliar o quanto cada uma afeta os resultados | Redução da credibilidade da solução perante o parceiro, que não consegue avaliar a validade dos resultados sem conhecer as hipóteses adotadas | Provável | Criticidade moderada — Provável x Moderado |
+| R06 | Descumprimento das restrições de inadimplência física e financeira da carteira | As métricas de inadimplência física (média simples do PD) e financeira (média ponderada pelo limite) possuem lógicas distintas e podem ser confundidas ou ter uma delas omitida | Violação direta da política de crédito do banco, invalidando a solução mesmo que o modelo funcione tecnicamente | Possível | Alta criticidade — Possível x Severo |
+| R07 | Dificuldade de integração da solução com o ambiente do parceiro | Desenvolver sem considerar o ambiente de produção do banco pode resultar no uso de bibliotecas ou versões de Python indisponíveis na infraestrutura interna | A solução teria valor acadêmico, mas perderia aplicabilidade prática, inviabilizando a integração ao motor de crédito do banco | Possível | Criticidade moderada — Possível x Moderado |
+| R08 | Clusters insuficientemente discriminativos na abordagem clusterizada | Usar variáveis pouco relevantes ou criar grupos em quantidade insuficiente pode agrupar clientes com perfis de risco muito distintos | O limite definido para um cluster não seria adequado para nenhum cliente individualmente, diluindo o principal valor da abordagem | Improvável | Criticidade moderada — Improvável x Significante |
+| R09 | Ausência de validação comparativa com os limites praticados atualmente pelo banco | O foco no desenvolvimento do modelo pode fazer com que a etapa de comparação com o campo `limite_ofertado` seja deixada para o final ou esquecida | Sem essa comparação, o parceiro não tem argumento concreto para adotar a solução em produção | Provável | Alta criticidade — Provável x Severo |
+| R10 | Exposição de dados sigilosos fora do ambiente seguro | É comum versionar todos os arquivos do projeto sem configurar o `.gitignore` para excluir as bases de dados fornecidas pelo parceiro | Consequências contratuais e acadêmicas sérias para o grupo por violação do termo de confidencialidade do TAPI | Possível | Alta criticidade — Possível x Severo |
+
+---
 
 ### 2.3 Visualização da Matriz
 
-> *[Inserir aqui o diagrama/tabela da matriz de risco com os riscos posicionados por quadrante.]*
-
-```
-                    IMPACTO
-                Baixo  |  Médio  |  Alto  | Crítico
-           -----+-------+---------+--------+---------
-Alta       |    |       |         |        |
-           -----+-------+---------+--------+---------
-Média      |    |       |         |        |
-PROBABILI- -----+-------+---------+--------+---------
-DADE Baixa |    |       |         |        |
-           -----+-------+---------+--------+---------
-```
+---
 
 ### 2.4 Análise dos Riscos Críticos
-> *[Discutir os 2–3 riscos de maior criticidade e as ações de mitigação propostas pelo grupo.]*
+
+Os riscos de maior criticidade identificados na matriz são R03, R04 e R09, todos classificados como **Provável x Severo**, e R01, R02, R06 e R10, classificados como **Possível x Severo**. Entre todos, três merecem atenção especial pelo potencial de comprometer estruturalmente a solução:
+
+**R03 — Formulação da função objetivo sem aderência ao negócio**
+
+Este é o risco mais central do projeto. A função objetivo é o coração do modelo de otimização — se ela não representar corretamente a rentabilidade esperada pelo banco, todo o processo de otimização estará maximizando a métrica errada. O risco é especialmente alto porque a formulação da FO não tem uma resposta única: envolve decisões sobre quais componentes incluir (receita de interchange, perda esperada por inadimplência, propensão à conversão) e como ponderá-los de forma linear. A mitigação passa por validar a formulação diretamente com o parceiro antes da implementação, garantindo que os componentes escolhidos reflitam como o banco de fato avalia a rentabilidade de um cliente.
+
+**R04 — Uso inadequado ou mal interpretado das variáveis disponíveis**
+
+A base de dados disponibilizada conta com mais de 15 variáveis, várias delas com impacto direto nas restrições do modelo — como `delta_capacidade_pagamento`, `score_credito_cross` e `flag_filtros`. Ignorar esses campos por parecerem menos óbvios pode empobrecer significativamente as restrições e levar o modelo a sugerir limites inadequados para perfis específicos. A mitigação exige uma análise exploratória completa da base antes de qualquer modelagem, com avaliação criteriosa da relevância de cada variável.
+
+**R06 — Descumprimento das restrições de inadimplência física e financeira**
+
+O banco monitora o risco da carteira por duas métricas distintas que precisam ser respeitadas simultaneamente: a inadimplência física (média simples da probabilidade de default dos clientes ofertados) e a inadimplência financeira (média ponderada dessa probabilidade pelo limite concedido). Confundir as duas ou implementar apenas uma delas resultaria em uma solução que viola a política de crédito do banco, mesmo que o modelo funcione tecnicamente. Por se tratar de uma distinção sutil, o risco de erro é real. A mitigação envolve esclarecer as definições com o parceiro e testar cada restrição separadamente antes de rodar a otimização completa.
 
 ---
 
