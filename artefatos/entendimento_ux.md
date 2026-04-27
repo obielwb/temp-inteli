@@ -94,6 +94,7 @@
 | US02 | Ana Júlia | Como cientista de dados, eu quero definir parâmetros de restrição de risco no modelo, para garantir que a inadimplência financeira não ultrapasse os níveis permitidos. | Necessidade: Limitar perfis arriscados conforme a política interna. | Segurança e tranquilidade ao conceder limites, evitando perdas financeiras acima do esperado. |
 | US03 | Ana Júlia | Como cientista de dados, eu quero testar rapidamente diferentes cenários de política de crédito, para validar o impacto de novas variáveis antes da implementação real. | Dor: Dificuldade em testar rapidamente diferentes cenários. | Agilidade e embasamento estatístico para propor mudanças estratégicas ao negócio. |
 | US04 | Ana Júlia | Como cientista de dados, eu quero que os limites sugeridos sejam agrupados em faixas (discretizados), para facilitar a comunicação com o cliente e a operação. | Necessidade: Definir limites discretizados para facilitar a comunicação. | Facilidade na implementação operacional e clareza na oferta do produto para o cliente final. |
+| US05 | Ana Júlia | Como cientista de dados, eu quero que o output do modelo seja exportado em Python, em formato compatível com o motor de crédito interno, para viabilizar a integração sem retrabalho. | Necessidade: output em Python integrável ao motor interno. | Redução de tempo de implementação e eliminação de retrabalho técnico. |
 
 ### Descrição das User Stories
 
@@ -119,8 +120,8 @@
 
 ### Critérios de aceite
 
-- O sistema deve barrar sugestões de aumento de limite caso a projeção de risco exceda o parâmetro.
-- Notificação visual se a política configurada for matematicamente impossível de atingir.
+- O sistema deve barrar sugestões caso a inadimplência física projetada supere a atual da carteira.
+- O sistema deve barrar sugestões caso a inadimplência financeira projetada supere a atual da carteira.
 
 #### Por que é INVEST
 
@@ -150,7 +151,7 @@
 
 ### Critérios de aceite
 
-- O sistema deve arredondar os valores para múltiplos pré-definidos (ex: múltiplos de 100 ou 500).
+- O sistema deve arredondar os valores para múltiplos pré-definidos (múltiplos de 50, mínimo de 200).
 - O arredondamento deve sempre respeitar a trava de segurança da US02 (nunca arredondar para cima se violar o risco).
 
 #### Por que é INVEST
@@ -159,51 +160,75 @@
 - Valuable: Atende à Necessidade de facilitar a comunicação com o cliente.
 - Estimable: É uma lógica matemática simples de implementação rápida.
 
+### US05: Exportação do Output em Python para Integração ao Motor de Crédito
+
+**Descrição:** O modelo deve gerar um output estruturado em Python, com os limites sugeridos por cliente, em formato diretamente consumível pelo motor de crédito interno do banco, sem necessidade de conversões ou adaptações manuais.
+
+#### Critérios de aceite
+
+- O sistema deve exportar os resultados como um objeto Python (ex: DataFrame ou dicionário) contendo o identificador do cliente (token) e o limite sugerido.
+- O formato de saída deve seguir o padrão de campos já utilizado pelo motor interno (a confirmar com o time de TI do banco).
+- A execução do modelo deve ser acionável via script Python, sem dependência de interfaces gráficas.
+- O output deve incluir apenas clientes com flag_filtros compatível com concessão, respeitando os filtros de elegibilidade.
+
+#### Por que é INVEST
+
+- Independent: É uma camada de exportação separada do cálculo, ou seja, não interfere na lógica de otimização.
+- Valuable: Sem essa entrega, o modelo não sai do ambiente acadêmico e não gera valor real para o banco.
+- Estimable: Trata-se de uma etapa de formatação e serialização, de escopo técnico bem delimitado.
+- Testable: Verificado se o script roda de ponta a ponta e se o output é consumido corretamente pelo motor interno em ambiente de homologação.
+
 
 ## 4. Jornada do Usuário
 
-A Jornada do Usuário a seguir busca representar, de forma estruturada, a experiência das Personas ao lidar com o problema atual e com a solução proposta. Assim como na seção de Personas, a jornada será apresentada visualmente e complementada por detalhamento textual.
+&emsp; A Jornada do Usuário a seguir busca representar, de forma estruturada, a experiência da Persona ao lidar com o problema atual e com a solução proposta. Assim como na seção de Personas, a jornada é apresentada visualmente e complementada por detalhamento textual.
 
-### 6.1 Jornada 1
+### 4.1 Jornada 1 - Ana Júlia Ferreira
 
 ![Jornada 1](/assets/jornada_ana.png)
 
-**Nome da Persona:** [Inserir nome da persona relacionada]
+#### 4.1.1 Contexto de entrada
 
-#### 6.1.4 Etapas da jornada
+&emsp; Ana Júlia inicia sua jornada diante da necessidade de definir limites pré-aprovados de cartão de crédito para uma base de milhares de clientes correntistas. O processo atual é empírico e manual, exigindo que ela equilibre variáveis de risco, capacidade de pagamento e retorno financeiro sem uma formulação matemática formal. Essa ausência de sistematização gera insegurança técnica e dificulta a justificativa das decisões para líderes executivos e o time de políticas de crédito.
 
-[Descrever em que contexto a Persona inicia sua jornada e qual necessidade, dificuldade ou objetivo a coloca nesse fluxo.]
+#### 4.1.2 Etapas da jornada
 
-- **Etapa 1:** [Nome da etapa]
-- **Etapa 2:** [Nome da etapa]
-- **Etapa 3:** [Nome da etapa]
-- **Etapa 4:** [Nome da etapa]
-- **Etapa 5:** [Nome da etapa]
+- **Fase 01 — Coleta e preparação:** Consolidação dos dados históricos e perfis dos clientes elegíveis ao cartão de crédito.
+- **Fase 02 — Parametrizar modelo:** Definição das travas de inadimplência, metas de produção e objetivo de retorno financeiro na ferramenta.
+- **Fase 03 — Execução e simulação:** Processamento do modelo e teste de diferentes cenários de política de crédito.
+- **Fase 04 — Validação e ajuste:** Comparação entre os limites sugeridos e os anteriormente concedidos, avaliando rentabilidade esperada e inadimplência projetada.
+- **Fase 05 — Implementação:** Exportação do output em Python e publicação dos limites na esteira de concessão de crédito.
 
-#### 6.1.5 Ações realizadas pela Persona
-- [Ação 1]
-- [Ação 2]
-- [Ação 3]
-- [Ação 4]
+#### 4.1.3 Ações realizadas pela Persona
 
-#### 6.1.6 Objetivos da Persona em cada etapa
-- [Objetivo 1]
-- [Objetivo 2]
-- [Objetivo 3]
+- Reunir e consolidar os dados dos clientes elegíveis, incluindo score interno, capacidade de pagamento e variáveis de risco.
+- Inserir na ferramenta os parâmetros de restrição de inadimplência (física e financeira) e a função objetivo de maximização de retorno.
+- Executar simulações de cenários alternativos para antecipar impactos de variações na política de crédito.
+- Validar os limites discretizados sugeridos junto ao time de políticas de crédito antes da publicação.
 
-#### 6.1.7 Dores ou dificuldades ao longo da jornada
-- [Dor 1]
-- [Dor 2]
-- [Dor 3]
+#### 4.1.4 Objetivos da Persona em cada etapa
 
-#### 6.1.8 Oportunidades para a solução
-- [Oportunidade 1]
-- [Oportunidade 2]
-- [Oportunidade 3]
+- Garantir que os dados de entrada estejam completos e confiáveis para alimentar o modelo.
+- Configurar o modelo de forma que os limites sugeridos maximizem o retorno sem ultrapassar as travas de risco definidas pela instituição.
+- Obter sugestões de limites matematicamente fundamentadas, em múltiplos de R$ 50 e com mínimo de R$ 200, prontas para aprovação.
+- Demonstrar para líderes executivos que os limites sugeridos superam em rentabilidade os limites anteriormente concedidos.
 
-#### 6.1.9 Resultado esperado
-[Explicar qual resultado positivo a Persona deveria alcançar ao final da jornada com apoio da solução.]
+#### 4.1.5 Dores ou dificuldades ao longo da jornada
 
+- Dificuldade em consolidar manualmente dados de milhares de clientes com variáveis de naturezas distintas.
+- Insegurança ao configurar parâmetros de risco sem saber se as restrições definidas são matematicamente viáveis.
+- Receio de que os limites sugeridos pelo modelo não resistam ao escrutínio técnico dos líderes executivos.
+- Ausência de formulação matemática formal no processo atual, tornando as decisões difíceis de auditar e escalar.
+
+#### 4.1.6 Oportunidades para a solução
+
+- Integração automatizada dos dados na Fase 01, eliminando a consolidação manual e reduzindo erros de entrada.
+- Notificação ao usuário caso os parâmetros configurados na Fase 02 sejam matematicamente inviáveis, evitando retrabalho.
+- Exportação automática dos resultados em Python para integração direta ao motor de crédito interno, eliminando retrabalho na Fase 05.
+
+#### 4.1.7 Resultado esperado
+
+&emsp; Ao concluir a jornada com apoio da solução, Ana Júlia é capaz de definir limites de crédito individualizados de forma sistemática, auditável e alinhada às metas financeiras do banco. A decisão, antes empírica, passa a ser fundamentada em otimização matemática, com rentabilidade esperada superior à carteira atual e inadimplência mantida dentro dos níveis de controle. O output gerado em Python permite integração direta ao motor de crédito, reduzindo o tempo entre a análise e a publicação dos limites na esteira de concessão.
 
 ### 6.2 Jornada 2
 
@@ -249,6 +274,6 @@ A Jornada do Usuário a seguir busca representar, de forma estruturada, a experi
 
 ## 7. Considerações finais
 
-A construção deste artefato permitiu organizar uma visão inicial sobre os usuários mais relevantes da solução, suas dores, necessidades e expectativas em relação ao problema tratado pelo projeto. A partir das Personas, das User Stories e da Jornada do Usuário, o grupo estabelece uma base mais consistente para orientar o desenvolvimento da solução com foco em valor, aderência ao contexto real e alinhamento com os objetivos do projeto.
+&emsp; A construção deste artefato permitiu organizar uma visão inicial sobre os usuários mais relevantes da solução, suas dores, necessidades e expectativas em relação ao problema tratado pelo projeto. A partir das Personas, das User Stories e da Jornada do Usuário, o grupo estabelece uma base mais consistente para orientar o desenvolvimento da solução com foco em valor, aderência ao contexto real e alinhamento com os objetivos do projeto.
 
 Esse entendimento poderá ser refinado ao longo das próximas sprints, especialmente após novas validações com o parceiro e aprofundamento do conhecimento sobre o processo atual.
