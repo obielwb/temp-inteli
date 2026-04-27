@@ -10,7 +10,7 @@
 
 &emsp; As Personas a seguir representam os perfis de usuários mais relevantes para a solução proposta. Sua construção busca sintetizar características funcionais, dores, necessidades e objetivos relacionados ao problema do projeto.
 
-### 2.1 Persona 1 - Ana Júlia Ferreira
+### 2.1 Persona 1 - Ana Júlia Ferreira (persona secundária)
 ![Persona 1 - Ana Júlia](/assets/anajulia.png)
 
 #### Identificação
@@ -19,33 +19,30 @@
 **Área de atuação:** Desenvolvimento de soluções voltadas para concessão de crédito
 **Nível de experiência:** 6 anos no Banco Pan
 
-&emsp; Ana Júlia é uma especialista técnica com sólida trajetória no setor bancário, focada em otimizar a esteira de crédito. Ela é a peça-chave na tradução de dados complexos em estratégias de negócio. No contexto deste projeto, ela representa o usuário que opera diretamente as ferramentas de análise e modelagem, sendo fundamental para garantir que a solução técnica esteja alinhada às metas financeiras de rentabilidade e segurança da instituição.
+&emsp; Ana Júlia é a responsável por desenvolver e manter os algoritmos de propensão e risco que alimentam as decisões do banco. Ela possui um perfil técnico profundo, mas sente o desgaste do fluxo atual de trabalho. Como persona secundária, seu papel no projeto é garantir que o motor de cálculo (backend) seja escalável, correto conforme limites pré-estabelecidos e que a lógica de otimização integrada ao dashboard seja matematicamente válida.
 
-&emsp; Ela atua em um ambiente de alta responsabilidade, onde lida diariamente com milhares de perfis de clientes e variáveis críticas. Sua principal missão é decidir o limite de crédito ideal para cada indivíduo, equilibrando a atratividade do produto com o risco de inadimplência. Ana Júlia transita entre a análise de dados técnica e a necessidade de comunicar decisões claras para a área de negócios, enfrentando o desafio de abandonar métodos empíricos em favor de modelos matemáticos mais precisos.
+&emsp; Ela atua em colaboração direta com o time de Política de Crédito, mas sofre com interrupções frequentes para realizar ajustes manuais ou "rodar o código de novo" apenas para testar variações de limites solicitadas pelo negócio. Ela busca automatizar essa entrega de valor para que possa focar em melhorias estruturais nos modelos, em vez de atuar como um "executor de scripts" para demandas pontuais de simulação.
 
 #### Objetivos principais
 
-- Substituir práticas empíricas e manuais por decisões fundamentadas em otimização matemática.
-- Maximizar o retorno financeiro da carteira de cartões através da definição estratégica de limites.
-- Manter a inadimplência física e financeira dentro dos níveis de controle atuais.
+- Provisionar modelos preditivos robustos via API para alimentar o dashboard de política de crédito.
+- Eliminar o ciclo de retrabalho manual causado por solicitações constantes de novos cenários de limite.
+- Garantir a integridade estatística e técnica dos resultados, mesmo quando os analistas de crédito alteram fatores no frontend.
 
 #### Principais dores
 
-- Receio de oferecer limites excessivamente baixos que possam frustrar o cliente e reduzir a competitividade do produto.
-- Insegurança ao conceder limites altos para perfis que podem representar risco de crédito.
-- Dificuldade operacional em equilibrar manualmente variáveis para uma base de milhares de clientes.
-- Lentidão ou falta de ferramentas para testar e validar diferentes cenários de forma rápida e eficiente.
+- Precisa parar o desenvolvimento de novos modelos para rodar manualmente variações de políticas de crédito para terceiros.
+- Explicar repetidamente por que certos limites foram gerados, devido à falta de uma interface de visualização para o usuário final.
 
 #### Necessidades principais
 
-- Definir limites de crédito discretizados para simplificar a comunicação e a implementação comercial.
-- Garantir alavancagem para clientes de melhor perfil, aumentando a fidelização e o uso do crédito.
-- Implementar mecanismos que limitem perfis arriscados conforme as políticas internas de risco.
-- Ferramentas que automatizem o equilíbrio de variáveis complexas em larga escala.
+- Uma arquitetura de backend que permita ao modelo rodar de forma assíncrona ou sob demanda via dashboard.
+- Padronização dos inputs que o analista de crédito pode alterar, evitando que o modelo "quebre" com parâmetros inválidos.
+- Documentação clara da lógica de otimização para reduzir a necessidade de suporte técnico constante.
 
 #### Como a solução ajuda essa Persona
 
-&emsp; A solução proposta atua diretamente no cerne do trabalho de Ana Júlia ao oferecer um motor de otimização matemática que elimina o "tentativa e erro". Com a ferramenta, ela ganha agilidade para simular múltiplos cenários de concessão em segundos, garantindo que os limites sugeridos sejam matematicamente ideais para o lucro, sem ultrapassar as barreiras de risco. Isso reduz sua carga de trabalho manual, aumenta a confiança nas decisões tomadas e permite que ela foque em análises estratégicas de alto nível, em vez de ajustes variáveis repetitivos.
+&emsp; Para Ana Júlia, a solução é um ganhador de produtividade. Ao fornecer um dashboard onde a persona de crédito tem autonomia, a Ana Júlia elimina a necessidade de uma troca constante de e-mails e reuniões de alinhamento técnico. Ela ganha liberdade para focar na evolução do modelo, sabendo que a aplicação das regras de negócio e a validação de coerência dos limites estão agora nas mãos de quem realmente detém o conhecimento de mercado, de forma automatizada e segura.
 
 ### 2.2 Persona 2
 
@@ -90,48 +87,33 @@
 
 | ID | Persona | User Story | Dor/Necessidade relacionada | Valor gerado para o usuário |
 |----|---------|------------|-----------------------------|-----------------------------|
-| US01 | Ana Júlia | Como cientista de dados, eu quero que o sistema utilize modelos de otimização matemática para sugerir limites de crédito, para substituir as práticas empíricas e maximizar o retorno financeiro da carteira. | Dor: Dificuldade em equilibrar manualmente variáveis para milhares de clientes. | Maior precisão técnica na tomada de decisão e maximização da rentabilidade da carteira. |
-| US02 | Ana Júlia | Como cientista de dados, eu quero definir parâmetros de restrição de risco no modelo, para garantir que a inadimplência financeira não ultrapasse os níveis permitidos. | Necessidade: Limitar perfis arriscados conforme a política interna. | Segurança e tranquilidade ao conceder limites, evitando perdas financeiras acima do esperado. |
-| US03 | Ana Júlia | Como cientista de dados, eu quero testar rapidamente diferentes cenários de política de crédito, para validar o impacto de novas variáveis antes da implementação real. | Dor: Dificuldade em testar rapidamente diferentes cenários. | Agilidade e embasamento estatístico para propor mudanças estratégicas ao negócio. |
-| US04 | Ana Júlia | Como cientista de dados, eu quero que os limites sugeridos sejam agrupados em faixas (discretizados), para facilitar a comunicação com o cliente e a operação. | Necessidade: Definir limites discretizados para facilitar a comunicação. | Facilidade na implementação operacional e clareza na oferta do produto para o cliente final. |
-| US05 | Ana Júlia | Como cientista de dados, eu quero que o output do modelo seja exportado em Python, em formato compatível com o motor de crédito interno, para viabilizar a integração sem retrabalho. | Necessidade: output em Python integrável ao motor interno. | Redução de tempo de implementação e eliminação de retrabalho técnico. |
+| US01 | Ana Júlia | Como cientista de dados, eu quero definir quais variáveis e faixas de valores o analista de crédito pode manipular no dashboard, para garantir a integridade estatística do modelo e evitar resultados incoerentes. | Necessidade: Garantir a robustez e a segurança matemática dos resultados gerados no front-end. | Redução de conversas extensas para explicar erros de processamento e maior confiança nos dados gerados. |
+| US02 | Ygor Schneider | Como analítica de política de crédito, eu quero testar rapidamente diferentes cenários de política de crédito, para validar o impacto de novas variáveis antes da implementação real. | Dor: Dificuldade em testar rapidamente diferentes cenários. | Agilidade e embasamento estatístico para propor mudanças estratégicas ao negócio. |
 
 ### Descrição das User Stories
 
-### US01: Otimização de Limites por Retorno Financeiro
+### US02: Padronização de Inputs de Simulação (Ana Júlia)
 
-**Descrição:** O sistema deve processar os dados históricos e perfis de clientes para sugerir limites de crédito que maximizem o lucro, saindo da lógica de "tentativa e erro" humana.
-
-#### Critérios de aceite
-
-- O sistema deve receber um conjunto de variáveis de entrada (score, renda, histórico).
-- O motor de cálculo deve utilizar uma função objetivo de maximização de retorno financeiro.
-- O output deve ser um valor de limite sugerido por CPF/ID.
-
-#### Por que é INVEST
-
--Independent: Foca apenas no cálculo central da solução.
--Valuable: Ataca o objetivo principal da persona de substituir o método empírico.
--Testable: Pode ser validado comparando o lucro projetado pelo sistema vs. lucro histórico.
-
-### US02: Parametrização de Travas de Inadimplência
-
-**Descrição:** Permite que a Ana Júlia configure "limites de segurança" (constraints) para que o modelo não seja agressivo demais na busca por lucro e acabe aumentando o risco de calote.
+**Descrição:** Como cientista de dados, eu quero definir quais variáveis e faixas de valores o analista de crédito pode manipular no dashboard, para garantir a integridade estatística do modelo e evitar resultados incoerentes.
 
 ### Critérios de aceite
 
-- O sistema deve barrar sugestões caso a inadimplência física projetada supere a atual da carteira.
-- O sistema deve barrar sugestões caso a inadimplência financeira projetada supere a atual da carteira.
+- O sistema deve restringir os inputs do frontend a campos pré-aprovados pela equipe de ciência de dados.
+- Caso um valor inserido possa causar um viés estatístico crítico, o sistema deve emitir um alerta técnico.
+- A documentação dos parâmetros deve estar disponível dentro da lógica do sistema.
 
 #### Por que é INVEST
 
-- Negotiable: Os parâmetros exatos de risco podem mudar conforme o ciclo econômico.
-- Small: Foca especificamente na restrição do modelo, não no modelo todo.
-- Valuable: Resolve a Dor de "medo de oferecer limites altos para perfis arriscados".
+- Independent: A API pode ser desenvolvida e testada em ambiente de backend isoladamente da interface visual do dashboard.
+- Negotiable: O formato exato dos dados de entrada e saída pode ser discutido entre o desenvolvedor front-end e a Ana Júlia.
+- Valuable: Elimina o "middleware humano", acabando com o retrabalho de rodar scripts manuais a cada pedido do time de crédito.
+- Estimable: O time de dados consegue prever o esforço com base na complexidade do modelo preditivo atual.
+- Small: Foca exclusivamente na camada de comunicação (exposição do modelo), não na criação de um modelo novo.
+- Testable: É possível validar a história através de testes de integração automatizados.
 
-### US03: Simulador de Cenários
+### US03: Simulador de Cenários (Ygor)
 
-**Descrição:** Um ambiente de testes onde a Ana Júlia pode mudar uma variável e ver o impacto em toda a base antes de publicar a decisão.
+**Descrição:** Um ambiente de testes onde o Ygor pode mudar uma variável e ver o impacto em toda a base antes de publicar a decisão.
 
 ### Critérios de aceite
 
@@ -145,43 +127,11 @@
 - Valuable: Resolve a Dor de "dificuldade em testar rapidamente diferentes cenários".
 - Testable: Verificado se a simulação reflete fielmente as mudanças nos parâmetros de entrada.
 
-### US04: Discretização de Limites (Faixas Comerciais)
-
-**Descrição:** Ajusta os valores brutos calculados pela matemática para valores "redondos" e amigáveis para o marketing e atendimento.
-
-### Critérios de aceite
-
-- O sistema deve arredondar os valores para múltiplos pré-definidos (múltiplos de 50, mínimo de 200).
-- O arredondamento deve sempre respeitar a trava de segurança da US02 (nunca arredondar para cima se violar o risco).
-
-#### Por que é INVEST
-
-- Independent: Pode ser uma camada de "pós-processamento" após o cálculo principal.
-- Valuable: Atende à Necessidade de facilitar a comunicação com o cliente.
-- Estimable: É uma lógica matemática simples de implementação rápida.
-
-### US05: Exportação do Output em Python para Integração ao Motor de Crédito
-
-**Descrição:** O modelo deve gerar um output estruturado em Python, com os limites sugeridos por cliente, em formato diretamente consumível pelo motor de crédito interno do banco, sem necessidade de conversões ou adaptações manuais.
-
-#### Critérios de aceite
-
-- O sistema deve exportar os resultados como um objeto Python (ex: DataFrame ou dicionário) contendo o identificador do cliente (token) e o limite sugerido.
-- O formato de saída deve seguir o padrão de campos já utilizado pelo motor interno (a confirmar com o time de TI do banco).
-- A execução do modelo deve ser acionável via script Python, sem dependência de interfaces gráficas.
-- O output deve incluir apenas clientes com flag_filtros compatível com concessão, respeitando os filtros de elegibilidade.
-
-#### Por que é INVEST
-
-- Independent: É uma camada de exportação separada do cálculo, ou seja, não interfere na lógica de otimização.
-- Valuable: Sem essa entrega, o modelo não sai do ambiente acadêmico e não gera valor real para o banco.
-- Estimable: Trata-se de uma etapa de formatação e serialização, de escopo técnico bem delimitado.
-- Testable: Verificado se o script roda de ponta a ponta e se o output é consumido corretamente pelo motor interno em ambiente de homologação.
-
-
 ## 4. Jornada do Usuário
 
 &emsp; A Jornada do Usuário a seguir busca representar, de forma estruturada, a experiência da Persona ao lidar com o problema atual e com a solução proposta. Assim como na seção de Personas, a jornada é apresentada visualmente e complementada por detalhamento textual.
+
+
 
 ### 4.1 Jornada 1 - Ana Júlia Ferreira
 
