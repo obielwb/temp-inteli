@@ -179,7 +179,7 @@ As premissas abaixo combinam dados extraídos diretamente das bases fornecidas p
 
 ---
 
-### 4.2 Passo 1 — Investimento Inicial
+### 4.2 Investimento Inicial
 
 Valor que o Banco Pan precisaria desembolsar para colocar a solução em produção.
 
@@ -194,7 +194,7 @@ Valor que o Banco Pan precisaria desembolsar para colocar a solução em produç
 
 ---
 
-### 4.3 Passo 2 — Custos Operacionais Anuais
+### 4.3 Custos Operacionais Anuais
 
 Custos para manter a solução funcionando ao longo do primeiro ano.
 
@@ -207,7 +207,7 @@ Custos para manter a solução funcionando ao longo do primeiro ano.
 
 ---
 
-### 4.4 Passo 3 — Receita Incremental Gerada pelo Projeto (1 ano)
+### 4.4 Receita Incremental Gerada pelo Projeto (1 ano)
 
 Seguindo a orientação de usar apenas o **aumento causado pela solução**, os benefícios são calculados sobre os 250.000 clientes cobertos no ano 1 (P9) e apresentados com o comparativo "antes vs. depois".
 
@@ -258,7 +258,7 @@ Receita incremental anual: R$ 11.154.072 – R$ 10.829.196 = R$ 324.876
 
 ---
 
-### 4.5 Passo 4 — Benefício Líquido
+### 4.5 Benefício Líquido
 
 ```
 Receita incremental total:    R$ 725.276
@@ -269,7 +269,7 @@ Benefício Líquido:            R$ 596.476
 
 ---
 
-### 4.6 Passo 5 — Cálculo do ROI
+### 4.6 Cálculo do ROI
 
 ```
 ROI = (Benefício Líquido / Investimento Inicial) × 100
