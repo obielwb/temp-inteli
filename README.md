@@ -1,18 +1,18 @@
 # Definição ótima de limites pré-aprovados de crédito
 
 <p align="center">
-<a href= "[https://www.inteli.edu.br/](https://www.inteli.edu.br/)"><img src="[URL_DA_LOGO_INTELI]" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
+<a href= "[https://www.inteli.edu.br/](https://www.inteli.edu.br/)"><img src="https://www.inteli.edu.br/wp-content/uploads/2024/06/logo-inteli-3-768x420-1.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
 </p>
 
 <p align="center">
-<a href= "[https://www.bancopan.com.br/](https://www.bancopan.com.br/)"><img src="[URL_DA_LOGO_EMPRESA]" alt="Banco Pan / BTG Pactual" border="0" width=40% height=40%></a>
+<a href= "[https://www.bancopan.com.br/](https://www.bancopan.com.br/)"><img src="https://cdn.cookielaw.org/logos/82b81c01-85cd-4ada-9c9d-656b3e5682dd/9be12e3b-5e10-436c-826d-d0dfc661f023/9c073e0c-345d-4dae-a9c4-b55a6c15e17f/banco-pan-logo-8.png" alt="Banco Pan / BTG Pactual" border="0" width=40% height=40%></a>
 </p>
 
 <br>
 
-# G03 - [Nome do Grupo]
+# G03 
 
-## 👨‍🎓 Integrantes:
+## Integrantes:
 
   - <a href="https://www.linkedin.com/in/bernardolaurindo/">Bernardo Laurindo Gonzaga</a>
   - <a href="https://www.linkedin.com/in/eduardo-jesus-/">Eduardo Jesus Tavares Sant'Anna</a>
@@ -22,7 +22,7 @@
   - <a href="https://www.linkedin.com/in/lucas-michel-pereira-1a338734b/">Lucas Michel Pereira</a>
   - <a href="https://www.linkedin.com/in/thulio-bacco-55a1172b4/">Thúlio Sallum Bacco Pinto</a>
 
-## 👩‍🏫 Professores:
+## Professores:
 
 ### Orientador
 
@@ -38,17 +38,17 @@
 * <a href="https://www.linkedin.com/in/rodolfo-goya-6ab187/">Rodolfo Riyoei Goya</a>
 
 
-## 📜 Descrição
+## Descrição
 
 <div align="justify">
 
-&emsp; Este projeto tem como objetivo desenvolver um modelo de otimização linear para a definição de limites pré-aprovados de cartão de crédito para clientes do Banco Pan. Atualmente, a concessão de limites é um desafio complexo que exige um equilíbrio entre a atratividade do produto, a capacidade de pagamento do cliente e o risco de inadimplência. <br><br>
+&emsp; Este projeto tem como objetivo desenvolver um modelo de otimização linear para a definição de limites pré-aprovados de cartão de crédito para clientes do Banco Pan. Atualmente, a concessão de limites é um desafio complexo que exige um equilíbrio entre a atratividade do produto, a capacidade de pagamento do cliente e o risco de inadimplência. <br>
 
 &emsp; A solução busca transformar a definição de limites em uma decisão científica e sistemática, utilizando técnicas de Pesquisa Operacional para maximizar o retorno esperado do banco. O modelo considera restrições de negócio, como a capacidade de pagamento do cliente e a inadimplência esperada, garantindo que a carteira de crédito se mantenha saudável e rentável. A entrega consiste em um software desenvolvido em Python, capaz de processar os dados fornecidos e sugerir limites ótimos, alinhados às metas estratégicas da instituição.
 
 </div>
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 g03/
@@ -61,7 +61,7 @@ g03/
 └── src/                # Código e script principal do projeto
 ```
 
-## 🔧 Instalação
+## Instalação
 
 ### Pré-requisitos
 
@@ -69,7 +69,7 @@ Para executar este projeto, você precisará ter instalado:
 
   - **Python 3.x**: [Link para download](https://www.python.org/)
   - **Git**: [Link para download](https://git-scm.com/)
-  - **Bibliotecas de Otimização**: (Ex: PuLP, Pyomo, ou Gurobi conforme a escolha da equipe)
+  - **Bibliotecas de Otimização**:
 
 ### Clonar o repositório
 
@@ -89,15 +89,15 @@ source venv/bin/activate  # No Windows: venv\Scripts\activate
 pip install [NOME_DAS_BIBLIOTECAS]
 ```
 
-## 🚀 Como rodar o projeto
+## Como rodar o projeto
 
-[Explique o passo a passo para rodar o modelo de otimização.]
 
-## 🗃 Histórico de lançamentos
 
-  * 0.1.0 - [DATA]
+## Histórico de lançamentos
+
+  * 0.1.0 - 29/04/2026
       * Sprint 1 - Definição do problema, análise exploratória dos dados e do contexto de industria e definição da função objetivo.
 
-## 📋 Licença/License
+## Licença/License
 
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="[https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1](https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1)"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="[https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1](https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1)"><p xmlns:cc="[http://creativecommons.org/ns#](http://creativecommons.org/ns#)" xmlns:dct="[http://purl.org/dc/terms/](http://purl.org/dc/terms/)"><a property="dct:title" rel="cc:attributionURL" href="[URL_DO_REPOSITORIO]">Definição ótima de limites pré-aprovados de crédito</a> by <a href="[https://www.inteli.edu.br/](https://www.inteli.edu.br/)">Inteli</a>, <a href="[LINK_LINKEDIN_ALUNO]">Nome do Aluno</a> ... is licensed under <a href="[http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1](http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1)" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="[https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1](https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1)"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="[https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1](https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1)"><p xmlns:cc="[http://creativecommons.org/ns#](http://creativecommons.org/ns#)" xmlns:dct="[http://purl.org/dc/terms/](http://purl.org/dc/terms/)"><a property="dct:title" rel="cc:attributionURL" href="https://git.inteli.edu.br/graduacao/2026-1b/t15/g03.git">Definição ótima de limites pré-aprovados de crédito</a> by <a href="[https://www.inteli.edu.br/](https://www.inteli.edu.br/)">Inteli</a>, <a href="https://www.linkedin.com/in/bernardolaurindo/">Bernardo Gonzaga</a>, <a href="https://www.linkedin.com/in/eduardo-jesus-/">Eduardo Jesus</a>, <a href="https://www.linkedin.com/in/gabriel-bartmanovicz/">Gabriel Bartmanovicz</a>, <a href="https://www.linkedin.com/in/kethlenmartins/">Kethlen Silva</a>, <a href="https://www.linkedin.com/in/livia-saboia-tavares/">Lívia Tavares</a>, <a href="https://www.linkedin.com/in/lucas-michel-pereira-1a338734b/">Lucas Pereira</a>, <a href="https://www.linkedin.com/in/thulio-bacco-55a1172b4/">Thúlio Pinto</a> is licensed under <a href="[http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1](http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1)" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
