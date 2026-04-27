@@ -59,9 +59,9 @@
 
 ---
 
-## 2. Matriz de Risco
+## 2. Matriz de Risco e Oportunidades
 
-### 2.1 Critérios de Classificação
+### 2.1 Critérios de Classificação — Riscos
 
 Para posicionar cada risco na matriz, o grupo utilizou dois eixos de avaliação:
 
@@ -108,6 +108,10 @@ O posicionamento de cada risco foi decidido com base na análise do escopo do pr
 
 ### 2.3 Visualização da Matriz
 
+A matriz abaixo apresenta os riscos (lado esquerdo — Ameaças) e as oportunidades (lado direito — Oportunidades) posicionados de forma independente, cada qual avaliado por seus próprios critérios de probabilidade e impacto. O espelhamento da escala de impacto reflete a simetria da análise: quanto mais à esquerda na ameaça, menor o impacto negativo; quanto mais à direita na oportunidade, menor o ganho potencial.
+
+*adicionar a imagem*
+
 ---
 
 ### 2.4 Análise dos Riscos Críticos
@@ -125,6 +129,67 @@ A base de dados disponibilizada conta com mais de 15 variáveis, várias delas c
 **R06 — Descumprimento das restrições de inadimplência física e financeira**
 
 O banco monitora o risco da carteira por duas métricas distintas que precisam ser respeitadas simultaneamente: a inadimplência física (média simples da probabilidade de default dos clientes ofertados) e a inadimplência financeira (média ponderada dessa probabilidade pelo limite concedido). Confundir as duas ou implementar apenas uma delas resultaria em uma solução que viola a política de crédito do banco, mesmo que o modelo funcione tecnicamente. Por se tratar de uma distinção sutil, o risco de erro é real. A mitigação envolve esclarecer as definições com o parceiro e testar cada restrição separadamente antes de rodar a otimização completa.
+
+---
+
+### 2.5 Critérios de Classificação — Oportunidades
+
+A matriz de oportunidades segue a mesma lógica estrutural da matriz de riscos, mas com interpretação invertida: enquanto os riscos mapeiam eventos negativos que o projeto precisa evitar ou mitigar, as oportunidades mapeiam resultados positivos que a solução pode gerar para o negócio e a operação do banco caso seja bem executada.
+
+Os dois eixos de avaliação são:
+
+**Probabilidade** — mede a chance de a oportunidade se concretizar, considerando as escolhas técnicas do modelo e o contexto do parceiro. A escala é a mesma utilizada para os riscos:
+
+| Nível | Descrição no contexto de oportunidades |
+|-------|----------------------------------------|
+| Muito Provável | A oportunidade tende a se realizar na maioria dos cenários de execução |
+| Provável | Há mais chance de se concretizar do que de não ocorrer, dado o escopo da solução |
+| Possível | Pode se realizar se o modelo for bem formulado e validado com o parceiro |
+| Improvável | Pouco provável dentro do escopo atual, mas realizável com esforço adicional |
+| Muito Improvável | Dificilmente se concretizará no horizonte do projeto |
+
+**Impacto** — mede o ganho gerado para o negócio ou para a operação do banco caso a oportunidade se concretize. A escala espelha a de riscos, mas com sinal positivo:
+
+| Nível | Descrição no contexto de oportunidades |
+|-------|----------------------------------------|
+| Severo | Gera impacto positivo expressivo e direto no resultado financeiro ou na operação do banco |
+| Significante | Melhora de forma relevante a qualidade da decisão de crédito ou a eficiência operacional |
+| Moderado | Traz ganho real, mas de alcance mais limitado ou de realização mais longa |
+| Pouco | Benefício marginal, com efeito reduzido no negócio |
+| Insignificante | Ganho negligenciável para o resultado final |
+
+Assim como nos riscos, oportunidades de maior probabilidade e impacto foram posicionadas nos quadrantes de maior destaque da matriz e priorizadas na análise. Cada oportunidade foi avaliada de forma independente dos riscos — a coincidência de posição entre um risco e uma oportunidade na matriz não implica relação entre eles, apenas reflete avaliações distintas sobre eventos de naturezas opostas.
+
+---
+
+### 2.6 Oportunidades Identificadas
+
+| # | Oportunidade | Condição para Realização | Benefício Esperado | Probabilidade | Posição na Matriz |
+|---|--------------|--------------------------|-------------------|---------------|-------------------|
+| O01 | Aumento da rentabilidade esperada da carteira de crédito | O modelo identificar clientes que hoje recebem limites subótimos em relação ao seu perfil de risco e capacidade de pagamento, ajustando-os para valores mais adequados | Geração de mais receita de interchange sem aumento proporcional da inadimplência, melhorando o resultado financeiro do produto | Provável | Alto potencial — Provável x Severo |
+| O02 | Redução da inadimplência financeira da carteira | A correta formulação das restrições de alavancagem redirecionar crédito de clientes com PD alto para perfis mais saudáveis, reduzindo a exposição financeira ao risco de default | Melhora da qualidade da carteira e redução das perdas esperadas pelo banco no produto de cartão | Possível | Alto potencial — Possível x Severo |
+| O03 | Transformação da concessão de crédito em processo sistemático e replicável | O modelo ser entregue em Python com formulação teórica documentada, permitindo integração ao motor de crédito e ajustes rápidos frente a mudanças de cenário | Substituição de uma decisão empírica por um processo auditável, escalável e passível de melhoria contínua | Provável | Potencial relevante — Provável x Significante |
+| O04 | Redução do risco de superendividamento dos clientes | As restrições de capacidade de pagamento individual impedirem concessões incompatíveis com o perfil financeiro de cada cliente | Melhora da qualidade da carteira no longo prazo e redução da exposição a inadimplência tardia, além de alinhamento com práticas responsáveis de crédito | Possível | Potencial moderado — Possível x Moderado |
+| O05 | Apoio à estratégia de inclusão financeira responsável do banco | O modelo ampliar o acesso ao crédito para perfis subatendidos que hoje recebem limites excessivamente conservadores, sem comprometer os indicadores de risco da carteira | Expansão da base de clientes ativos com cartão, alinhada à agenda de inclusão financeira do Banco Pan e ao seu posicionamento de mercado | Possível | Potencial relevante — Possível x Significante |
+| O06 | Geração de base estruturada para evolução futura do modelo | A formulação em otimização linear criar uma estrutura extensível, à qual novas variáveis podem ser incorporadas sem reformulação completa do problema | Aceleração de ciclos futuros de melhoria do modelo, reduzindo o esforço necessário para incorporar novas evidências de negócio | Provável | Potencial moderado — Provável x Moderado |
+
+---
+
+### 2.7 Análise das Oportunidades Prioritárias
+
+As oportunidades de maior potencial são O01 (**Provável x Severo**) e O02 (**Possível x Severo**), seguidas de O03 e O05 nos quadrantes de impacto Significante. As três a seguir merecem destaque pela relevância direta ao negócio do parceiro:
+
+**O01 — Aumento da rentabilidade esperada da carteira**
+
+Esta é a oportunidade de maior impacto potencial e a que mais diretamente justifica o projeto para o Banco Pan. A premissa é que a política atual de concessão de limites, por ser empírica, tende a subestimar o limite adequado para clientes de bom perfil — deixando receita de interchange na mesa. Um modelo de otimização bem calibrado pode identificar sistematicamente esses clientes e sugerir limites melhores ajustados ao risco individual, gerando mais retorno sem aumentar proporcionalmente a inadimplência. A realização dessa oportunidade depende diretamente da qualidade da formulação da função objetivo e da correta incorporação das variáveis disponíveis na base.
+
+**O02 — Redução da inadimplência financeira da carteira**
+
+Ao incorporar explicitamente as restrições de alavancagem por perfil de risco, o modelo pode redirecionar crédito de clientes com alta probabilidade de default para perfis mais saudáveis. O resultado seria uma carteira com melhor qualidade de risco — não apenas no percentual de inadimplência física, mas especialmente na inadimplência financeira, que pondera o risco pelo volume de crédito exposto. Essa oportunidade é classificada como Possível porque depende de calibragem cuidadosa das restrições, mas o impacto seria severo caso se concretize, afetando diretamente as perdas esperadas do banco.
+
+**O03 — Transformação da concessão em processo sistemático e replicável**
+
+Independentemente dos ganhos financeiros imediatos, a entrega de um modelo documentado, formulado teoricamente e implementado em Python representa um avanço estrutural para o banco. Hoje a decisão de limite é difícil de auditar, ajustar e escalar. Com a solução proposta, o banco passa a ter um processo que pode ser revisado, atualizado com novos dados e integrado ao motor de crédito existente. Essa oportunidade tende a se concretizar como consequência natural de uma boa execução do projeto, tornando-a a de maior probabilidade entre as identificadas.
 
 ---
 
