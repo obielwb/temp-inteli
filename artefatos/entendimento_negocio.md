@@ -232,7 +232,7 @@ Economia (redução de perda): R$ 15.015.000 – R$ 14.614.600 = R$ 400.400
 
 #### Benefício 2 — Aumento de receita via interchange *(receita incremental)*
 
-Com limites mais adequados ao perfil de cada cliente, espera-se que clientes bem calibrados transacionem mais. Adota-se **crescimento de 3%** no volume transacionado da base ativa coberta(**P11**).
+Com limites mais adequados ao perfil de cada cliente, espera-se que clientes bem calibrados transacionem mais. Adota-se **crescimento de 3%** no volume transacionado da base ativa coberta(P11).
 
 ```
 Clientes ativos: 250.000 × 87,7% (P4) = 219.250 clientes
