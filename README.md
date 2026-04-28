@@ -1,93 +1,103 @@
-# G03
+# Definição ótima de limites pré-aprovados de crédito
+
+<p align="center">
+<a href= "[https://www.inteli.edu.br/](https://www.inteli.edu.br/)"><img src="https://www.inteli.edu.br/wp-content/uploads/2024/06/logo-inteli-3-768x420-1.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=10% height=10%></a>
+</p>
+
+<p align="center">
+<a href= "[https://www.bancopan.com.br/](https://www.bancopan.com.br/)"><img src="https://cdn.cookielaw.org/logos/82b81c01-85cd-4ada-9c9d-656b3e5682dd/9be12e3b-5e10-436c-826d-d0dfc661f023/9c073e0c-345d-4dae-a9c4-b55a6c15e17f/banco-pan-logo-8.png" alt="Banco Pan / BTG Pactual" border="0" width=10% height=10%></a>
+</p>
+
+<br>
+
+# G03 
+
+## Integrantes:
+
+  - <a href="https://www.linkedin.com/in/bernardolaurindo/">Bernardo Laurindo Gonzaga</a>
+  - <a href="https://www.linkedin.com/in/eduardo-jesus-/">Eduardo Jesus Tavares Sant'Anna</a>
+  - <a href="https://www.linkedin.com/in/gabriel-bartmanovicz/">Gabriel Willian Bartmanovicz</a>
+  - <a href="https://www.linkedin.com/in/kethlenmartins/">Kethlen Martins da Silva</a>
+  - <a href="https://www.linkedin.com/in/livia-saboia-tavares/">Lívia Sabóia Tavares</a>
+  - <a href="https://www.linkedin.com/in/lucas-michel-pereira-1a338734b/">Lucas Michel Pereira</a>
+  - <a href="https://www.linkedin.com/in/thulio-bacco-55a1172b4/">Thúlio Sallum Bacco Pinto</a>
+
+## Professores:
+
+### Orientador
+
+  * <a href="https://www.linkedin.com/in/tmsasaki/">Tomaz Mikio Sasaki</a>
+
+### Instrutores
+
+* <a href="https://www.linkedin.com/in/bruna-mayer/">Bruna Mayer Costa</a>
+* <a href="https://www.linkedin.com/in/fillipe-resina-b2211a22/">Fillipe Manoel Xavier Resina</a>
+* <a href="https://www.linkedin.com/in/laizaribeiro/">Laíza Ribeiro Silva</a> 
+* <a href="https://www.linkedin.com/in/cristinagramani/">Maria Cristina Nogueira Gramani</a> 
+* <a href="https://www.linkedin.com/in/natalia-k-37a62052/">Natalia Varela da Rocha Kloeckner</a>
+* <a href="https://www.linkedin.com/in/rodolfo-goya-6ab187/">Rodolfo Riyoei Goya</a>
 
 
+## Descrição
 
-## Getting started
+<div align="justify">
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+&emsp; Este projeto tem como objetivo desenvolver um modelo de otimização linear para a definição de limites pré-aprovados de cartão de crédito para clientes do Banco Pan. Atualmente, a concessão de limites é um desafio complexo que exige um equilíbrio entre a atratividade do produto, a capacidade de pagamento do cliente e o risco de inadimplência. <br>
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+&emsp; A solução busca transformar a definição de limites em uma decisão científica e sistemática, utilizando técnicas de Pesquisa Operacional para maximizar o retorno esperado do banco. O modelo considera restrições de negócio, como a capacidade de pagamento do cliente e a inadimplência esperada, garantindo que a carteira de crédito se mantenha saudável e rentável. A entrega consiste em um software desenvolvido em Python, capaz de processar os dados fornecidos e sugerir limites ótimos, alinhados às metas estratégicas da instituição.
 
-## Add your files
+</div>
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Estrutura do Projeto
 
 ```
-cd existing_repo
-git remote add origin https://git.inteli.edu.br/graduacao/2026-1b/t15/g03.git
-git branch -M main
-git push -uf origin main
+g03/
+├── README.md
+├── artefatos/          # Resultados finais, modelos exportados e relatórios
+├── assets/             # Logos, imagens e arquivos de estilo
+├── documentos/         # Documentação administrativa e geral do projeto assim como técnica e teórica
+├── notebooks/          # Análises exploratórias e protótipos
+├── outros/             # Scripts utilitários, templates ou arquivos diversos
+└── src/                # Código e script principal do projeto
 ```
 
-## Integrate with your tools
+## Instalação
 
-- [ ] [Set up project integrations](https://git.inteli.edu.br/graduacao/2026-1b/t15/g03/-/settings/integrations)
+### Pré-requisitos
 
-## Collaborate with your team
+Para executar este projeto, você precisará ter instalado:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+  - **Python 3.x**: [Link para download](https://www.python.org/)
+  - **Git**: [Link para download](https://git-scm.com/)
+  - **Bibliotecas de Otimização**:
 
-## Test and Deploy
+### Clonar o repositório
 
-Use the built-in continuous integration in GitLab.
+```bash
+git clone https://git.inteli.edu.br/graduacao/2026-1b/t15/g03.git
+cd g03
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Instalação das dependências
 
-***
+```bash
+# Crie um ambiente virtual (recomendado)
+python -m venv venv
+source venv/bin/activate  # No Windows: venv\Scripts\activate
 
-# Editing this README
+# Instale as bibliotecas necessárias
+pip install [NOME_DAS_BIBLIOTECAS]
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Como rodar o projeto
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-## Name
-Choose a self-explaining name for your project.
+## Histórico de lançamentos
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+  * 0.1.0 - 29/04/2026
+      * Sprint 1 - Definição do problema, análise exploratória dos dados e do contexto de industria e definição da função objetivo.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Licença/License
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://git.inteli.edu.br/graduacao/2026-1b/t15/g03.git">Definição ótima de limites pré-aprovados de crédito</a> by <a href="https://www.inteli.edu.br/">Inteli</a>, <a href="https://www.linkedin.com/in/bernardolaurindo/">Bernardo Gonzaga</a>, <a href="https://www.linkedin.com/in/eduardo-jesus-/">Eduardo Jesus</a>, <a href="https://www.linkedin.com/in/gabriel-bartmanovicz/">Gabriel Bartmanovicz</a>, <a href="https://www.linkedin.com/in/kethlenmartins/">Kethlen Silva</a>, <a href="https://www.linkedin.com/in/livia-saboia-tavares/">Lívia Tavares</a>, <a href="https://www.linkedin.com/in/lucas-michel-pereira-1a338734b/">Lucas Pereira</a>, <a href="https://www.linkedin.com/in/thulio-bacco-55a1172b4/">Thúlio Pinto</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
