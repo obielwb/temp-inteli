@@ -83,7 +83,7 @@
 
 ## 3. User Stories
 
-&emsp; As User Stories abaixo foram elaboradas a partir das dores e necessidades mapeadas nas Personas. Todas seguem o formato “como [quem], eu quero [o que], para [por que]”, com o objetivo de traduzir necessidades reais dos usuários em ações claras, úteis e orientadas a valor. Além disso, as histórias foram revisadas com base nos princípios do INVEST, buscando garantir que sejam independentes, negociáveis, valiosas, estimáveis, pequenas o suficiente para refinamento e desenvolvimento, e testáveis em etapas futuras do projeto. Essa revisão contribui para aumentar a qualidade do artefato e fortalecer sua utilidade como base para definição funcional da solução.
+&emsp; As User Stories abaixo foram elaboradas a partir das dores e necessidades mapeadas nas Personas. Todas seguem o formato "como [quem], eu quero [o que], para [por que]", com o objetivo de traduzir necessidades reais dos usuários em ações claras, úteis e orientadas a valor. Além disso, as histórias foram revisadas com base nos princípios do INVEST, buscando garantir que sejam independentes, negociáveis, valiosas, estimáveis, pequenas o suficiente para refinamento e desenvolvimento, e testáveis em etapas futuras do projeto. Essa revisão contribui para aumentar a qualidade do artefato e fortalecer sua utilidade como base para definição funcional da solução.
 
 | ID | Persona | User Story | Dor/Necessidade relacionada | Valor gerado para o usuário |
 |----|---------|------------|-----------------------------|-----------------------------|
@@ -92,7 +92,7 @@
 
 ### Descrição das User Stories
 
-### US02: Padronização de Inputs de Simulação (Ana Júlia)
+### US01: Padronização de Inputs de Simulação (Ana Júlia)
 
 **Descrição:** Como cientista de dados, eu quero definir quais variáveis e faixas de valores o analista de crédito pode manipular no dashboard, para garantir a integridade estatística do modelo e evitar resultados incoerentes.
 
@@ -111,7 +111,7 @@
 - Small: Foca exclusivamente na camada de comunicação (exposição do modelo), não na criação de um modelo novo.
 - Testable: É possível validar a história através de testes de integração automatizados.
 
-### US03: Simulador de Cenários (Ygor)
+### US02: Simulador de Cenários (Ygor)
 
 **Descrição:** Um ambiente de testes onde o Ygor pode mudar uma variável e ver o impacto em toda a base antes de publicar a decisão.
 
@@ -129,56 +129,57 @@
 
 ## 4. Jornada do Usuário
 
-&emsp; A Jornada do Usuário a seguir busca representar, de forma estruturada, a experiência da Persona ao lidar com o problema atual e com a solução proposta. Assim como na seção de Personas, a jornada é apresentada visualmente e complementada por detalhamento textual.
+&emsp; A Jornada do Usuário a seguir busca representar, de forma estruturada, a experiência da Persona ao lidar com o problema atual e, depois com a solução proposta. Assim como na seção de Personas, a jornada é apresentada visualmente e complementada por detalhamento textual.
 
+&emsp; É importante ressaltar que as jornadas de usuários apresentadas não são a jornada do consumidor, em que há uma navegação de antes até depois da solução, mas sim a jornada de UX design, que primeiro mostra a experiência do usuário antes da solução e depois, em outra jornada, mostra a experiẽncia dele depois da solução. Essa diferenciação entre jornadas é essencial, pois foca em mostrar, comparativamente, como a usabilidade e o cotidiano das personas mudou depois de implementada a solução.
 
+### 4.1 Jornada 1 - Antes da solução
 
-### 4.1 Jornada 1 - Ana Júlia Ferreira
-
-![Jornada 1](/assets/jornada_ana.png)
+![Jornada 1](/assets/jornada_1.png)
 
 #### 4.1.1 Contexto de entrada
 
-&emsp; Ana Júlia inicia sua jornada diante da necessidade de definir limites pré-aprovados de cartão de crédito para uma base de milhares de clientes correntistas. O processo atual é empírico e manual, exigindo que ela equilibre variáveis de risco, capacidade de pagamento e retorno financeiro sem uma formulação matemática formal. Essa ausência de sistematização gera insegurança técnica e dificulta a justificativa das decisões para líderes executivos e o time de políticas de crédito.
+&emsp; Ygor precisa atualizar a política de limites de crédito para uma nova campanha de cartões. Ele possui as metas de negócio e o apetite ao risco definidos pela diretoria, mas não tem autonomia técnica para manipular o modelo preditivo que gera esses valores, dependendo inteiramente do time de Ciência de Dados para visualizar qualquer alteração.
 
 #### 4.1.2 Etapas da jornada
 
-- **Fase 01 — Coleta e preparação:** Consolidação dos dados históricos e perfis dos clientes elegíveis ao cartão de crédito.
-- **Fase 02 — Parametrizar modelo:** Definição das travas de inadimplência, metas de produção e objetivo de retorno financeiro na ferramenta.
-- **Fase 03 — Execução e simulação:** Processamento do modelo e teste de diferentes cenários de política de crédito.
-- **Fase 04 — Validação e ajuste:** Comparação entre os limites sugeridos e os anteriormente concedidos, avaliando rentabilidade esperada e inadimplência projetada.
-- **Fase 05 — Implementação:** Exportação do output em Python e publicação dos limites na esteira de concessão de crédito.
+1. Idealização: Definição dos novos parâmetros e variáveis de risco.
+2. Solicitação: Envio de briefing e pedido de simulação para o time de Dados (Ana Júlia).
+3. Espera e Processamento: Período de fila e execução manual do script pelo cientista de dados.
+4. Análise de Coerência: Recebimento de planilhas estáticas e verificação manual de casos amostrais.
+5. Reajuste (Loop de Retrabalho): Reuniões de alinhamento para corrigir distorções e solicitar novos cálculos.
 
 #### 4.1.3 Ações realizadas pela Persona
 
-- Reunir e consolidar os dados dos clientes elegíveis, incluindo score interno, capacidade de pagamento e variáveis de risco.
-- Inserir na ferramenta os parâmetros de restrição de inadimplência (física e financeira) e a função objetivo de maximização de retorno.
-- Executar simulações de cenários alternativos para antecipar impactos de variações na política de crédito.
-- Validar os limites discretizados sugeridos junto ao time de políticas de crédito antes da publicação.
+- Elaborar documentos de requisitos com as mudanças desejadas na política.
+- Comunicar-se via e-mail ou tickets para solicitar rodadas do modelo.
+- Validar manualmente centenas de linhas em planilhas para checar se o limite faz sentido para o perfil do cliente.
+- Justificar para os superiores o atraso na implementação devido ao tempo de resposta técnico.
 
 #### 4.1.4 Objetivos da Persona em cada etapa
 
-- Garantir que os dados de entrada estejam completos e confiáveis para alimentar o modelo.
-- Configurar o modelo de forma que os limites sugeridos maximizem o retorno sem ultrapassar as travas de risco definidas pela instituição.
-- Obter sugestões de limites matematicamente fundamentadas, em múltiplos de R$ 50 e com mínimo de R$ 200, prontas para aprovação.
-- Demonstrar para líderes executivos que os limites sugeridos superam em rentabilidade os limites anteriormente concedidos.
+1. Idealização: Alinhar a estratégia com as metas de rentabilidade do banco.
+2. Solicitação: Garantir que a cientista de dados entendeu a lógica de negócio proposta.
+3. Espera: Gerenciar o cronograma da campanha enquanto aguarda o processamento.
+4. Análise: Identificar rapidamente se o modelo gerou limites "absurdos" ou inseguros.
+5. Reajuste: Corrigir o modelo para que a política seja finalmente aplicável.
 
 #### 4.1.5 Dores ou dificuldades ao longo da jornada
 
-- Dificuldade em consolidar manualmente dados de milhares de clientes com variáveis de naturezas distintas.
-- Insegurança ao configurar parâmetros de risco sem saber se as restrições definidas são matematicamente viáveis.
-- Receio de que os limites sugeridos pelo modelo não resistam ao escrutínio técnico dos líderes executivos.
-- Ausência de formulação matemática formal no processo atual, tornando as decisões difíceis de auditar e escalar.
+- Gargalo de comunicação constante entre Crédito e Dados, que consome tempo e energia.
+- Falta de Autonomia: Sentimento de incapacidade por não poder testar uma hipótese simples ("e se eu mudar o peso do score?") sozinho.
+- Retrabalho: Descobrir que o limite é incoerente apenas após dias de processamento, tendo que reiniciar o ciclo.
+- Insegurança: Dificuldade em garantir o equilíbrio exato entre lucro e risco usando apenas amostras manuais de planilhas.
 
 #### 4.1.6 Oportunidades para a solução
 
-- Integração automatizada dos dados na Fase 01, eliminando a consolidação manual e reduzindo erros de entrada.
-- Notificação ao usuário caso os parâmetros configurados na Fase 02 sejam matematicamente inviáveis, evitando retrabalho.
-- Exportação automática dos resultados em Python para integração direta ao motor de crédito interno, eliminando retrabalho na Fase 05.
+- Descentralização do Modelo: Permitir que o modelo rode no backend, mas seja acionado pelo frontend.
+- Simulação em Tempo Real: Criar um ambiente onde o Ygor altere fatores e veja o resultado imediatamente.
+- Visualização de Impacto: Substituir planilhas por dashboards que mostrem a distribuição da carteira de forma macro e micro.
 
 #### 4.1.7 Resultado esperado
 
-&emsp; Ao concluir a jornada com apoio da solução, Ana Júlia é capaz de definir limites de crédito individualizados de forma sistemática, auditável e alinhada às metas financeiras do banco. A decisão, antes empírica, passa a ser fundamentada em otimização matemática, com rentabilidade esperada superior à carteira atual e inadimplência mantida dentro dos níveis de controle. O output gerado em Python permite integração direta ao motor de crédito, reduzindo o tempo entre a análise e a publicação dos limites na esteira de concessão.
+&emsp; Atualmente, o resultado é um processo lento (que pode levar semanas), desgastante para as equipes envolvidas e sujeito a erros de julgamento por falta de ferramentas de comparação dinâmica. A política final muitas vezes é uma "versão possível" dentro do prazo, e não a "versão otimizada" matematicamente.
 
 ### 6.2 Jornada 2
 
