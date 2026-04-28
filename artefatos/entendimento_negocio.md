@@ -154,29 +154,29 @@ DADE Baixa |    |       |         |        |
 
 ## 4. Análise Financeira do Projeto
 
-> **Nota metodológica:** O TAPI não apresenta orçamento fechado para esta implementação. Os valores a seguir combinam **dados extraídos diretamente das bases fornecidas pelo parceiro** (safras M1 e M3) com premissas de mercado explicitamente declaradas para os itens sem referência nos dados. Toda estimativa assumida está identificada como tal.
+> **Nota metodológica:** O TAPI não apresenta orçamento fechado para esta implementação. Os valores a seguir combinam **dados extraídos diretamente das bases fornecidas pelo parceiro** (safras M1, M2 e M3) com premissas de mercado explicitamente declaradas para os itens sem referência nos dados. Toda estimativa assumida está identificada como tal.
 
 ---
 
 ### 4.1 Premissas Gerais da Análise
 
-As premissas abaixo combinam dados extraídos diretamente das bases fornecidas pelo parceiro (safras M1 e M3) com estimativas de mercado para os itens sem referência nos dados. Cada premissa está identificada pela sua origem.
+As premissas abaixo combinam dados extraídos diretamente das bases fornecidas pelo parceiro (safras M1, M2 e M3) com estimativas de mercado para os itens sem referência nos dados. Cada premissa está identificada pela sua origem.
 
 | Código | Premissa | Valor | Origem |
 |--------|----------|-------|--------|
-| P1 | Clientes elegíveis por safra | ~2.500.000 | **Base de dados** (M1: 1.836.085 / M3: 3.137.258 — média) |
-| P2 | Limite médio ofertado | R$ 1.144 | **Base de dados** (M1: R$ 1.178 / M3: R$ 1.109 — média) |
-| P3 | Taxa de inadimplência atual (over30mob3) | 7,5% | **Base de dados** (M1: 7,59% / M3: 7,45% — média) |
-| P4 | Taxa de ativação entre contratantes | 87,7% | **Base de dados** (M1: 5.704 ativados / 6.506 contratantes) |
-| P5 | Gasto mensal médio do cliente ativo | R$ 343 (30% do limite) | Estimativa — benchmark setor de cartões no Brasil |
+| P1 | Clientes elegíveis por safra | ~2.260.000 | **Base de dados** (M1: 1.836.085 / M2: 1.805.274 / M3: 3.137.258 — média) |
+| P2 | Limite médio ofertado | R$ 1.178 | **Base de dados** (M1: R$ 1.178 / M2: R$ 1.247 / M3: R$ 1.109 — média) |
+| P3 | Taxa de inadimplência atual (over30mob3) | 7,51% | **Base de dados** (M1: 7,59% / M2: 7,50% / M3: 7,45% — média) |
+| P4 | Taxa de ativação entre contratantes | 86,1% | **Base de dados** (M1: 87,7% / M2: 84,4% — média) |
+| P5 | Gasto mensal médio do cliente ativo | R$ 353 (30% do limite) | Estimativa — benchmark setor de cartões no Brasil |
 | P6 | Taxa de interchange | 1,2% por transação | Estimativa — média de mercado (Abecs/BCB) |
-| P7 | Melhora esperada na inadimplência | 0,2 p.p. (de 7,5% para 7,3%) | Estimativa conservadora — ganho incremental sobre processo já existente |
+| P7 | Melhora esperada na inadimplência | 0,2 p.p. (de 7,51% para 7,31%) | Estimativa conservadora — ganho incremental sobre processo já existente |
 | P8 | Taxa de recuperação sobre saldo inadimplente | 30% | Estimativa — benchmark mercado de crédito não consignado |
-| P9 | Cobertura do modelo no ano 1 | 10% da carteira elegível = 250.000 clientes | Estimativa — ano 1 inclui desenvolvimento, testes e entrada em produção apenas no 2º semestre |
+| P9 | Cobertura do modelo no ano 1 | 10% da carteira elegível = 226.000 clientes | Estimativa — ano 1 inclui desenvolvimento, testes e entrada em produção apenas no 2º semestre |
 | P10 | Custo-hora profissional técnico sênior | R$ 180/hora | Estimativa — mercado brasileiro de Data Science bancário (CLT + encargos) |
-| P11 | Crescimento no volume transacionado da base ativa coberta pelo modelo | 3% | Estimativa conservadora — efeito esperado da melhor adequação de limites ao perfil de risco; alinhado com literatura de credit limit optimization (ex.: estudos McKinsey e BCB sobre impacto de limites personalizados no engajamento) |
+| P11 | Crescimento no volume transacionado da base ativa coberta pelo modelo | 3% | Estimativa conservadora — efeito esperado da melhor adequação de limites ao perfil de risco |
 
-> **Nota sobre P9:** Diferentemente de um sistema já em produção, o primeiro ano contempla os meses de desenvolvimento, validação e homologação. A solução entra efetivamente em operação apenas na segunda metade do ano, justificando uma cobertura inicial conservadora de 10% da base elegível (~250.000 clientes).
+> **Nota sobre P9:** Diferentemente de um sistema já em produção, o primeiro ano contempla os meses de desenvolvimento, validação e homologação. A solução entra efetivamente em operação apenas na segunda metade do ano, justificando uma cobertura inicial conservadora de 10% da base elegível (~226.000 clientes).
 
 ---
 
@@ -186,12 +186,11 @@ Valor que o Banco Pan precisaria desembolsar para colocar a solução em produç
 
 | Item | Detalhamento | Valor (R$) |
 |------|-------------|-----------|
-| Desenvolvimento do modelo | 4 profissionais × 200h × R$ 180/h (P10) | R$ 144.000 |
+| Desenvolvimento do modelo e testes | 7 profissionais × 120h × R$ 180/h (P10) | R$ 151.200 |
 | Integração com sistemas internos | Esforço de TI para conexão ao motor de crédito e APIs internas | R$ 150.000 |
-| Testes e validação | 2 profissionais × 120h × R$ 180/h + infraestrutura de testes | R$ 93.200 |
 | Governança e segurança de dados | Compliance LGPD, controles internos, horas jurídicas | R$ 20.000 |
 | Documentação e transferência de conhecimento | 1 profissional × 40h × R$ 180/h | R$ 7.200 |
-| **Total Investimento Inicial** | | **R$ 414.400** |
+| **Total Investimento Inicial** | | **R$ 328.400** |
 
 ---
 
@@ -217,17 +216,17 @@ Seguindo a orientação de usar apenas o **aumento causado pela solução**, os 
 O modelo otimiza a alocação de limites ao perfil de risco individual, reduzindo marginalmente a inadimplência da carteira coberta em **0,2 p.p.** (P7).
 
 ```
-Perda líquida por inadimplente: R$ 1.144 × 70% = R$ 800,80  (P2 × (1 – P8))
+Perda líquida por inadimplente: R$ 1.178 × 70% = R$ 824,60  (P2 × (1 – P8))
 
 Situação ATUAL (sem modelo):
-  250.000 × 7,5% = 18.750 inadimplentes
-  Perda total:  18.750 × R$ 800,80 = R$ 15.015.000
+  226.000 × 7,51% = 16.973 inadimplentes
+  Perda total:  16.973 × R$ 824,60 = R$ 13.993.058
 
 Situação COM modelo:
-  250.000 × 7,3% = 18.250 inadimplentes
-  Perda total:  18.250 × R$ 800,80 = R$ 14.614.600
+  226.000 × 7,31% = 16.521 inadimplentes
+  Perda total:  16.521 × R$ 824,60 = R$ 13.620.217
 
-Economia (redução de perda): R$ 15.015.000 – R$ 14.614.600 = R$ 400.400
+Economia (redução de perda): R$ 13.993.058 – R$ 13.620.217 = R$ 372.841
 ```
 
 #### Benefício 2 — Aumento de receita via interchange *(receita incremental)*
@@ -235,37 +234,37 @@ Economia (redução de perda): R$ 15.015.000 – R$ 14.614.600 = R$ 400.400
 Com limites mais adequados ao perfil de cada cliente, espera-se que clientes bem calibrados transacionem mais. Adota-se **crescimento de 3%** no volume transacionado da base ativa coberta(P11).
 
 ```
-Clientes ativos: 250.000 × 87,7% (P4) = 219.250 clientes
-Gasto mensal médio: R$ 343/cliente (P5)
+Clientes ativos: 226.000 × 86,1% (P4) = 194.586 clientes
+Gasto mensal médio: R$ 353/cliente (P5)
 
 Receita de interchange ATUAL (sem modelo):
-  Volume mensal: 219.250 × R$ 343 = R$ 75.202.750
-  Receita mensal: R$ 75.202.750 × 1,2% (P6) = R$ 902.433
-  Receita anual atual: R$ 902.433 × 12 = R$ 10.829.196
+  Volume mensal: 194.586 × R$ 353 = R$ 68.688.858
+  Receita mensal: R$ 68.688.858 × 1,2% (P6) = R$ 824.266
+  Receita anual atual: R$ 824.266 × 12 = R$ 9.891.192
 
 Receita de interchange COM modelo (crescimento de 3%):
-  Receita anual com modelo: R$ 10.829.196 × 1,03 = R$ 11.154.072
+  Receita anual com modelo: R$ 9.891.192 × 1,03 = R$ 10.187.928
 
-Receita incremental anual: R$ 11.154.072 – R$ 10.829.196 = R$ 324.876
+Receita incremental anual: R$ 10.187.928 – R$ 9.891.192 = R$ 296.736
 ```
 
 #### Resumo dos benefícios
 
 | Fonte | Tipo | Situação Atual | Com Modelo | Ganho Incremental |
 |-------|------|---------------|------------|-------------------|
-| Perdas por inadimplência | Economia | R$ 15.015.000 | R$ 14.614.600 | **R$ 400.400** |
-| Receita de interchange | Receita incremental | R$ 10.829.196 | R$ 11.154.072 | **R$ 324.876** |
-| **Total Benefícios Incrementais** | | | | **R$ 725.276** |
+| Perdas por inadimplência | Economia | R$ 13.993.058 | R$ 13.620.217 | **R$ 372.841** |
+| Receita de interchange | Receita incremental | R$ 9.891.192 | R$ 10.187.928 | **R$ 296.736** |
+| **Total Benefícios Incrementais** | | | | **R$ 669.577** |
 
 ---
 
 ### 4.5 Benefício Líquido
 
 ```
-Receita incremental total:    R$ 725.276
+Receita incremental total:    R$ 669.577
 Custos operacionais anuais: – R$ 128.800
                             ————————————
-Benefício Líquido:            R$ 596.476
+Benefício Líquido:            R$ 540.777
 ```
 
 ---
@@ -274,25 +273,25 @@ Benefício Líquido:            R$ 596.476
 
 ```
 ROI = (Benefício Líquido / Investimento Inicial) × 100
-    = (R$ 596.476 / R$ 414.400) × 100
-    ≈ 143,9%
+    = (R$ 540.777 / R$ 328.400) × 100
+    ≈ 164,7%
 
 Payback = Investimento Inicial / (Benefício Líquido / 12 meses)
-        = R$ 414.400 / (R$ 596.476 / 12)
-        ≈ 8,3 meses
+        = R$ 328.400 / (R$ 540.777 / 12)
+        ≈ 7,3 meses
 ```
 
 ---
 
 ### 4.7 Interpretação do Resultado
 
-O ROI de **~144%** indica que o projeto é financeiramente viável: o ganho gerado no primeiro ano supera o investimento inicial em mais de uma vez, com **payback em torno de 8 meses**. Esse resultado é obtido mesmo com uma cobertura conservadora de apenas 10% da carteira elegível.
+O ROI de **~165%** indica que o projeto é financeiramente viável: o ganho gerado no primeiro ano supera o investimento inicial em mais de uma vez e meia, com **payback em torno de 7 meses**. Esse resultado é obtido com cobertura conservadora de apenas 10% da carteira elegível (~226.000 clientes).
 
-O **benefício dominante é a redução de perdas por inadimplência** (~55% do total incremental), calculado com base na taxa de default real das safras M1 e M3 (média de 7,5%). O segundo benefício, receita de interchange (~45%), reflete o efeito da melhor adequação dos limites sobre o volume transacionado pelos clientes ativos.
+O **benefício dominante é a redução de perdas por inadimplência** (~56% do total incremental), calculado com base na taxa de default real das três safras M1, M2 e M3 (média de 7,51%). O segundo benefício, receita de interchange (~44%), reflete o efeito da melhor adequação dos limites sobre o volume transacionado pelos clientes ativos.
 
-Vale destacar que o **potencial da solução cresce substancialmente nos anos seguintes**: com o investimento inicial já amortizado e a cobertura expandida para 100% da base elegível (~2,5M clientes), os benefícios incrementais escalam proporcionalmente enquanto o custo anual permanece fixo em ~R$ 128.800, tornando o projeto ainda mais atrativo a partir do segundo ano.
+Vale destacar que o **potencial da solução cresce substancialmente nos anos seguintes**: com o investimento inicial já amortizado e a cobertura expandida para 100% da base elegível (~2,26M clientes), os benefícios incrementais escalam proporcionalmente enquanto o custo anual permanece fixo em ~R$ 128.800, tornando o projeto ainda mais atrativo a partir do segundo ano.
 
 **Sensibilidades relevantes:**
-- Se a cobertura do ano 1 atingir 15% da carteira (375.000 clientes), o ROI sobe para ~195%.
-- Se a melhora de inadimplência for de apenas 0,1 p.p., o ROI cai para ~96%, ainda positivo e com payback dentro do ano.
-- Se o crescimento de interchange for de 1% em vez de 3%, o ROI cai para ~96%, mantendo a viabilidade do projeto.
+- Se a cobertura do ano 1 atingir 15% da carteira (339.000 clientes), o ROI sobe para ~210%.
+- Se a melhora de inadimplência for de apenas 0,1 p.p., o ROI cai para ~103%, ainda positivo e com payback dentro do ano.
+- Se o crescimento de interchange for de 1% em vez de 3%, o ROI cai para ~107%, mantendo a viabilidade do projeto.
