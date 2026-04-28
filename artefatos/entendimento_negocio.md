@@ -61,19 +61,21 @@
 
 ## 2. Matriz de Risco e Oportunidades
 
+Esta seção apresenta a análise de riscos e oportunidades associados à solução proposta para o Banco Pan. O objetivo é mapear os principais eventos que podem impactar o resultado do modelo, a operação de crédito e o retorno financeiro da carteira, bem como identificar os ganhos que a solução pode gerar caso seja bem executada. Cada risco e cada oportunidade foram avaliados segundo dois critérios, probabilidade de ocorrência e magnitude do impacto no negócio, e posicionados em uma matriz conjunta que permite visualizar de forma clara quais pontos merecem maior atenção ao longo do desenvolvimento.
+
 ### 2.1 Critérios de Classificação — Riscos
 
 Para posicionar cada risco na matriz, o grupo utilizou dois eixos de avaliação:
 
 **Probabilidade** mede a chance de o risco se concretizar ao longo do projeto, considerando o contexto técnico e o escopo da solução:
 
-| Nível | Descrição |
-|-------|-----------|
-| Muito Provável | O evento tende a ocorrer na maioria dos cenários |
-| Provável | Há mais chance de ocorrer do que de não ocorrer |
-| Possível | Pode ocorrer em alguns cenários, especialmente se não houver atenção ao ponto |
-| Improvável | Pouco provável, mas não pode ser descartado |
-| Muito Improvável | Dificilmente ocorrerá dado o contexto atual do projeto |
+| Nível | Probabilidade | Descrição |
+|-------|--------------|-----------|
+| Muito Provável | 90% | O evento tende a ocorrer na maioria dos cenários |
+| Provável | 70% | Há mais chance de ocorrer do que de não ocorrer |
+| Possível | 50% | Pode ocorrer em alguns cenários, especialmente se não houver atenção ao ponto |
+| Improvável | 30% | Pouco provável, mas não pode ser descartado |
+| Muito Improvável | 10% | Dificilmente ocorrerá dado o contexto atual do projeto |
 
 **Impacto** mede a gravidade das consequências para o modelo, para o resultado financeiro ou para a operação do banco caso o risco se concretize:
 
@@ -91,7 +93,7 @@ O posicionamento de cada risco foi decidido com base na análise do escopo do pr
 
 ### 2.2 Riscos Identificados
 
-| # | Risco | Causa Provável | Impacto Esperado | Probabilidade | Posição na Matriz |
+| # | Risco | Causa Provável | Impacto Esperado | Nível | Posição na Matriz |
 |---|-------|----------------|-----------------|---------------|-------------------|
 | R01 | Concessão de limites altos para clientes com alto risco de inadimplência | Sem a restrição de alavancagem individual, o solver pode encontrar soluções aparentemente rentáveis na agregação que alocam crédito alto demais para clientes com PD elevado | Piora da inadimplência financeira da carteira, comprometendo a saúde financeira do banco e invalidando a solução perante o parceiro | Possível | Alta criticidade — Possível x Severo |
 | R02 | Concessão de limites excessivamente baixos, reduzindo a atratividade do produto | Restrições de risco mal calibradas podem fazer o solver priorizar a redução de inadimplência em detrimento do retorno esperado, tornando a oferta pouco atraente | Redução da taxa de conversão do produto e queda no retorno financeiro gerado pela carteira | Possível | Alta criticidade — Possível x Severo |
@@ -106,20 +108,9 @@ O posicionamento de cada risco foi decidido com base na análise do escopo do pr
 
 ---
 
-### 2.3 Visualização da Matriz
+### 2.3 Análise dos Riscos Críticos
 
-A matriz abaixo apresenta os riscos (lado esquerdo — Ameaças) e as oportunidades (lado direito — Oportunidades) posicionados de forma independente, cada qual avaliado por seus próprios critérios de probabilidade e impacto. O espelhamento da escala de impacto reflete a simetria da análise: quanto mais à esquerda na ameaça, menor o impacto negativo; quanto mais à direita na oportunidade, menor o ganho potencial.
-
-<figure align="center">
-  <img src="..\assets\MatrizDeRisco.png" alt="Matriz de Riscos e Oportunidades" width="600">
-  <figcaption>Matriz de Riscos e Oportunidades - Autoria própria</figcaption>
-</figure>
-
----
-
-### 2.4 Análise dos Riscos Críticos
-
-Com a nova distribuição, o risco de maior criticidade absoluta é R06, classificado como **Muito Provável x Severo** e único nesse quadrante. Em seguida, R03 ocupa o quadrante **Provável x Severo** e R01 o quadrante **Possível x Severo**. Os três representam as principais ameaças à validade da solução perante o parceiro:
+O risco de maior criticidade absoluta é R06, classificado como **Muito Provável x Severo** e único nesse quadrante. Em seguida, R03 ocupa o quadrante **Provável x Severo** e R01 o quadrante **Possível x Severo**. Os três representam as principais ameaças à validade da solução perante o parceiro:
 
 **R06 — Descumprimento das restrições de inadimplência física e financeira**
 
@@ -135,7 +126,7 @@ Este risco representa a falha mais direta na operação do banco, que seria o mo
 
 ---
 
-### 2.5 Critérios de Classificação — Oportunidades
+### 2.4 Critérios de Classificação — Oportunidades
 
 A matriz de oportunidades segue a mesma lógica estrutural da matriz de riscos, mas com interpretação invertida: enquanto os riscos mapeiam eventos negativos que o projeto precisa evitar ou mitigar, as oportunidades mapeiam resultados positivos que a solução pode gerar para o negócio e a operação do banco caso seja bem executada.
 
@@ -143,13 +134,13 @@ Os dois eixos de avaliação são:
 
 **Probabilidade** mede a chance de a oportunidade se concretizar, considerando as escolhas técnicas do modelo e o contexto do parceiro. A escala é a mesma utilizada para os riscos:
 
-| Nível | Descrição no contexto de oportunidades |
-|-------|----------------------------------------|
-| Muito Provável | A oportunidade tende a se realizar na maioria dos cenários de execução |
-| Provável | Há mais chance de se concretizar do que de não ocorrer, dado o escopo da solução |
-| Possível | Pode se realizar se o modelo for bem formulado e validado com o parceiro |
-| Improvável | Pouco provável dentro do escopo atual, mas realizável com esforço adicional |
-| Muito Improvável | Dificilmente se concretizará no horizonte do projeto |
+| Nível | Probabilidade | Descrição no contexto de oportunidades |
+|-------|--------------|----------------------------------------|
+| Muito Provável | 90% | A oportunidade tende a se realizar na maioria dos cenários de execução |
+| Provável | 70% | Há mais chance de se concretizar do que de não ocorrer, dado o escopo da solução |
+| Possível | 50% | Pode se realizar se o modelo for bem formulado e validado com o parceiro |
+| Improvável | 30% | Pouco provável dentro do escopo atual, mas realizável com esforço adicional |
+| Muito Improvável | 10% | Dificilmente se concretizará no horizonte do projeto |
 
 **Impacto** mede o ganho gerado para o negócio ou para a operação do banco caso a oportunidade se concretize. A escala espelha a de riscos, mas com sinal positivo:
 
@@ -165,9 +156,9 @@ Assim como nos riscos, oportunidades de maior probabilidade e impacto foram posi
 
 ---
 
-### 2.6 Oportunidades Identificadas
+### 2.5 Oportunidades Identificadas
 
-| # | Oportunidade | Condição para Realização | Benefício Esperado | Probabilidade | Posição na Matriz |
+| # | Oportunidade | Condição para Realização | Benefício Esperado | Nível | Posição na Matriz |
 |---|--------------|--------------------------|-------------------|---------------|-------------------|
 | O01 | Aumento da rentabilidade esperada da carteira de crédito | O modelo identificar clientes que hoje recebem limites subótimos em relação ao seu perfil de risco e capacidade de pagamento, ajustando-os para valores mais adequados | Geração de mais receita de interchange sem aumento proporcional da inadimplência, melhorando o resultado financeiro do produto | Provável | Alto potencial — Provável x Severo |
 | O02 | Redução da inadimplência financeira da carteira | A correta formulação das restrições de alavancagem redirecionar crédito de clientes com PD alto para perfis mais saudáveis, reduzindo a exposição financeira ao risco de default | Melhora da qualidade da carteira e redução das perdas esperadas pelo banco no produto de cartão | Possível | Alto potencial — Possível x Severo |
@@ -178,7 +169,7 @@ Assim como nos riscos, oportunidades de maior probabilidade e impacto foram posi
 
 ---
 
-### 2.7 Análise das Oportunidades Prioritárias
+### 2.6 Análise das Oportunidades Prioritárias
 
 As oportunidades de maior potencial são O01 (**Provável x Severo**) e O02 (**Possível x Severo**), seguidas de O03 e O05 nos quadrantes de impacto Significante. As três a seguir merecem destaque pela relevância direta ao negócio do parceiro:
 
@@ -193,6 +184,19 @@ Ao incorporar explicitamente as restrições de alavancagem por perfil de risco,
 **O03 — Transformação da concessão em processo sistemático e replicável**
 
 Independentemente dos ganhos financeiros imediatos, a entrega de um modelo documentado, formulado teoricamente e implementado em Python representa um avanço estrutural para o banco. Hoje a decisão de limite é difícil de auditar, ajustar e escalar, e com a solução proposta o banco passa a ter um processo que pode ser revisado, atualizado com novos dados e integrado ao motor de crédito existente. Essa oportunidade tende a se concretizar como consequência natural de uma boa execução do projeto, tornando-a a de maior probabilidade entre as identificadas.
+
+---
+
+### 2.7 Visualização da Matriz
+
+A matriz abaixo apresenta os riscos (lado esquerdo — Ameaças) e as oportunidades (lado direito — Oportunidades) posicionados de forma independente, cada qual avaliado por seus próprios critérios de probabilidade e impacto. O espelhamento da escala de impacto reflete a simetria da análise: quanto mais à esquerda na ameaça, menor o impacto negativo; quanto mais à direita na oportunidade, menor o ganho potencial. 
+
+A imagem a seguir deve ser considerada em conjunto com as tabelas apresentadas anteriormente, aprensentando a localização de cada Risco e Oportunidade, que antes foi mostrada nas tabelas das seções 2.5 e 2.2:
+
+<figure align="center">
+  <img src="..\assets\MatrizDeRisco.png" alt="Matriz de Riscos e Oportunidades" width="600">
+  <figcaption>Matriz de Riscos e Oportunidades - Autoria própria</figcaption>
+</figure>
 
 ---
 
