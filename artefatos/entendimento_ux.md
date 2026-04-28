@@ -135,7 +135,7 @@
 
 ### 4.1 Jornada 1 - Antes da solução
 
-![Jornada 1](/assets/jornada_1.png)
+![Jornada 1 - Antes da solução](/assets/jornada_1.png)
 
 #### 4.1.1 Contexto de entrada
 
@@ -227,4 +227,4 @@
 
 &emsp; A construção deste artefato permitiu organizar uma visão inicial sobre os usuários mais relevantes da solução, suas dores, necessidades e expectativas em relação ao problema tratado pelo projeto. A partir das Personas, das User Stories e da Jornada do Usuário, o grupo estabelece uma base mais consistente para orientar o desenvolvimento da solução com foco em valor, aderência ao contexto real e alinhamento com os objetivos do projeto.
 
-Esse entendimento poderá ser refinado ao longo das próximas sprints, especialmente após novas validações com o parceiro e aprofundamento do conhecimento sobre o processo atual.
+&emsp; Esse entendimento poderá ser refinado ao longo das próximas sprints, especialmente após novas validações com o parceiro e aprofundamento do conhecimento sobre o processo atual.
