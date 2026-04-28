@@ -591,25 +591,132 @@ onde:
 
 * $B_{fin} = 5,53\%$
 
-### 2.7 Regras de Política de Crédito
+### 2.7 Tabelas Paramétricas de Multiplicadores de Alavancagem
 
-As tabelas paramétricas passam a ser tratadas como regras de política de crédito, isto é, regras operacionais calibráveis com base em clusters de PD.
+Como o banco não disponibilizou diretamente uma política ótima de concessão de limites por cliente, foi necessário propor estruturas paramétricas iniciais para controlar a relação entre risco e alavancagem financeira.
 
-#### Regra 1 — Faixas de risco
+A lógica central é:
 
-| Faixa de PD | Faixa | Multiplicador $M_g$ |
-| --- | --- | ---: |
-| baixo | $PD_i \leq 0,25$ | 1,7 |
-| moderado | $0,25 < PD_i \leq 0,35$ | 1,0 |
-| alto | $PD_i > 0,35$ | 0,4 |
+$$L_i \leq M_i \times CP_i$$
 
-#### Regra 2 — Uso de scores auxiliares
+onde:
 
-Os scores $score\_interno$, $score\_generico\_1$, $score\_generico\_2$ e $score\_credito\_cross$ não entram diretamente na função objetivo. Eles são usados para validação da segmentação, construção de faixas de risco e calibragem das regras de crédito.
+* $L_i$ = limite concedido ao cliente $i$
+* $CP_i$ = capacidade de pagamento do cliente
+* $M_i$ = multiplicador máximo permitido de alavancagem
 
-#### Regra 3 — Propensão comercial
+O banco parceiro validou durante workshop com a turma que:
 
-O parâmetro $P_i$ atua como fator de priorização comercial. Clientes com maior propensão normalizada têm maior peso na função objetivo, desde que respeitem as restrições de risco e capacidade.
+* clientes de melhor perfil podem atingir até **1,7x** da capacidade de pagamento
+* clientes mais arriscados devem possuir multiplicadores progressivamente menores
+* clientes de maior risco nunca podem possuir maior alavancagem que clientes menos arriscados
+
+Como ainda não existe a solução ótima calibrada pelo modelo, foram estruturadas três propostas iniciais de tabelas paramétricas, que serão posteriormente testadas e ajustadas.
+
+#### Opção 1 — Tabela Conservadora por Faixas Amplas de PD
+
+Esta abordagem utiliza poucas faixas de risco e maior conservadorismo operacional. É a estrutura mais simples e de maior interpretabilidade para validação com stakeholders.
+
+| Faixa de PD | Multiplicador ($M_i$) | Interpretação |
+| --- | ---: | --- |
+| $PD_i \leq 0,25$ | 1,70 | Baixo risco |
+| $0,25 < PD_i \leq 0,35$ | 1,00 | Risco moderado |
+| $PD_i > 0,35$ | 0,40 | Alto risco |
+
+**Justificativa**
+
+Essa proposta parte da distribuição observada da variável `pd_produto`, onde:
+
+* percentil 25 ≈ 0,26
+* mediana ≈ 0,34
+
+Isso permite separar a carteira em:
+
+* clientes premium
+* clientes intermediários
+* clientes sensíveis ao risco
+
+#### Opção 2 — Tabela Gradual por Percentis de PD
+
+Nesta abordagem, a alavancagem é distribuída de forma mais suave e progressiva, evitando saltos bruscos entre clientes com risco semelhante.
+
+| Faixa de PD | Multiplicador ($M_i$) |
+| --- | ---: |
+| $PD_i \leq P10$ | 1,70 |
+| $P10 < PD_i \leq P25$ | 1,50 |
+| $P25 < PD_i \leq P50$ | 1,20 |
+| $P50 < PD_i \leq P75$ | 0,90 |
+| $P75 < PD_i \leq P90$ | 0,60 |
+| $PD_i > P90$ | 0,40 |
+
+Utilizando os percentis observados nos dados das 3 safras disponíveis:
+
+* $P10 = 0,19$
+* $P25 = 0,26$
+* $P50 = 0,34$
+* $P75 = 0,39$
+* $P90 = 0,42$
+
+**Justificativa**
+
+Essa abordagem utiliza a própria distribuição estatística da carteira para calibrar os grupos.
+
+As vantagens são:
+
+* maior aderência aos dados históricos
+* menor arbitrariedade
+* melhor granularidade para otimização
+
+#### Opção 3 — Tabela por Score Interno + PD
+
+Esta proposta combina duas dimensões:
+
+* risco probabilístico ($pd\_produto$)
+* qualidade de crédito ($score\_interno$)
+
+A ideia é evitar que clientes com boa PD momentânea, mas score estrutural ruim, recebam alavancagem excessiva.
+
+| Condição | Multiplicador ($M_i$) |
+| --- | ---: |
+| Baixa PD + Alto Score | 1,70 |
+| Baixa PD + Score Médio | 1,30 |
+| Média PD + Alto Score | 1,10 |
+| Média PD + Score Médio | 0,80 |
+| Alta PD + Qualquer Score | 0,40 |
+
+**Exemplo Operacional**
+
+| PD | Score Interno | Multiplicador |
+| --- | ---: | ---: |
+| $\leq 0,25$ | $\geq 750$ | 1,70 |
+| $\leq 0,25$ | $< 750$ | 1,30 |
+| $0,25$–$0,35$ | $\geq 700$ | 1,10 |
+| $0,25$–$0,35$ | $< 700$ | 0,80 |
+| $> 0,35$ | qualquer | 0,40 |
+
+**Justificativa**
+
+A análise exploratória mostrou que:
+
+* o score interno possui forte aderência à inadimplência observada
+* scores maiores recebem limites historicamente superiores
+* o parceiro validou que o score interno deve ser usado como principal score auxiliar
+
+#### Comparação entre as três abordagens
+
+| Critério | Opção 1 | Opção 2 | Opção 3 |
+| --- | --- | --- | --- |
+| Simplicidade | Alta | Média | Média |
+| Robustez estatística | Média | Alta | Alta |
+| Facilidade de defesa | Alta | Alta | Média |
+| Aderência operacional | Média | Alta | Muito Alta |
+| Complexidade de implementação | Baixa | Média | Alta |
+
+#### Uso dos demais scores
+
+Os scores $score\_interno$, $score\_generico\_1$, $score\_generico\_2$ e $score\_credito\_cross$ não entram diretamente na função objetivo. Eles são usados para validação da segmentação, construção das faixas de risco e calibragem das regras de crédito.
+
+Além disso, o parâmetro $P_i$ continua atuando como fator de priorização comercial. Clientes com maior propensão normalizada têm maior peso na função objetivo, desde que respeitem as restrições de risco e capacidade.
 
 ### 2.8 Síntese da Formulação
 
