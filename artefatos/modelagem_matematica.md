@@ -14,69 +14,9 @@ Atualmente, a definição de scores, entendimento do risco de cada cliente e a d
 
 ### 1.2 Dados disponíveis
 
-### 1.3 Objetivo da modelagem
+Foram disponibilizados 3 arquivos com dados de clientes elegíveis ou não ao produto de crédito em três meses: M1, M2 e M3. Além dos dados, também foram extraídos outros das conversas com o banco parceiro, como taxa de uso do cartão entre 70%-80% e taxa de interchange de 1,75%. Nos datasets em questão, as principais variáveis disponíveis são:
 
-### 1.4 Limitações da modelagem
-
-## 2. Definição formal do problema
-
-## 3. Conjuntos
-
-## 4. Parâmetros
-
-## 5. Variáveis de decisão
-
-## 6. Restrições
-
-
-
-----
-
-Artefato
-
-a) Apresente a modelagem matemática do problema de otimização no contexto do projeto, contemplando: o contexto do problema a ser modelado; os dados disponíveis relevantes para a modelagem; a definição das variáveis de decisão; a formulação matemática da tomada de decisão da empresa; o objetivo do modelo; e pelo menos duas restrições que impactem a solução ótima. (peso 6)
-
----
-
-
-# Relatório de Formulação do Modelo de Otimização
-
-## Definição de Limites Pré-Aprovados de Cartão de Crédito – Banco PAN / BTG
-
----
-
-# 1. Contexto do Problema
-
-O problema consiste em definir, para cada cliente elegível ao produto de cartão de crédito, qual será o limite pré-aprovado ideal, equilibrando:
-
-* atratividade comercial da oferta;
-* rentabilidade esperada para o banco;
-* controle de inadimplência da carteira;
-* política de crédito;
-* capacidade de pagamento do cliente.
-
-Um limite muito baixo pode reduzir a conversão e a utilização do produto.
-Um limite muito alto aumenta a exposição ao risco e pode comprometer a rentabilidade da operação.
-
-Dessa forma, o problema pode ser tratado como um problema de otimização matemática, cujo objetivo é:
-
-## maximizar a rentabilidade esperada da carteira
-
-respeitando restrições operacionais e de risco definidas pelo parceiro.
-
----
-
-# 2. Dados Disponíveis
-
-A base disponibilizada contém clientes elegíveis ao cartão de crédito em três safras:
-
-* M1
-* M2
-* M3
-
-com as principais variáveis:
-
-### Risco
+**Risco**
 
 * `pd_produto`
 * `score_interno`
@@ -84,51 +24,43 @@ com as principais variáveis:
 * `score_generico_1`
 * `score_generico_2`
 
-### Capacidade financeira
+**Capacidade financeira**
 
 * `capacidade_pagamento`
 * `delta_capacidade_pagamento`
 * `renda_estimada`
 
-### Conversão / uso
+**Conversão / uso**
 
 * `score_propensao_contrato`
 * `flag_contrato`
 * `flag_ativacao`
 
-### Histórico de concessão
+**Histórico de concessão**
 
 * `limite_ofertado`
 
-### Inadimplência observada
+**Inadimplência observada**
 
 * `over30mob3`
 
-### Elegibilidade
+**Elegibilidade**
 
 * `flag_filtros`
 
 ---
 
-# 3. Entendimento das Variáveis de Negócio
+### 1.3 Análise exploratória e entendimento dos dados
 
----
+#### 1.3.1 Entendimento das principais variáveis
 
-# 3.1 PD (Probability of Default)
+**`pd_produto`**
 
-## `pd_produto`
-
-Representa a probabilidade de inadimplência do cliente no produto cartão de crédito.
-
-Segundo o parceiro:
-
-> score interno diretamente relacionado ao produto de cartão de crédito.
+Representa a probabilidade de inadimplência do cliente no produto de crédito.
 
 A variável já está normalizada no intervalo:
 
-[
-0 \leq PD \leq 1
-]
+$$0 \leq PD \leq 1$$
 
 sendo:
 
@@ -137,606 +69,585 @@ sendo:
 
 Como já representa probabilidade de default, optou-se por utilizar diretamente essa variável no modelo, sem necessidade de transformação adicional.
 
----
+**`score_interno`**
 
-# 3.2 Score Interno
+Representa o score proprietário do banco para risco no cartão. Logo, é um score mais específico e detalhado do que os scores genéricos.
 
-## `score_interno`
+Portanto, o score_interno será usado como variável auxiliar de segmentação, enquanto pd_produto será a principal variável de risco.
 
-Representa o score proprietário do banco para risco no cartão.
+**`score_generico_1` e `score_generico_2`**
 
-Foi validado com o parceiro que:
+Representam o score genérico de bureaus de crédito.
 
-* está diretamente relacionado ao produto
-* é superior aos scores genéricos como variável principal
+**`score_credito_cross`**
 
-Portanto:
+Score de risco geral do cliente no banco, considerando múltiplos produtos. Não é específico para cartão e será usado apenas como variável complementar.
 
-## score_interno será usado como variável auxiliar de segmentação
+**`score_propensao_contrato`**
 
-enquanto:
+Representa a propensão do cliente contratar o produto, ou seja, a probabilidade de conversão comercial. É um score bancário geral e não exclusivamente do cartão.
 
-## pd_produto será a principal variável de risco
+Foi validado que deve ser usado como proxy de utilização esperada na ausência de uma variável direta de uso futuro.
 
----
+**`over30mob3`**
 
-# 3.3 Scores Genéricos
+Indica atraso superior a 30 dias nas 3 primeiras parcelas. Essa variável só faz sentido para clientes que contrataram (`flag_contrato = 1`) e ativaram (`flag_ativacao = 1`).
 
-## `score_generico_1`
+**`flag_filtros`**
 
-## `score_generico_2`
+Indica se o cliente foi aprovado nos filtros de elegibilidade.
 
-São scores de bureaus de mercado, não específicos do produto.
+**`capacidade_pagamento`**
 
-Servem como:
+Indica o quanto o cliente pode pagar por mês. Já considera outros possíveis gastos com outros produtos de crédito.
 
-* comparação externa
-* robustez de segmentação
-* análises complementares
+**`delta_capacidade_pagamento`**
 
-mas não como variável principal de decisão.
+Indica a variação da capacidade de pagamento do cliente em relação ao mês anterior.
 
----
+**`renda_estimada`**
 
-# 3.4 Score Cross
+Indica a renda estimada do cliente.
 
-## `score_credito_cross`
+**`flag_contrato`**
 
-Score de risco geral do cliente no banco, considerando múltiplos produtos.
+Indica se o cliente contratou o produto.
 
-Não é específico para cartão.
+**`flag_ativacao`**
 
-Será usado apenas como variável complementar.
+Indica se o cliente ativou o produto.
 
----
+**`limite_ofertado`**
 
-# 3.5 Propensão de Contratação
+Indica o limite ofertado ao cliente.
 
-## `score_propensao_contrato`
+#### 1.3.2 Análise exploratória dos dados
 
-Representa:
+A etapa de análise exploratória teve como objetivo compreender o comportamento da carteira atual, validar as variáveis disponíveis e fundamentar tecnicamente as escolhas realizadas na formulação do modelo de otimização.
 
-> propensão do cliente contratar o produto
+Mais do que uma análise descritiva, esta etapa foi essencial para responder três perguntas centrais do problema:
 
-ou seja:
+* quais variáveis melhor representam risco de inadimplência;
+* quais restrições precisam ser preservadas para manter a saúde da carteira;
+* como estruturar limites de crédito coerentes com capacidade de pagamento e perfil de risco.
 
-probabilidade de conversão comercial.
+As análises foram realizadas de forma consolidada considerando as três safras disponibilizadas (M1, M2 e M3), garantindo maior robustez estatística e reduzindo efeitos pontuais de uma única janela temporal.
 
-Importante:
+Além disso, para qualquer análise envolvendo inadimplência observada (`over30mob3`), foram considerados apenas clientes que efetivamente:
 
-é um score bancário geral e não exclusivamente do cartão.
+* contrataram o produto (`flag_contrato = 1`)
+* ativaram o cartão (`flag_ativacao = 1`)
 
-Foi validado que:
-
-## deve ser usado como proxy de utilização esperada
-
-na ausência de uma variável direta de uso futuro.
+pois somente nesses casos a variável de atraso possui significado econômico.
 
 ---
 
-# 3.6 Inadimplência
+**1.3.2.1 Baseline da Carteira Atual**
 
-## `over30mob3`
+A primeira análise consistiu em identificar o comportamento atual da carteira aprovada pelo banco, que servirá como referência para a construção das restrições do modelo.
 
-Indica atraso superior a 30 dias nas 3 primeiras parcelas.
+Foram calculadas duas métricas principais:
 
-Importante:
+**Inadimplência Física**
 
-essa variável só faz sentido para clientes que:
+Representa o percentual de clientes que apresentaram atraso superior a 30 dias nas três primeiras parcelas:
 
-* contrataram (`flag_contrato = 1`)
-* ativaram (`flag_ativacao = 1`)
-
-Portanto:
-
-todas as análises de baseline e inadimplência foram feitas apenas após esse filtro.
-
----
-
-# 4. Baseline da Carteira Atual
-
-Após limpeza:
-
-[
-flag_contrato = 1
-]
-
-e
-
-[
-flag_ativacao = 1
-]
-
-obteve-se:
-
----
-
-# Inadimplência Física
-
-## percentual de clientes inadimplentes
-
-[
-\text{Baseline consolidado} =
-7,51%
-]
-
----
-
-# Inadimplência Financeira
-
-## percentual financeiro exposto à inadimplência
-
-ponderado por:
-
-[
-limite_ofertado
-]
-
-resultado:
-
-[
-\text{Baseline consolidado} =
-5,53%
-]
-
----
-
-Esses dois valores serão utilizados como:
-
-# restrições obrigatórias do modelo
-
-ou seja:
-
-a nova carteira não pode apresentar inadimplência superior à atual.
-
----
-
-# 5. Rentabilidade Esperada
-
-O parceiro orientou que a função objetivo deve ser linear.
-
-Por isso:
-
-## não será utilizado rotativo / juros de revolver
-
-pois isso tornaria o problema não linear.
-
-Foi sugerido considerar apenas:
-
-# receita de interchange
-
----
-
-# 5.1 Interchange
-
-Interchange representa a remuneração do banco emissor sempre que o cliente utiliza o cartão em compras.
-
-Foi validado:
-
-[
-taxa\ de\ interchange = 1,75%
-]
-
----
-
-# 5.2 Taxa de Uso
-
-Nem todo limite concedido será efetivamente utilizado.
-
-Foi validado com o parceiro:
-
-[
-taxa\ de\ uso \approx 70% \text{ a } 80%
-]
-
-Essa variável representa a propensão de uso da linha concedida.
-
----
-
-# 5.3 Receita Esperada
-
-Definimos:
-
-[
-EAD_i =
-L_i \times U_i
-]
+$$\text{Inadimplência Física} = \frac{\sum over30mob3}{N}$$
 
 onde:
 
-* (L_i) = limite concedido
-* (U_i) = taxa esperada de uso
+* `over30mob3 = 1` indica inadimplência
+* (N) representa o total de clientes válidos
 
-A receita esperada:
+O resultado consolidado foi:
 
-[
-Receita_i =
-Interchange
-\times
-EAD_i
-]
-
-ou:
-
-[
-Receita_i =
-0,0175
-\times
-L_i
-\times
-U_i
-]
+$$7,51\%$$
 
 ---
 
-# 6. Perda Esperada
+**Inadimplência Financeira**
 
-A perda esperada segue o modelo clássico:
+Representa o percentual financeiro exposto ao risco, ponderado pelo limite historicamente concedido:
 
-[
-EL =
-PD
-\times
-EAD
-\times
-LGD
-]
+$$\text{Inadimplência Financeira} = \frac{\sum(over30mob3 \times limite_ofertado)}{\sum limite_ofertado}$$
+
+resultado consolidado:
+
+$$5,53\%$$
 
 ---
 
-# 6.1 LGD (Loss Given Default)
+Esses dois valores são particularmente importantes porque representam a performance atual da política de crédito do banco.
 
-LGD representa:
+Como o objetivo do projeto não é aumentar risco da carteira, mas sim melhorar a eficiência da concessão de limites, optou-se por utilizar esses percentuais como restrições obrigatórias do modelo:
 
-## percentual efetivamente perdido após inadimplência
+* a nova carteira não poderá apresentar inadimplência física superior a 7,51%
+* a nova carteira não poderá apresentar inadimplência financeira superior a 5,53%
 
-ou seja:
-
-mesmo quando o cliente entra em default, parte da dívida ainda pode ser recuperada por:
-
-* cobrança
-* renegociação
-* recuperação judicial
-* pagamento parcial
+Essa análise foi a principal base para a formulação das restrições de risco.
 
 ---
 
-# 6.2 Justificativa do LGD = 60%
+**1.3.2.2 Relação entre PD e Inadimplência Observada**
 
-Foi adotado:
+A variável `pd_produto` representa a Probability of Default (PD), ou seja, a probabilidade estimada de inadimplência no produto cartão de crédito.
 
-[
-LGD = 60%
-]
+Como o parceiro informou que essa variável já representa diretamente a probabilidade de default no produto, foi necessário validar empiricamente se ela possuía aderência ao comportamento real observado na base.
 
-com base em:
+Para isso, os clientes foram segmentados em faixas de PD (decis), e analisou-se:
 
-### Relatórios Banco PAN
+* inadimplência observada (`over30mob3`)
+* limite médio historicamente concedido
 
-O banco informa que:
+Os resultados mostraram comportamento consistente:
 
-> as garantias são acessórias e não o principal motivo para concessão 
+* clientes com menor PD apresentaram menor inadimplência real
+* clientes com maior PD apresentaram maior incidência de default
+* clientes menos arriscados receberam limites significativamente maiores
 
-Isso caracteriza operações de:
+Por exemplo:
 
-## crédito sem garantia forte
-
-como cartão de crédito.
+* faixas de menor PD apresentaram inadimplência próxima de 3%
+* faixas de maior PD apresentaram inadimplência superior a 10%
 
 Além disso:
 
-a metodologia IFRS 9 considera:
+* clientes de menor risco receberam limites médios próximos de R$ 1.800
+* clientes de maior risco receberam limites próximos de R$ 400
 
-* recuperação parcial
-* renegociação
-* provisões para perdas esperadas 
+Esse comportamento confirma que `pd_produto` é uma variável robusta e aderente ao risco real e justifica sua utilização direta como principal variável de risco do modelo, sem necessidade de transformação adicional.
 
-O próprio banco adota:
-
-> redução do limite inicial médio e postura conservadora 
-
-o que reforça prudência na modelagem.
-
-Assim:
-
-[
-LGD \in [50%,70%]
-]
-
-é uma faixa defensável.
-
-Escolheu-se:
-
-[
-60%
-]
-
-como premissa conservadora e justificável.
+Essa análise também fundamenta a criação de faixas de multiplicadores por risco.
 
 ---
 
-# 6.3 Perda Esperada Final
+**1.3.2.3 Score Interno e Qualidade de Crédito**
 
-[
-Perda_i =
-PD_i
-\times
-LGD
-\times
-L_i
-\times
-U_i
-]
+Além da PD, a base disponibiliza o `score_interno`, que representa o score proprietário do banco para avaliação de risco no cartão de crédito.
 
-ou:
+Segundo o parceiro, esse score é superior aos scores genéricos de mercado para análise do produto e deve ser tratado como principal score auxiliar.
 
-[
-Perda_i =
-PD_i
-\times
-0,60
-\times
-L_i
-\times
-U_i
-]
+A análise consistiu em segmentar clientes por faixas de score interno e observar:
 
----
+* inadimplência real (`over30mob3`)
+* limite historicamente concedido
 
-# 7. Função Objetivo
+O comportamento encontrado foi altamente consistente:
 
-Definimos:
+* scores mais altos apresentaram menor inadimplência
+* scores mais altos receberam limites maiores
 
-# Rentabilidade
+Exemplo observado:
 
-como:
-
-[
-Rentabilidade =
-Receita - Perda
-]
-
-logo:
-
-[
-Z =
-\sum_i
-\left[
-0,0175
-\times
-L_i
-\times
-U_i
----
-
-PD_i
-\times
-0,60
-\times
-L_i
-\times
-U_i
-\right]
-]
-
-ou:
-
-[
-\max Z
-]
-
----
-
-# 8. Variáveis de Decisão
-
----
-
-# 8.1 Aprovação
-
-[
-X_i \in {0,1}
-]
-
-onde:
-
-* 1 → cliente aprovado
-* 0 → cliente não aprovado
-
----
-
-# 8.2 Limite Concedido
-
-[
-L_i \geq 0
-]
-
-onde:
-
-[
-0 \leq L_i \leq 25.000
-]
-
-representa o limite ofertado ao cliente.
-
-Não será utilizada discretização em múltiplos de R$50.
-
----
-
-# 9. Restrições
-
----
-
-# 9.1 Limite mínimo
-
-Se aprovado:
-
-[
-L_i \geq 200
-]
-
-pois o parceiro informou:
-
-> não considerar limites inferiores a R$200
-
----
-
-# 9.2 Limite máximo
-
-[
-L_i \leq 25.000
-]
-
-valor definido operacionalmente.
-
----
-
-# 9.3 Capacidade de pagamento
-
-[
-L_i
-\leq
-M(PD_i)
-\times
-CapacidadePagamento_i
-]
-
-onde:
-
-[
-M(PD_i)
-]
-
-é um multiplicador de alavancagem.
-
-Foi validado:
-
-[
-M_{máx} = 1,7
-]
-
-Clientes menos arriscados podem receber maior alavancagem.
-
-Clientes mais arriscados devem receber menor multiplicador.
-
----
-
-# 9.4 Restrição monotônica de risco
-
-O parceiro explicitou:
-
-> clientes mais arriscados não podem ter maior alavancagem que clientes menos arriscados
-
-portanto:
-
-[
-PD_a > PD_b
-\Rightarrow
-M(PD_a)
-\leq
-M(PD_b)
-]
-
----
-
-# 9.5 Inadimplência física
-
-A nova carteira deve respeitar:
-
-[
-\frac{
-\sum X_i \cdot PD_i
-}{
-\sum X_i
-}
-\leq
-7,51%
-]
-
----
-
-# 9.6 Inadimplência financeira
-
-[
-\frac{
-\sum X_i \cdot PD_i \cdot L_i
-}{
-\sum X_i \cdot L_i
-}
-\leq
-5,53%
-]
-
----
-
-# 10. Tabelas Paramétricas
-
-Como o banco não fornece diretamente a função ótima de multiplicadores,
-
-serão utilizadas:
-
-# tabelas calibráveis
-
----
-
-# Tabela 1 — Faixas de PD
-
-Relaciona:
-
-* risco
-* alavancagem máxima
-
-Exemplo:
-
-| PD    | Multiplicador |
-| ----- | ------------: |
-| baixo |           1,7 |
-| médio |           1,0 |
-| alto  |           0,4 |
-
----
-
-# Tabela 2 — Faixas de Capacidade
-
-Relaciona:
-
-* renda
-* capacidade financeira
-* exposição aceitável
-
----
-
-# Tabela 3 — Propensão de Contratação
-
-Relaciona:
-
-* probabilidade de conversão
-* taxa esperada de uso
-
----
-
-Essas tabelas serão inicialmente heurísticas e posteriormente calibradas com o próprio modelo.
-
----
-
-# 11. Conclusão
-
-O modelo proposto atende integralmente ao problema do parceiro:
-
-* maximiza rentabilidade
-* controla risco
-* respeita política de crédito
-* mantém baseline de inadimplência
-* utiliza premissas justificadas
-* preserva linearidade
+* faixas inferiores de score apresentaram inadimplência próxima de 9%
+* faixas superiores apresentaram inadimplência próxima de 4%
 
 Além disso:
 
-as hipóteses adotadas foram fundamentadas por:
+* clientes com melhores scores receberam limites até quatro vezes maiores
 
-* dados históricos
-* comportamento observado nas safras
-* validação com o parceiro
-* relatórios financeiros do Banco PAN
-* literatura prática de crédito PF
+Essa evidência reforça que o score maior representa melhor qualidade de crédito e confirma o uso do `score_interno` como variável complementar importante para segmentação de clientes, ainda que a variável principal de risco permaneça sendo a PD.
 
-O modelo final possui robustez suficiente para banca técnica e aderência ao problema real de negócio.
+---
+
+**1.3.2.4 Capacidade de Pagamento e Alavancagem**
+
+Uma das exigências explícitas do parceiro foi que o modelo respeitasse a capacidade de pagamento do cliente, evitando superalavancagem financeira.
+
+Para isso, analisou-se a relação entre:
+
+* `capacidade_pagamento`
+* risco (`pd_produto`)
+* inadimplência observada
+* limite historicamente concedido
+
+Os clientes foram agrupados por faixas de capacidade e observou-se:
+
+* quanto maior a capacidade de pagamento, menor a PD média
+* quanto maior a capacidade, menor a inadimplência observada
+* maiores capacidades estavam associadas a limites mais elevados
+
+Por exemplo:
+
+clientes com baixa capacidade apresentaram:
+
+* PD média acima de 35%
+* inadimplência próxima de 10%
+* limite médio inferior a R$ 400
+
+enquanto clientes com maior capacidade apresentaram:
+
+* PD próxima de 26%
+* inadimplência próxima de 6%
+* limite médio superior a R$ 1.800
+
+Esse comportamento reforça que a capacidade de pagamento é uma restrição estrutural do problema e justifica a inclusão da restrição:
+
+$$L_i \leq M_i \times CapacidadePagamento_i$$
+
+onde (M_i) representa o multiplicador de alavancagem permitido para cada faixa de risco.
+
+Essa análise foi fundamental para a construção da tabela de multiplicadores.
+
+---
+
+**1.3.2.5 Distribuição da PD e Segmentação de Risco**
+
+Como o banco não disponibilizou diretamente uma tabela ótima de multiplicadores por cliente, tornou-se necessário construir uma estrutura paramétrica inicial.
+
+Para isso, foi analisada a distribuição da variável `pd_produto`.
+
+Resumo estatístico observado:
+
+* média: 0,321
+* mediana: 0,336
+* desvio padrão: 0,089
+
+Percentis principais:
+
+* P10 = 0,190
+* P25 = 0,260
+* P50 = 0,336
+* P75 = 0,394
+* P90 = 0,424
+
+Esses resultados mostram uma distribuição relativamente concentrada, com cauda superior relevante para clientes de maior risco.
+
+Essa análise permite definir faixas operacionais de risco para a política de crédito, por exemplo:
+
+* baixo risco
+* risco moderado
+* risco elevado
+* risco crítico
+
+e associar a cada faixa um multiplicador máximo de alavancagem.
+
+Exemplo conceitual:
+
+| Faixa de PD      | Multiplicador |
+| ---------------- | ------------: |
+| baixa PD         |           1,7 |
+| PD intermediária |           1,0 |
+| alta PD          |           0,4 |
+
+Essa abordagem evita decisões puramente arbitrárias e permite posterior calibração com o próprio modelo de otimização.
+
+---
+
+**1.3.2.6 Comparação entre Scores Internos e Scores Externos**
+
+Além do `score_interno`, a base contém:
+
+* `score_generico_1`
+* `score_generico_2`
+* `score_credito_cross`
+
+Esses scores representam bureaus externos ou interno entre produtos, além do risco consolidado de relacionamento bancário.
+
+Foi realizada uma análise comparando essas variáveis com a PD observada.
+
+O comportamento encontrado mostrou que:
+
+* à medida que a PD aumenta, os scores externos diminuem
+* o mesmo ocorre com o score cross
+* o score interno apresenta a relação mais consistente com inadimplência real
+
+Isso reforça o entendimento fornecido pelo parceiro: o score interno e a PD devem liderar a tomada de decisão enquanto scores externos devem atuar como variáveis complementares e não como drivers principais da política de concessão.
+
+Essa conclusão reduz ruído na modelagem e melhora a aderência ao processo real de crédito do banco.
+
+---
+
+A análise exploratória confirmou que:
+
+* a PD é a melhor variável de risco do problema
+* o score interno possui forte aderência ao comportamento observado
+* a capacidade de pagamento precisa atuar como restrição obrigatória
+* a carteira atual possui baseline de inadimplência que deve ser preservado
+* a construção de multiplicadores por faixa de risco é tecnicamente justificável
+
+Esses resultados sustentam diretamente a formulação matemática proposta e garantem que o modelo de otimização seja aderente tanto aos dados históricos quanto à lógica operacional do parceiro de negócio.
+
+### 1.4 Objetivo da modelagem
+
+O objetivo central do modelo de otimização é maximizar a rentabilidade esperada da carteira, respeitando as restrições operacionais e de risco definidas pelo parceiro, mantendo o índice de inadimplência em níveis compatíveis com a política atual e considerando a capacidade de pagamento de cada cliente.
+
+---
+
+### 1.5 Limitações da modelagem
+
+A modelagem apresenta as seguintes limitações que devem ser consideradas na interpretação dos resultados:
+
+* **Linearidade forçada**: para manter a velocidade de processamento, a função objetivo é linear e não considera efeitos não-lineares como rotativo ou juros compostos
+* **Dados históricos**: o modelo se baseia em comportamento passado e pode não capturar mudanças futuras no mercado ou comportamento do cliente
+* **Premissas pré-definidas**: multiplicadores e taxas de uso são determinados empiricamente e podem variar com estratégias comerciais
+* **Independência de clientes**: o modelo não considera possíveis correlações de default entre clientes
+* **Estabilidade econômica**: assume-se que as condições econômicas permanecem estáveis
+
+---
+
+## 2. Formulação Matemática Formal
+
+O problema é formulado como um modelo de otimização com variável contínua, com o objetivo de definir, para cada cliente elegível, o limite pré-aprovado ideal de forma a:
+
+* maximizar a rentabilidade esperada;
+* preservar o baseline atual de inadimplência;
+* respeitar a capacidade de pagamento;
+* aplicar políticas de crédito por faixa de risco;
+* manter a formulação operacional e linear.
+
+### 2.1 Conjuntos e Índices
+
+Define-se o conjunto de clientes elegíveis:
+
+$$i \in C$$
+
+onde:
+
+* $C$ representa o conjunto de clientes elegíveis para análise de crédito
+* $i$ é o índice do cliente
+
+Define-se também o conjunto de faixas de risco:
+
+$$g \in G$$
+
+onde:
+
+* $G$ representa o conjunto de faixas de risco definidas por clusters de PD
+* $g$ é o índice da faixa de risco
+
+Cada cliente $i$ é associado a uma faixa $g(i) \in G$, usada para aplicação dos multiplicadores de alavancagem.
+
+### 2.2 Parâmetros do Modelo
+
+Nesta formulação, os dados de entrada são separados das variáveis de decisão. Os parâmetros abaixo são considerados conhecidos antes da otimização.
+
+#### Parâmetros por cliente
+
+| Parâmetro | Descrição | Tipo |
+| --- | --- | --- |
+| $PD_i$ | probabilidade de inadimplência | entrada |
+| $CP_i$ | capacidade de pagamento | entrada |
+| $S_i$ | score de propensão de contratação bruto | entrada |
+| $U_i$ | taxa esperada de uso | entrada |
+| $M_{g(i)}$ | multiplicador máximo permitido para a faixa de risco | entrada |
+
+#### Parâmetros globais
+
+| Parâmetro | Valor | Descrição |
+| --- | ---: | --- |
+| $INT$ | 1,75% | taxa de interchange |
+| $LGD$ | 60% | loss given default adotado |
+| $L_{min}$ | R$ 200 | limite mínimo operacional |
+| $L_{max}$ | R$ 25.000 | limite máximo operacional |
+| $B_{fis}$ | 7,51% | baseline de inadimplência física |
+| $B_{fin}$ | 5,53% | baseline de inadimplência financeira |
+
+#### Detalhamento dos principais parâmetros
+
+**Interchange ($INT$)**
+
+Representa a remuneração do banco emissor sempre que o cliente utiliza o cartão em compras. Foi adotado o valor de 1,75%, conforme validado com o parceiro.
+
+$$INT = 1,75\%$$
+
+**Taxa de uso ($U_i$)**
+
+Nem todo limite concedido é efetivamente utilizado. A taxa de uso representa a parcela esperada do limite que será consumida pelo cliente. A premissa validada para o projeto foi de aproximadamente 70% a 80%.
+
+$$U_i \approx 70\% \text{ a } 80\%$$
+
+**LGD ($LGD$)**
+
+LGD significa Loss Given Default, isto é, o percentual efetivamente perdido quando ocorre inadimplência. Foi adotado o valor de 60% por representar uma premissa conservadora e coerente com operações de cartão de crédito sem garantia forte.
+
+$$LGD = 60\%$$
+
+Foi adotado LGD de 60% para o cálculo da perda esperada, considerando que o produto analisado (cartão de crédito para pessoa física) possui baixa garantia real, porém permite recuperação parcial via renegociação, cobrança e acordos posteriores.
+
+Relatórios públicos do Banco PAN indicam que as garantias são acessórias e não o principal fator de concessão, além da utilização da metodologia IFRS 9 para cálculo de perdas esperadas, baseada em PD, EAD e LGD.
+
+Dessa forma, foi considerada uma faixa defensável entre 50% e 70%, sendo 60% uma premissa conservadora e tecnicamente justificável para o modelo proposto.
+
+**EAD ($EAD_i$)**
+
+Antes da função objetivo, define-se a exposição esperada ao default como:
+
+$$EAD_i = L_i \cdot U_i$$
+
+onde:
+
+* $EAD_i$ é a exposição efetiva do cliente $i$;
+* $L_i$ é o limite concedido;
+* $U_i$ é a taxa esperada de uso.
+
+### 2.3 Pré-processamento e Normalização
+
+O pré-processamento é necessário para separar variáveis que alimentam o modelo de variáveis que são usadas apenas em análise exploratória ou calibração de regras.
+
+* $pd\_produto$ já representa uma probabilidade no intervalo $[0,1]$, portanto não requer normalização adicional.
+* Os scores $score\_interno$, $score\_generico\_1$, $score\_generico\_2$ e $score\_credito\_cross$ são utilizados apenas para segmentação, validação e construção das regras de política de crédito.
+* A variável $score\_propensao\_contrato$ é transformada em um proxy de priorização comercial por normalização Min-Max:
+
+$$P_i = \frac{S_i - S_{min}}{S_{max} - S_{min}}$$
+
+com:
+
+$$0 \leq P_i \leq 1$$
+
+onde:
+
+* $P_i$ representa a propensão comercial normalizada do cliente $i$
+* $S_{min}$ e $S_{max}$ são, respectivamente, o menor e o maior valor observados na base
+
+Esse parâmetro $P_i$ é usado como peso auxiliar na priorização comercial do modelo.
+
+### 2.4 Variáveis de Decisão
+
+#### 2.4.1 Variável contínua de limite
+
+$$L_i \in [0, L_{max}]$$
+
+onde:
+
+* $L_i$ representa o limite concedido ao cliente $i$
+
+Para garantir consistência entre aprovação e limite, aplica-se o vínculo:
+
+$$L_i \leq L_{max} \cdot X_i$$
+
+$$L_i \geq L_{min} \cdot X_i$$
+
+Esse vínculo garante que, se o cliente não for aprovado, então seu limite será nulo; e, se for aprovado, o limite respeitará o mínimo operacional.
+
+### 2.5 Função Objetivo
+
+A rentabilidade esperada por cliente é definida como a receita de interchange menos a perda esperada. Com a inclusão do peso de priorização comercial, a função objetivo fica:
+
+$$\max Z = \sum_{i \in C} P_i \cdot L_i \cdot U_i \cdot INT - (LGD \cdot PD_i \cdot EAD)$$
+
+onde:
+
+* $P_i$ é a propensão comercial de contratação do produto, já normalizada;
+* $L_i$ é o limite concedido;
+* $U_i$ é a taxa esperada de uso;
+* $INT$ é a taxa de interchange;
+* $LGD$ é a perda dada inadimplência;
+* $PD_i$ é a probabilidade de inadimplência;
+* $EAD_i$ é a exposição esperada à inadimplência.
+
+
+### 2.6 Restrições
+
+#### 2.6.1 Restrições operacionais de limite
+
+$$L_i \leq L_{max} \cdot X_i$$
+
+$$L_i \geq L_{min} \cdot X_i$$
+
+Essas restrições garantem coerência entre aprovação e limite concedido.
+
+#### 2.6.2 Restrição de capacidade de pagamento
+
+$$L_i \leq M_{g(i)} \cdot CP_i$$
+
+onde $M_{g(i)}$ é o multiplicador da faixa de risco do cliente $i$.
+
+#### 2.6.3 Restrição de monotonicidade de risco
+
+Se um cliente possui PD maior, não pode receber alavancagem maior do que um cliente menos arriscado:
+
+$$PD_a > PD_b \Rightarrow M_{g(a)} \leq M_{g(b)}$$
+
+Essa regra formaliza a política de crédito por risco.
+
+#### 2.6.4 Restrição de inadimplência física linearizada
+
+A forma fracionária observada no relatório foi transformada em uma desigualdade linear equivalente:
+
+$$\sum_{i \in C} PD_i \cdot X_i \leq B_{fis} \sum_{i \in C} X_i$$
+
+ou, de forma expandida:
+
+$$\sum_{i \in C} (PD_i - B_{fis}) \cdot X_i \leq 0$$
+
+onde:
+
+* $B_{fis} = 7,51\%$
+
+Essa formulação evita divisão por soma de variáveis de decisão e mantém a linearidade.
+
+#### 2.6.5 Restrição de inadimplência financeira linearizada
+
+Como o limite já é nulo quando o cliente não é aprovado, a restrição financeira pode ser escrita de forma linear como:
+
+$$\sum_{i \in C} PD_i \cdot L_i \leq B_{fin} \sum_{i \in C} L_i$$
+
+ou, equivalentemente:
+
+$$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
+
+onde:
+
+* $B_{fin} = 5,53\%$
+
+### 2.7 Regras de Política de Crédito
+
+As tabelas paramétricas passam a ser tratadas como regras de política de crédito, isto é, regras operacionais calibráveis com base em clusters de PD.
+
+#### Regra 1 — Faixas de risco
+
+| Faixa de PD | Faixa | Multiplicador $M_g$ |
+| --- | --- | ---: |
+| baixo | $PD_i \leq 0,25$ | 1,7 |
+| moderado | $0,25 < PD_i \leq 0,35$ | 1,0 |
+| alto | $PD_i > 0,35$ | 0,4 |
+
+#### Regra 2 — Uso de scores auxiliares
+
+Os scores $score\_interno$, $score\_generico\_1$, $score\_generico\_2$ e $score\_credito\_cross$ não entram diretamente na função objetivo. Eles são usados para validação da segmentação, construção de faixas de risco e calibragem das regras de crédito.
+
+#### Regra 3 — Propensão comercial
+
+O parâmetro $P_i$ atua como fator de priorização comercial. Clientes com maior propensão normalizada têm maior peso na função objetivo, desde que respeitem as restrições de risco e capacidade.
+
+### 2.8 Síntese da Formulação
+
+O modelo final pode ser resumido por:
+
+$$\max Z = \sum_{i \in C} P_i \cdot L_i \cdot U_i \cdot (INT - LGD \cdot PD_i)$$
+
+sujeito a:
+
+$$L_i \leq L_{max} \cdot X_i$$
+
+
+$$L_i \geq L_{min} \cdot X_i$$
+
+
+$$L_i \leq M_{g(i)} \cdot CP_i$$
+
+
+$$\sum_{i \in C} (PD_i - B_{fis}) \cdot X_i \leq 0$$
+
+
+$$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
+
+
+$$X_i \in \{0,1\},\quad L_i \in [0, L_{max}]$$
+
+
+## 3. Conclusão
+
+A modelagem matemática proposta impacta o projeto de forma direta ao transformar uma decisão de crédito baseada apenas em critérios qualitativos em uma estrutura analítica, replicável e auditável. Com isso, o projeto passa a contar com uma base formal para apoiar a definição de limites, a priorização de clientes e o controle de risco da carteira.
+
+Do ponto de vista prático, essa formulação permite:
+
+* padronizar a tomada de decisão entre clientes com perfis distintos;
+* equilibrar rentabilidade e risco de forma mensurável;
+* incorporar regras de política de crédito de forma explícita;
+* reduzir a subjetividade na concessão de limites;
+* facilitar a calibragem futura do modelo com novos dados;
+* apoiar a validação técnica e a governança da solução.
+
+Assim, a modelagem não apenas descreve o problema, mas estrutura uma solução operacional para o projeto, conectando negócio, dados e restrições matemáticas em uma mesma lógica de decisão.
