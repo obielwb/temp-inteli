@@ -39,9 +39,12 @@ Para evitar uma avaliação apenas intuitiva, as notas foram atribuídas com bas
 | 7. Atratividade comercial e potencial de ativação | 2 | 2 | 4 | Limites muito baixos reduzem conversão, uso e percepção de valor; limites muito altos deterioram a carteira. O PAN reconhece publicamente o cartão como instrumento de engajamento e retenção, e afirma que clientes podem receber mais limite conforme usam o cartão adequadamente. Isso reforça que o limite não é apenas um controle de risco, mas também uma alavanca comercial. |
 | 8. Flexibilidade para cenários e metas de negócio | 1 | 2 | 5 | Na abordagem tradicional, ajustar metas de produção, rentabilidade ou exposição exige retrabalho analítico. Regras fixas permitem alguns ajustes, mas com baixa finesse. A solução proposta incorpora metas e restrições como parâmetros, permitindo simular cenários de crescimento, conservadorismo ou mudança no apetite de risco sem redesenhar toda a política. |
 
-#### Figura 1. Curva de valor da matriz
+
 
 ![Gráfico da matriz de avaliação de valor](../assets/matriz_avaliacao_oceano_azul.svg)
+<figcaption style="text-align: center;">
+ Figura 1: Curva de valor da matriz
+</figcaption>
 
 ### 1.4. Leitura estratégica da matriz
 
@@ -142,54 +145,102 @@ DADE Baixa |    |       |         |        |
 
 ## 3. Canvas da Proposta de Valor
 
-### 3.1 Segmento de Cliente
+### 3.1 Contexto e nível de análise
 
-#### Cliente Direto (usuário da solução)
-> *[Times internos: Data Science e estratégia/políticas de crédito do Banco Pan.]*
+O Canvas da Proposta de Valor foi construído a partir do **cliente direto da solução**: os times internos do Banco PAN/BTG responsáveis por planejar, solicitar, avaliar e aprovar mudanças de política de limite para a carteira.
 
-#### Cliente Final (impactado pela solução)
-> *[Correntistas elegíveis à concessão de cartão de crédito.]*
+Essa escolha é coerente com o TAPI porque o uso da solução ocorre de maneira conjunta entre Data Science e estratégia de crédito, com integração futura ao motor de crédito. O Canvas também reconhece o **cliente final impactado**: os correntistas elegíveis ao cartão de crédito, que recebem limites mais ou menos adequados conforme a qualidade da política definida.
 
-### 3.2 Perfil do Cliente
+### 3.2 Segmento de cliente
 
-#### Tarefas do Cliente *(Customer Jobs)*
-> *[O que os times internos precisam fazer? Ex: definir limites pré-aprovados de forma sistemática, apresentar decisões auditáveis para liderança.]*
+#### Cliente direto
 
-- ...
-- ...
+- **Área de atuação:** time de políticas e estratégia de crédito do Banco PAN/BTG.
+- **Papel no processo:** planejar ajustes de política de limite, solicitar simulações, validar resultados e aprovar alterações.
+- **Objetivo:** definir limites pré-aprovados com critério, consistência e apoio analítico, equilibrando retorno, risco e capacidade de pagamento.
+- **Expectativa:** ajustar limites com agilidade e segurança de que a recomendação do modelo é coerente com o perfil do cliente.
+
+#### Stakeholders relacionados
+
+- **Data Science de crédito:** Executa e valida tecnicamente o modelo de otimização.
+- **Cliente final impactado:** correntistas elegíveis que recebem ofertas de limite mais compatíveis com seu perfil de risco e capacidade de pagamento.
+
+
+<img src="../assets//value-proposition-canvas.png">
+<figcaption style="text-align: center;">
+ Figura 2: Canvas da Proposta de Valor
+</figcaption>
+
+
+### 3.3 Perfil do cliente
+
+#### Tarefas do cliente *(Customer Jobs)*
+
+- **Planejar e ajustar políticas de limite de crédito**, considerando apetite de risco, metas de produção e capacidade de pagamento dos clientes.
+- **Solicitar e avaliar simulações de cenários**, comparando alternativas de limite antes de aprovar mudanças de política.
+- **Validar tecnicamente as recomendações de limite**, garantindo coerência com o perfil de cada segmento de cliente.
+- **Aprovar decisões com agilidade e segurança técnica**, dentro das restrições operacionais e de governança do banco.
+- **Acompanhar o impacto das políticas de limite** sobre inadimplência, rentabilidade e ativação da carteira.
 
 #### Dores *(Pains)*
-> *[Problemas gerados pela situação atual. Ex: dificuldade em equilibrar risco e rentabilidade; decisões pouco escaláveis; possibilidade de limites inadequados ao perfil; aumento de inadimplência ou perda de atratividade.]*
 
-- ...
-- ...
+- **Dificuldade em equilibrar atratividade, risco e retorno simultaneamente**: limites baixos reduzem conversão; limites altos elevam exposição e perdas.
+- **Dependência de critérios empíricos e heurísticos**, sem formulação estruturada que permita comparar alternativas de forma objetiva.
+- **Retrabalho recorrente entre negócio e Data Science**: pequenas mudanças de parâmetro exigem nova solicitação, execução e validação.
+- **Baixa explicabilidade da recomendação final**, tornando a defesa da política mais vulnerável a questionamentos internos.
+- **Risco de desalinhamento entre limite ofertado e capacidade de pagamento** do cliente, especialmente em perfis de maior risco.
 
 #### Ganhos *(Gains)*
-> *[Benefícios desejados. Ex: maior aderência entre limite e capacidade de pagamento; melhor balanceamento risco-retorno; maior consistência na decisão.]*
 
-- ...
-- ...
+- **Recomendações de limite claras e justificáveis**, com racional técnico que sustenta a defesa da política internamente.
+- **Visibilidade simultânea de risco e rentabilidade**, facilitando o balanceamento entre crescimento da carteira e controle de inadimplência.
+- **Agilidade para ajustar limites** frente a mudanças de mercado, metas ou apetite de risco, sem retrabalho manual extenso.
+- **Maior precisão e personalização da concessão**, evitando limites genéricos para perfis economicamente distintos.
+- **Governança mais robusta**, com função objetivo, restrições e premissas documentadas para auditoria e validação.
 
-### 3.3 Mapa de Valor da Solução
+### 3.4 Mapa de valor da solução
 
 #### Produtos e Serviços
-> *[Descrever objetivamente o que está sendo entregue: modelo de otimização linear em Python que define limites pré-aprovados por cliente ou cluster, respeitando restrições de inadimplência física, financeira e capacidade de pagamento.]*
+
+- **Modelo de otimização linear** para definição ótima de limites pré-aprovados de cartão de crédito.
+- **Formulação matemática documentada**, contendo função objetivo, variáveis de decisão, parâmetros, premissas e restrições utilizadas.
+- **Recomendação de limite por cliente ou por cluster de alta granularidade**, com preferência por decisão individualizada e possibilidade de solução clusterizada com no mínimo 100 clusters.
+- **Função objetivo orientada à maximização do retorno esperado**, considerando simplificações lineares aderentes ao escopo do projeto, como receitas de interchange e perda esperada.
+- **Restrições de risco da carteira**, contemplando inadimplência física e inadimplência financeira.
+- **Restrições de capacidade de pagamento e alavancagem**, evitando maior alavancagem para clientes de pior perfil de risco.
 
 #### Aliviadores de Dor *(Pain Relievers)*
-> *[Como a solução elimina ou reduz cada dor identificada acima.]*
 
-- ...
-- ...
+- **Substitui critérios empíricos por uma formulação matemática auditável**, reduzindo dependência de heurísticas e julgamento manual.
+- **Integra risco, retorno e capacidade de pagamento em uma única formulação**, eliminando a necessidade de equilibrar esses objetivos de forma manual. 
+- **Parametriza metas e restrições dentro do modelo**, reduzindo o retrabalho entre negócio e Data Science a cada mudança de política.
+- **Aumenta a explicabilidade da recomendação**, pois cada limite sugerido decorre de função objetivo e restrições previamente documentadas.
+- **Impõe restrições de risco e capacidade de pagamento**, evitando tanto limites excessivos para clientes arriscados quanto restrições desnecessárias para bons perfis.
 
 #### Criadores de Ganho *(Gain Creators)*
-> *[Como a solução gera os benefícios identificados acima.]*
 
-- ...
-- ...
+- **Gera recomendações de limite mais aderentes ao perfil do cliente**, combinando renda, capacidade de pagamento, scores e risco esperado.
+- **Maximiza o retorno esperado da carteira**, direcionando maior exposição para clientes com melhor relação risco-retorno.
+- **Permite avaliar trade-offs de forma objetiva**, como volume ofertado versus inadimplência financeira ou rentabilidade versus aprovação.
+- **Apoia respostas ágeis a mudanças de estratégia**, pois metas e restrições são ajustáveis por parâmetro sem redesenhar o modelo.
+- **Cria base para evolução contínua da política de crédito**, incluindo revisões periódicas de limite e novas restrições de negócio.
 
-### 3.4 Figura do Canvas
+### 3.5 Encaixe entre dores, ganhos e solução
 
-> *[Inserir aqui a figura do Value Proposition Canvas preenchida.]*
+| Elemento do perfil do cliente | Situação atual | Resposta da solução proposta |
+|---|---|---|
+| Definir limites com segurança | Políticas aprovadas sem critério estruturado podem ser apenas a opção "menos pior" disponível | O modelo compara cenários e recomenda limites com base em objetivo econômico e restrições explícitas |
+| Equilibrar risco e retorno | A decisão precisa considerar inadimplência, rentabilidade, capacidade de pagamento e atratividade de forma simultânea | A função objetivo maximiza retorno esperado enquanto restrições limitam risco físico, financeiro e alavancagem |
+| Reduzir retrabalho operacional | Pequenas alterações de parâmetro exigem nova solicitação ao time técnico, nova execução e nova validação | A solução em Python parametriza entradas e saídas, tornando simulações futuras mais ágeis e estruturadas |
+| Interpretar e defender resultados | Recomendações sem racional explícito ficam vulneráveis a questionamentos de liderança e governança | A documentação técnica apresenta função objetivo, premissas, restrições e interpretação econômica dos resultados |
+| Garantir governança e auditabilidade | Decisões de crédito precisam ser defensáveis, auditáveis e integráveis ao ambiente governado | O modelo explicita regras, variáveis, restrições e limites operacionais, criando rastreabilidade decisória |
+
+
+### 3.6 Síntese da proposta de valor
+
+A solução proposta entrega valor ao Banco PAN/BTG ao permitir que o time de políticas de crédito defina limites pré-aprovados de forma mais científica, ágil e governada, substituindo um processo dependente de simulações pontuais e validações manuais por uma lógica estruturada de otimização, capaz de mostrar como cada decisão afeta risco, retorno e aderência à capacidade de pagamento.
+
+Do ponto de vista do banco, a proposta reduz o risco de conceder limites inadequados, melhora a alocação de exposição da carteira e cria uma base mais robusta para tomada de decisão em crédito massificado. Do ponto de vista do correntista elegível, o impacto esperado é receber uma oferta de limite mais compatível com seu perfil financeiro, favorecendo a atratividade do produto sem estimular endividamento incompatível com sua capacidade de pagamento.
 
 ---
 
