@@ -579,9 +579,9 @@ onde:
 
 * $B_{fin} = 5,53\%$
 
-### 2.7 Tabelas Paramétricas de Multiplicadores de Alavancagem
+### 2.7 Definição dos Multiplicadores de Alavancagem
 
-Como o banco não disponibilizou diretamente uma política ótima de concessão de limites por cliente, foi necessário propor estruturas paramétricas iniciais para controlar a relação entre risco e alavancagem financeira.
+Como o banco não disponibilizou diretamente uma política ótima de concessão de limites por cliente, foi necessário propor uma estrutura paramétrica para controlar a relação entre risco e alavancagem financeira.
 
 A lógica central é:
 
@@ -599,106 +599,19 @@ O banco parceiro validou durante workshop com a turma que:
 * clientes mais arriscados devem possuir multiplicadores progressivamente menores
 * clientes de maior risco nunca podem possuir maior alavancagem que clientes menos arriscados
 
-Como ainda não existe a solução ótima calibrada pelo modelo, foram estruturadas três propostas iniciais de tabelas paramétricas, que serão posteriormente testadas e ajustadas.
-
-#### Opção 1 — Tabela Conservadora por Faixas Amplas de PD
-
-Esta abordagem utiliza poucas faixas de risco e maior conservadorismo operacional. É a estrutura mais simples e de maior interpretabilidade para validação com stakeholders.
+A tabela adotada pela equipe utiliza algumas faixas de PD, priorizando facilidade e interpretabilidade para validação com stakeholders:
 
 | Faixa de PD | Multiplicador ($M_i$) | Interpretação |
 | --- | ---: | --- |
-| $PD_i \leq 0,25$ | 1,70 | Baixo risco |
-| $0,25 < PD_i \leq 0,35$ | 1,00 | Risco moderado |
-| $PD_i > 0,35$ | 0,40 | Alto risco |
+| $PD_i \leq 0,10$ | 1,70 | Risco mínimo |
+| $0,10 < PD_i \leq 0,15$ | 1,40 | Risco baixo  |
+| $0,15 < PD_i \leq 0,20$ | 1,00 | Risco moderado |
+| $0,20 < PD_i \leq 0,30$ | 0,60 | Risco alto |
+| $PD_i > 0,30$ | 0,30 | Risco muito alto |
 
 **Justificativa**
 
-Essa proposta parte da distribuição observada da variável `pd_produto`, onde:
-
-* percentil 25 ≈ 0,26
-* mediana ≈ 0,34
-
-Isso permite separar a carteira em:
-
-* clientes premium
-* clientes intermediários
-* clientes sensíveis ao risco
-
-#### Opção 2 — Tabela Gradual por Percentis de PD
-
-Nesta abordagem, a alavancagem é distribuída de forma mais suave e progressiva, evitando saltos bruscos entre clientes com risco semelhante.
-
-| Faixa de PD | Multiplicador ($M_i$) |
-| --- | ---: |
-| $PD_i \leq P10$ | 1,70 |
-| $P10 < PD_i \leq P25$ | 1,50 |
-| $P25 < PD_i \leq P50$ | 1,20 |
-| $P50 < PD_i \leq P75$ | 0,90 |
-| $P75 < PD_i \leq P90$ | 0,60 |
-| $PD_i > P90$ | 0,40 |
-
-Utilizando os percentis observados nos dados das 3 safras disponíveis:
-
-* $P10 = 0,19$
-* $P25 = 0,26$
-* $P50 = 0,34$
-* $P75 = 0,39$
-* $P90 = 0,42$
-
-**Justificativa**
-
-Essa abordagem utiliza a própria distribuição estatística da carteira para calibrar os grupos.
-
-As vantagens são:
-
-* maior aderência aos dados históricos
-* menor arbitrariedade
-* melhor granularidade para otimização
-
-#### Opção 3 — Tabela por Score Interno + PD
-
-Esta proposta combina duas dimensões:
-
-* risco probabilístico ($pd\_produto$)
-* qualidade de crédito ($score\_interno$)
-
-A ideia é evitar que clientes com boa PD momentânea, mas score estrutural ruim, recebam alavancagem excessiva.
-
-| Condição | Multiplicador ($M_i$) |
-| --- | ---: |
-| Baixa PD + Alto Score | 1,70 |
-| Baixa PD + Score Médio | 1,30 |
-| Média PD + Alto Score | 1,10 |
-| Média PD + Score Médio | 0,80 |
-| Alta PD + Qualquer Score | 0,40 |
-
-**Exemplo Operacional**
-
-| PD | Score Interno | Multiplicador |
-| --- | ---: | ---: |
-| $\leq 0,25$ | $\geq 750$ | 1,70 |
-| $\leq 0,25$ | $< 750$ | 1,30 |
-| $0,25$–$0,35$ | $\geq 700$ | 1,10 |
-| $0,25$–$0,35$ | $< 700$ | 0,80 |
-| $> 0,35$ | qualquer | 0,40 |
-
-**Justificativa**
-
-A análise exploratória mostrou que:
-
-* o score interno possui forte aderência à inadimplência observada
-* scores maiores recebem limites historicamente superiores
-* o parceiro validou que o score interno deve ser usado como principal score auxiliar
-
-#### Comparação entre as três abordagens
-
-| Critério | Opção 1 | Opção 2 | Opção 3 |
-| --- | --- | --- | --- |
-| Simplicidade | Alta | Média | Média |
-| Robustez estatística | Média | Alta | Alta |
-| Facilidade de defesa | Alta | Alta | Média |
-| Aderência operacional | Média | Alta | Muito Alta |
-| Complexidade de implementação | Baixa | Média | Alta |
+Os limites foram definidos com mais detalhe nas faixas de menor risco, onde há mais clientes e maior potencial de retorno. Os cortes em 0,10, 0,15 e 0,20 ajudam a separar melhor os perfis de maior qualidade e mais confiaveis. Já entre 0,20 e 0,30, os clientes são agrupados como risco alto, com menor alavancagem, e acima de 0,30 ficam os de risco muito alto, com o menor multiplicador. A estrutura também segue as regras de monotonicidade de risco da seção 2.6.3 e pode ser ajustada no futuro conforme os resultados do modelo.
 
 ### 2.8 Síntese da Formulação
 
@@ -724,6 +637,8 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
 
 $$X_i \in \{0,1\},\quad L_i \in [0, L_{max}]$$
+
+---
 
 ## 3. Limitações da modelagem e análise dos efeitos de mudanças em parâmetros
 
