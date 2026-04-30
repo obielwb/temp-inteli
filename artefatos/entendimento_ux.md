@@ -17,7 +17,6 @@
 **Nome da Persona:** Ana Júlia Ferreira
 **Cargo:** Cientista de dados pleno
 **Área de atuação:** Desenvolvimento de soluções voltadas para concessão de crédito
-**Nível de experiência:** 6 anos no Banco Pan
 
 &emsp; Ana Júlia é a responsável por desenvolver e manter os algoritmos de propensão e risco que alimentam as decisões do banco. Ela possui um perfil técnico profundo, mas sente o desgaste do fluxo atual de trabalho. Como persona secundária, seu papel no projeto é garantir que o motor de cálculo (backend) seja escalável, correto conforme limites pré-estabelecidos e que a lógica de otimização integrada ao dashboard seja matematicamente válida.
 
@@ -53,8 +52,7 @@
 
 **Nome da Persona:** Ygor Schneider  
 **Cargo/Função:** Analista de Políticas de Crédito  
-**Área de atuação:** Políticas de crédito para carteira de cartões  
-**Nível de experiência:** Pleno  
+**Área de atuação:** Políticas de crédito para carteira de cartões
 
 #### 3.2.3 Quem é essa Persona
 
