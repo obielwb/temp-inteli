@@ -84,12 +84,27 @@ cd g03
 # Crie um ambiente virtual (recomendado)
 python -m venv venv
 source venv/bin/activate  # No Windows: venv\Scripts\activate
-
-# Instale as bibliotecas necessárias
-pip install [NOME_DAS_BIBLIOTECAS]
 ```
 
 ## Como rodar o projeto
+
+### Executar o notebook
+
+#### Opcao 1: Jupyter
+
+```bash
+# Rode o notebook
+jupyter notebook notebooks/notebook.ipynb
+```
+
+Com o ambiente virtual ativado, abra o notebook no navegador e execute as celulas na ordem.
+
+#### Opcao 2: VS Code ou outra IDE
+
+1. Instale as extensoes Python e Jupyter (VS Code).
+2. Abra o arquivo `notebooks/notebook.ipynb` na IDE.
+3. Selecione o interpretador Python do ambiente virtual `venv`.
+4. Execute as celulas na ordem.
 
 
 
