@@ -96,6 +96,9 @@
 |----|---------|------------|-----------------------------|-----------------------------|
 | US01 | Ana Júlia | Como cientista de dados, eu quero definir quais variáveis e faixas de valores o analista de crédito pode manipular no dashboard, para garantir a integridade estatística do modelo e evitar resultados incoerentes. | Necessidade: Garantir a robustez e a segurança matemática dos resultados gerados no front-end. | Redução de conversas extensas para explicar erros de processamento e maior confiança nos dados gerados. |
 | US02 | Ygor Schneider | Como analista de política de crédito, eu quero testar rapidamente diferentes cenários de política de crédito, para validar o impacto de novas variáveis antes da implementação real. | Dor: Dificuldade em testar rapidamente diferentes cenários. | Agilidade e embasamento estatístico para propor mudanças estratégicas ao negócio. |
+| US03 | Ygor Schneider | Como analista de política de crédito, eu quero comparar o cenário atual com o cenário simulado, para avaliar diferenças em risco, retorno esperado e distribuição dos limites antes de propor uma nova política. | Necessidade: Visualizar o impacto de cada decisão em risco e rentabilidade. | Maior clareza para defender recomendações de política com base em cenários comparáveis e critérios objetivos. |
+| US04 | Ygor Schneider | Como analista de política de crédito, eu quero visualizar indicadores consolidados de inadimplência física, inadimplência financeira, retorno esperado e volume de limite ofertado, para avaliar se a política simulada está aderente às metas da carteira. | Necessidade: Avaliar risco e retorno de forma integrada antes da tomada de decisão. | Decisões mais seguras, interpretáveis e alinhadas ao apetite de risco e aos objetivos estratégicos da área de crédito. |
+| US05 | Ana Júlia | Como cientista de dados, eu quero que cada simulação registre os parâmetros utilizados, os resultados gerados e o responsável pela execução, para garantir rastreabilidade técnica e facilitar auditoria ou revisão posterior. | Necessidade: Manter governança, rastreabilidade e consistência no uso da solução analítica. | Maior controle sobre o uso do modelo, redução de ambiguidades em análises futuras e fortalecimento da confiabilidade do processo. |
 
 ### Descrição das User Stories
 
@@ -139,6 +142,69 @@
 - **Estimable:** O escopo pode ser estimado com clareza, pois envolve a criação de um modo de simulação, definição de parâmetros editáveis e exibição de resultados comparativos.
 - **Small:** A história é suficientemente específica, pois se concentra apenas na simulação e comparação de cenários, sem abranger aprovação final, publicação da política ou alteração de dados produtivos.
 - **Testable:** A funcionalidade pode ser validada verificando se as alterações nos parâmetros geram resultados coerentes, se o cenário simulado não altera dados em produção e se os indicadores comparativos são exibidos corretamente.
+
+### US03: Comparação entre Cenário Atual e Cenário Simulado (Ygor)
+
+**Descrição:** Como analista de política de crédito, eu quero comparar o cenário atual com o cenário simulado, para avaliar diferenças em risco, retorno esperado e distribuição dos limites antes de propor uma nova política.
+
+### Critérios de aceite
+
+- O sistema deve apresentar uma comparação entre o cenário atual e o cenário simulado.
+- A comparação deve incluir indicadores de risco, retorno esperado e distribuição dos limites sugeridos.
+- O usuário deve conseguir identificar de forma clara as principais diferenças entre os cenários.
+- A visualização deve apoiar a análise sem alterar políticas ou dados em produção.
+- O sistema deve permitir que o usuário utilize a comparação como insumo para discussão e validação interna.
+
+#### Por que é INVEST
+
+- **Independent:** A funcionalidade pode ser desenvolvida separadamente do fluxo de aprovação da política, pois se concentra apenas na comparação de cenários.
+- **Negotiable:** Os indicadores exibidos e o formato visual da comparação podem ser refinados junto às áreas de Políticas de Crédito e Ciência de Dados.
+- **Valuable:** Gera valor direto para Ygor ao permitir que ele compreenda os efeitos de uma alteração antes de propor sua aplicação.
+- **Estimable:** O escopo é mensurável, pois envolve exibir dois cenários e comparar métricas previamente definidas.
+- **Small:** A história é objetiva, focada na comparação entre cenário atual e cenário simulado.
+- **Testable:** Pode ser validada verificando se os dados dos dois cenários são exibidos corretamente e se as diferenças entre eles são calculadas de forma consistente.
+
+### US04: Visualização de Indicadores Consolidados da Carteira (Ygor)
+
+**Descrição:** Como analista de política de crédito, eu quero visualizar indicadores consolidados de inadimplência física, inadimplência financeira, retorno esperado e volume de limite ofertado, para avaliar se a política simulada está aderente às metas da carteira.
+
+### Critérios de aceite
+
+- O sistema deve exibir indicadores consolidados da simulação realizada.
+- Os indicadores devem incluir, no mínimo, inadimplência física, inadimplência financeira, retorno esperado e volume total de limite ofertado.
+- A aplicação deve apresentar os indicadores de forma clara e compreensível para usuários de negócio.
+- O usuário deve conseguir avaliar se o cenário simulado respeita os critérios definidos para risco e retorno.
+- A visualização deve permitir análise agregada da carteira, sem exigir validação manual linha a linha.
+
+#### Por que é INVEST
+
+- **Independent:** A funcionalidade pode ser entregue como um painel de indicadores independente da execução do modelo.
+- **Negotiable:** Os indicadores prioritários e sua forma de apresentação podem ser ajustados conforme feedback das áreas envolvidas.
+- **Valuable:** Ajuda Ygor a tomar decisões mais seguras ao concentrar métricas relevantes da carteira em uma visão única.
+- **Estimable:** O esforço pode ser estimado a partir da quantidade de métricas, regras de cálculo e componentes visuais necessários.
+- **Small:** A história se limita à visualização consolidada dos principais indicadores da simulação.
+- **Testable:** Pode ser validada conferindo se os indicadores exibidos correspondem corretamente aos resultados gerados pela simulação.
+
+### US05: Registro e Rastreabilidade das Simulações (Ana Júlia)
+
+**Descrição:** Como cientista de dados, eu quero que cada simulação registre os parâmetros utilizados, os resultados gerados e o responsável pela execução, para garantir rastreabilidade técnica e facilitar auditoria ou revisão posterior.
+
+### Critérios de aceite
+
+- O sistema deve registrar os parâmetros utilizados em cada simulação.
+- O sistema deve armazenar os principais resultados gerados pela rodada simulada.
+- O sistema deve identificar o usuário responsável pela execução da simulação.
+- As informações registradas devem permitir revisão posterior do cenário analisado.
+- O histórico deve apoiar governança técnica e entendimento das decisões tomadas, sem expor dados sensíveis de forma inadequada.
+
+#### Por que é INVEST
+
+- **Independent:** A funcionalidade pode ser implementada como camada de registro das simulações, sem depender diretamente da interface de comparação de cenários.
+- **Negotiable:** O nível de detalhe registrado e o formato do histórico podem ser definidos em conjunto com Ciência de Dados, Políticas de Crédito e requisitos de governança.
+- **Valuable:** Gera valor para Ana Júlia ao aumentar o controle sobre o uso da solução e facilitar revisões técnicas futuras.
+- **Estimable:** O escopo é claro, pois envolve armazenar parâmetros, resultados e identificação da execução.
+- **Small:** A história é específica, focada apenas no registro e rastreabilidade das simulações.
+- **Testable:** Pode ser validada verificando se cada simulação gera um registro completo, consultável e coerente com os parâmetros utilizados.
 
 ## 4. Jornada do Usuário
 
