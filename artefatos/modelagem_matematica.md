@@ -700,12 +700,6 @@ A análise exploratória mostrou que:
 | Aderência operacional | Média | Alta | Muito Alta |
 | Complexidade de implementação | Baixa | Média | Alta |
 
-#### Uso dos demais scores
-
-Os scores $score\_interno$, $score\_generico\_1$, $score\_generico\_2$ e $score\_credito\_cross$ não entram diretamente na função objetivo. Eles são usados para validação da segmentação, construção das faixas de risco e calibragem das regras de crédito.
-
-Além disso, o parâmetro $P_i$ continua atuando como fator de priorização comercial. Clientes com maior propensão normalizada têm maior peso na função objetivo, desde que respeitem as restrições de risco e capacidade.
-
 ### 2.8 Síntese da Formulação
 
 O modelo final pode ser resumido por:
