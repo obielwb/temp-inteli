@@ -111,28 +111,34 @@
 
 #### Por que é INVEST
 
-- Independent: A API pode ser desenvolvida e testada em ambiente de backend isoladamente da interface visual do dashboard.
-- Negotiable: O formato exato dos dados de entrada e saída pode ser discutido entre o desenvolvedor front-end e a Ana Júlia.
-- Valuable: Elimina o "middleware humano", acabando com o retrabalho de rodar scripts manuais a cada pedido do time de crédito.
-- Estimable: O time de dados consegue prever o esforço com base na complexidade do modelo preditivo atual.
-- Small: Foca exclusivamente na camada de comunicação (exposição do modelo), não na criação de um modelo novo.
-- Testable: É possível validar a história através de testes de integração automatizados.
+- **Independent:** A API pode ser desenvolvida e testada em ambiente de backend isoladamente da interface visual do dashboard.
+- **Negotiable:** O formato exato dos dados de entrada e saída pode ser discutido entre o desenvolvedor front-end e a Ana Júlia.
+- **Valuable:** Elimina o "middleware humano", acabando com o retrabalho de rodar scripts manuais a cada pedido do time de crédito.
+- **Estimable:** O time de dados consegue prever o esforço com base na complexidade do modelo preditivo atual.
+- **Small:** Foca exclusivamente na camada de comunicação (exposição do modelo), não na criação de um modelo novo.
+- **Testable:** É possível validar a história através de testes de integração automatizados.
 
-### US02: Simulador de Cenários (Ygor)
+### US02: Simulador de Cenários de Política de Crédito (Ygor)
 
-**Descrição:** Um ambiente de testes onde o Ygor pode mudar uma variável e ver o impacto em toda a base antes de publicar a decisão.
+**Descrição:** Como analista de políticas de crédito, eu quero simular diferentes cenários de definição de limites pré-aprovados, para avaliar o impacto das alterações antes de encaminhar uma nova política para validação ou implementação.
 
 ### Critérios de aceite
 
-- Opção de "Modo Simulação" que não altera os dados em produção.
-- Geração de gráfico comparativo (Cenário Atual vs. Cenário Simulado).
-- Tempo de processamento da simulação inferior a 5 minutos para uma amostra de 10k clientes (valores estimados).
+- O sistema deve disponibilizar um **Modo Simulação**, permitindo testar alterações de parâmetros sem modificar dados ou políticas em produção.
+- O usuário deve conseguir alterar apenas parâmetros previamente autorizados, garantindo aderência às regras de negócio e evitando simulações incoerentes.
+- A aplicação deve apresentar uma comparação clara entre **Cenário Atual** e **Cenário Simulado**.
+- A comparação deve incluir, no mínimo, indicadores relacionados a risco, retorno esperado e distribuição dos limites sugeridos.
+- O sistema deve permitir que o usuário identifique rapidamente o impacto da simulação sobre a carteira antes de tomar uma decisão.
+- A simulação deve ser processada em tempo adequado para apoiar a rotina de análise, considerando uma amostra representativa da base de clientes.
 
 #### Por que é INVEST
 
-- Small: Pode ser implementado como uma cópia do ambiente de cálculo em memória.
-- Valuable: Resolve a Dor de "dificuldade em testar rapidamente diferentes cenários".
-- Testable: Verificado se a simulação reflete fielmente as mudanças nos parâmetros de entrada.
+- **Independent:** A funcionalidade pode ser desenvolvida e validada de forma independente, pois o simulador utiliza parâmetros de entrada e gera resultados comparativos sem depender da publicação da política em produção.
+- **Negotiable:** Os parâmetros disponíveis para simulação, os indicadores exibidos e o formato das visualizações podem ser refinados junto ao time de Políticas de Crédito e Ciência de Dados.
+- **Valuable:** Gera valor direto para Ygor ao permitir testes rápidos de cenários, reduzir dependência do time técnico e aumentar a segurança na escolha da política de limite.
+- **Estimable:** O escopo pode ser estimado com clareza, pois envolve a criação de um modo de simulação, definição de parâmetros editáveis e exibição de resultados comparativos.
+- **Small:** A história é suficientemente específica, pois se concentra apenas na simulação e comparação de cenários, sem abranger aprovação final, publicação da política ou alteração de dados produtivos.
+- **Testable:** A funcionalidade pode ser validada verificando se as alterações nos parâmetros geram resultados coerentes, se o cenário simulado não altera dados em produção e se os indicadores comparativos são exibidos corretamente.
 
 ## 4. Jornada do Usuário
 
