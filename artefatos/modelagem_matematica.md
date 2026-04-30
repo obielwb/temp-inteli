@@ -218,19 +218,37 @@ Esse vínculo garante que, se o cliente não for aprovado, então seu limite ser
 
 ### 2.5 Função Objetivo
 
-A rentabilidade esperada por cliente é definida como a receita de interchange menos a perda esperada. Com a inclusão do peso de priorização comercial, a função objetivo fica:
+O objetivo central do modelo é maximizar a rentabilidade total esperada da carteira. A rentabilidade de cada cliente é composta por dois pilares fundamentais:
 
-$$\max Z = \sum_{i \in C} P_i \cdot L_i \cdot U_i \cdot INT - (LGD \cdot PD_i \cdot EAD)$$
+**1. Renda Esperada**
+
+Representa o ganho operacional bruto esperado da utilização do cartão por meio da taxa de interchange:
+
+$$\text{Renda Esperada}_i = INT \times U_i \times L_i \times P_i$$
+
+**2. Perda Esperada**
+
+Representa o risco de crédito materializado em perda financeira:
+
+$$\text{Perda Esperada}_i = LGD \times PD_i \times EAD_i$$
+
+Dessa forma, a função objetivo consolidada que o modelo busca maximizar é:
+
+$$\max Z = \sum_{i \in C} (\text{Renda Esperada}_i - \text{Perda Esperada}_i)$$
+
+Ou, substituindo pelas variáveis formais:
+
+$$\max Z = \sum_{i \in C} (P_i \cdot L_i \cdot U_i \cdot INT) - (LGD \cdot PD_i \cdot EAD_i)$$
 
 onde:
 
-* $P_i$ é a propensão comercial de contratação do produto, já normalizada;
-* $L_i$ é o limite concedido;
-* $U_i$ é a taxa esperada de uso;
-* $INT$ é a taxa de interchange;
-* $LGD$ é a perda dada inadimplência;
-* $PD_i$ é a probabilidade de inadimplência;
-* $EAD_i$ é a exposição esperada à inadimplência.
+* $P_i$: propensão comercial de contratação do produto (já normalizada);
+* $L_i$: limite concedido àquele cliente (variável de decisão);
+* $U_i$: taxa esperada de uso do limite;
+* $INT$: taxa de interchange;
+* $LGD$: perda dada inadimplência (*Loss Given Default*);
+* $PD_i$: probabilidade de inadimplência (*Probability of Default*);
+* $EAD_i$: exposição esperada à inadimplência (*Exposure at Default*).
 
 
 ### 2.6 Restrições
