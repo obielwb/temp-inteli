@@ -43,46 +43,46 @@
 
 &emsp; Para Ana Júlia, a solução é um ganhador de produtividade. Ao fornecer um dashboard onde a persona de crédito tem autonomia, a Ana Júlia elimina a necessidade de uma troca constante de e-mails e reuniões de alinhamento técnico. Ela ganha liberdade para focar na evolução do modelo, sabendo que a aplicação das regras de negócio e a validação de coerência dos limites estão agora nas mãos de quem realmente detém o conhecimento de mercado, de forma automatizada e segura.
 
-### 3.2 Persona 2
+### 2.2 Persona 2 - Ygor Schneider
 
-#### 3.2.1 Imagem da Persona
+#### 2.2.1 Imagem da Persona
 ![Persona 2 - Ygor Schneider](/assets/ygorsch.png)
 
-#### 3.2.2 Identificação
+#### 2.2.2 Identificação
 
 **Nome da Persona:** Ygor Schneider  
 **Cargo/Função:** Analista de Políticas de Crédito  
 **Área de atuação:** Políticas de crédito para carteira de cartões
 
-#### 3.2.3 Quem é essa Persona
+#### 2.2.3 Quem é essa Persona
 
 &emsp; Ygor Schneider representa o profissional do time de Políticas de Crédito responsável por apoiar a definição, revisão e validação de estratégias relacionadas aos limites pré-aprovados de cartão. Sua atuação está diretamente conectada ao equilíbrio entre crescimento da carteira, controle de risco, aderência às regras internas e sustentabilidade financeira das decisões de concessão.
 
 &emsp; No contexto do projeto, Ygor é uma Persona central porque utiliza os resultados da solução para avaliar cenários, validar recomendações de limite e sustentar decisões de política de crédito com maior segurança analítica. Ele não atua apenas como consumidor de uma saída técnica, mas como usuário de negócio que precisa compreender, comparar e defender as recomendações geradas pela solução.
 
-#### 3.2.4 Contexto de atuação
+#### 2.2.4 Contexto de atuação
 
 &emsp; Ygor trabalha em um ambiente de decisão sensível, no qual alterações nos limites ofertados podem impactar diretamente a conversão de clientes, o retorno esperado e o risco de inadimplência da carteira. Em sua rotina, precisa lidar com metas de negócio, restrições de crédito, capacidade de pagamento dos clientes e necessidade de justificar tecnicamente as decisões tomadas.
 
 &emsp; Antes da solução proposta, parte desse processo dependia de análises manuais, trocas com o time técnico e avaliações empíricas sobre quais limites seriam mais adequados. Isso tornava o fluxo mais lento, menos autônomo e mais sujeito a retrabalho. Com a aplicação de uma solução estruturada de otimização, espera-se que sua tomada de decisão passe a ser mais objetiva, rastreável e orientada por cenários comparáveis.
 
-#### 3.2.5 Objetivos principais
+#### 2.2.5 Objetivos principais
 
 - Definir limites pré-aprovados com mais critério, consistência e apoio analítico.
 - Equilibrar retorno esperado, risco de inadimplência e aderência à política de crédito.
 - Ganhar eficiência, escalabilidade e segurança na tomada de decisão.
 
-#### 3.2.6 Principais dores
+#### 2.2.6 Principais dores
 
 - Dificuldade em equilibrar atratividade da oferta, risco de inadimplência e retorno financeiro ao mesmo tempo.
 - Dependência de critérios parcialmente empíricos, o que dificulta defender tecnicamente as decisões de política de crédito.
 
-#### 3.2.7 Necessidades principais
+#### 2.2.7 Necessidades principais
 
 - Receber recomendações de limite claras e justificáveis, para apoiar decisões com segurança e consistência.
 - Visualizar o impacto de cada decisão em risco e rentabilidade, para equilibrar crescimento da carteira e controle da inadimplência.
 
-#### 3.2.8 Como a solução ajuda essa Persona
+#### 2.2.8 Como a solução ajuda essa Persona
 
 &emsp; A solução apoia Ygor ao transformar o processo de definição de limites em uma decisão mais estruturada, explicável e orientada por dados. Por meio do modelo de otimização, ele passa a ter acesso a recomendações de limite alinhadas às restrições de negócio, à capacidade de pagamento dos clientes e aos objetivos de risco e retorno da carteira.
 
@@ -95,7 +95,7 @@
 | ID | Persona | User Story | Dor/Necessidade relacionada | Valor gerado para o usuário |
 |----|---------|------------|-----------------------------|-----------------------------|
 | US01 | Ana Júlia | Como cientista de dados, eu quero definir quais variáveis e faixas de valores o analista de crédito pode manipular no dashboard, para garantir a integridade estatística do modelo e evitar resultados incoerentes. | Necessidade: Garantir a robustez e a segurança matemática dos resultados gerados no front-end. | Redução de conversas extensas para explicar erros de processamento e maior confiança nos dados gerados. |
-| US02 | Ygor Schneider | Como analítica de política de crédito, eu quero testar rapidamente diferentes cenários de política de crédito, para validar o impacto de novas variáveis antes da implementação real. | Dor: Dificuldade em testar rapidamente diferentes cenários. | Agilidade e embasamento estatístico para propor mudanças estratégicas ao negócio. |
+| US02 | Ygor Schneider | Como analista de política de crédito, eu quero testar rapidamente diferentes cenários de política de crédito, para validar o impacto de novas variáveis antes da implementação real. | Dor: Dificuldade em testar rapidamente diferentes cenários. | Agilidade e embasamento estatístico para propor mudanças estratégicas ao negócio. |
 
 ### Descrição das User Stories
 
@@ -138,17 +138,21 @@
 
 &emsp; A Jornada do Usuário a seguir busca representar, de forma estruturada, a experiência da Persona ao lidar com o problema atual e, depois com a solução proposta. Assim como na seção de Personas, a jornada é apresentada visualmente e complementada por detalhamento textual.
 
-&emsp; É importante ressaltar que as jornadas de usuários apresentadas não são a jornada do consumidor, em que há uma navegação de antes até depois da solução, mas sim a jornada de UX design, que primeiro mostra a experiência do usuário antes da solução e depois, em outra jornada, mostra a experiẽncia dele depois da solução. Essa diferenciação entre jornadas é essencial, pois foca em mostrar, comparativamente, como a usabilidade e o cotidiano das personas mudou depois de implementada a solução.
+&emsp; É importante ressaltar que as jornadas de usuários apresentadas não são a jornada do consumidor, em que há uma navegação de antes até depois da solução, mas sim a jornada de UX design, que primeiro mostra a experiência do usuário antes da solução e depois, em outra jornada, mostra a experiência dele depois da solução. Essa diferenciação entre jornadas é essencial, pois foca em mostrar, comparativamente, como a usabilidade e o cotidiano das personas mudou depois de implementada a solução.
 
 ### 4.1 Jornada 1 - Antes da solução
 
 ![Jornada 1 - Antes da solução](/assets/jornada_1.png)
 
-#### 4.1.1 Contexto de entrada
+#### 4.1.1 Persona relacionada
+
+**Nome da Persona:** Ygor Schneider
+
+#### 4.1.2 Contexto de entrada
 
 &emsp; Ygor precisa atualizar a política de limites de crédito para uma nova campanha de cartões. Ele possui as metas de negócio e o apetite ao risco definidos pela diretoria, mas não tem autonomia técnica para manipular o modelo preditivo que gera esses valores, dependendo inteiramente do time de Ciência de Dados para visualizar qualquer alteração.
 
-#### 4.1.2 Etapas da jornada
+#### 4.1.3 Etapas da jornada
 
 1. Idealização: Definição dos novos parâmetros e variáveis de risco.
 2. Solicitação: Envio de briefing e pedido de simulação para o time de Dados (Ana Júlia).
@@ -156,14 +160,14 @@
 4. Análise de Coerência: Recebimento de planilhas estáticas e verificação manual de casos amostrais.
 5. Reajuste (Loop de Retrabalho): Reuniões de alinhamento para corrigir distorções e solicitar novos cálculos.
 
-#### 4.1.3 Ações realizadas pela Persona
+#### 4.1.4 Ações realizadas pela Persona
 
 - Elaborar documentos de requisitos com as mudanças desejadas na política.
 - Comunicar-se via e-mail ou tickets para solicitar rodadas do modelo.
 - Validar manualmente centenas de linhas em planilhas para checar se o limite faz sentido para o perfil do cliente.
 - Justificar para os superiores o atraso na implementação devido ao tempo de resposta técnico.
 
-#### 4.1.4 Objetivos da Persona em cada etapa
+#### 4.1.5 Objetivos da Persona em cada etapa
 
 1. Idealização: Alinhar a estratégia com as metas de rentabilidade do banco.
 2. Solicitação: Garantir que a cientista de dados entendeu a lógica de negócio proposta.
@@ -171,40 +175,38 @@
 4. Análise: Identificar rapidamente se o modelo gerou limites "absurdos" ou inseguros.
 5. Reajuste: Corrigir o modelo para que a política seja finalmente aplicável.
 
-#### 4.1.5 Dores ou dificuldades ao longo da jornada
+#### 4.1.6 Dores ou dificuldades ao longo da jornada
 
 - Gargalo de comunicação constante entre Crédito e Dados, que consome tempo e energia.
 - Falta de Autonomia: Sentimento de incapacidade por não poder testar uma hipótese simples ("e se eu mudar o peso do score?") sozinho.
 - Retrabalho: Descobrir que o limite é incoerente apenas após dias de processamento, tendo que reiniciar o ciclo.
 - Insegurança: Dificuldade em garantir o equilíbrio exato entre lucro e risco usando apenas amostras manuais de planilhas.
 
-#### 4.1.6 Oportunidades para a solução
+#### 4.1.7 Oportunidades para a solução
 
 - Descentralização do Modelo: Permitir que o modelo rode no backend, mas seja acionado pelo frontend.
 - Simulação em Tempo Real: Criar um ambiente onde o Ygor altere fatores e veja o resultado imediatamente.
 - Visualização de Impacto: Substituir planilhas por dashboards que mostrem a distribuição da carteira de forma macro e micro.
 
-#### 4.1.7 Resultado esperado
+#### 4.1.8 Resultado esperado
 
 &emsp; Atualmente, o resultado é um processo lento (que pode levar semanas), desgastante para as equipes envolvidas e sujeito a erros de julgamento por falta de ferramentas de comparação dinâmica. A política final muitas vezes é uma "versão possível" dentro do prazo, e não a "versão otimizada" matematicamente.
 
-### 4.2 Jornada 2
-
-#### 4.2.1 Imagem da Jornada
+### 4.2 Jornada 2 - Pós solução
 
 ![Jornada 2](/assets/jornada_2.png)
 
-#### 4.2.2 Persona relacionada
+#### 4.2.1 Persona relacionada
 
 **Nome da Persona:** Ygor Schneider
 
-#### 4.2.3 Situação inicial
+#### 4.2.2 Situação inicial
 
 &emsp; Após a implementação da solução, Ygor passa a ter acesso a uma aplicação capaz de apoiar a definição estratégica dos limites pré-aprovados da carteira de cartões. Em vez de depender exclusivamente do time técnico para solicitar simulações, aguardar processamento e interpretar planilhas estáticas, ele consegue configurar critérios da análise, executar simulações, visualizar cenários comparativos e validar recomendações de forma mais autônoma, rápida e orientada por dados.
 
 &emsp; Nesse novo contexto, a jornada de Ygor deixa de ser centrada em solicitações manuais e ciclos longos de retrabalho, passando a ser estruturada em um fluxo mais direto, rastreável e analítico. A aplicação permite que a área de Políticas de Crédito tome decisões com maior segurança, considerando risco, retorno, perfil do cliente e aderência às diretrizes internas de crédito.
 
-#### 4.2.4 Etapas da jornada
+#### 4.2.3 Etapas da jornada
 
 1. **Definição do objetivo da política:** configuração dos critérios da análise e definição do foco da simulação.
 2. **Execução da simulação:** ajuste dos parâmetros permitidos e processamento da rodada pela aplicação.
@@ -212,7 +214,7 @@
 4. **Comparação de cenários:** análise das alternativas simuladas e seleção da opção mais adequada.
 5. **Encaminhamento da política:** validação final da recomendação e direcionamento para aprovação ou implementação.
 
-#### 4.2.5 Ações realizadas pela Persona
+#### 4.2.4 Ações realizadas pela Persona
 
 - Definir o objetivo da análise, como priorizar rentabilidade, controle de risco ou equilíbrio entre crescimento e inadimplência.
 - Configurar critérios e parâmetros permitidos pela aplicação, respeitando as regras de negócio e as diretrizes da política de crédito.
@@ -221,7 +223,7 @@
 - Comparar cenários alternativos para identificar a recomendação mais coerente com os objetivos estratégicos da área.
 - Validar a política final com base em evidências analíticas e encaminhá-la para as próximas etapas de aprovação ou implementação.
 
-#### 4.2.6 Objetivos da Persona em cada etapa
+#### 4.2.5 Objetivos da Persona em cada etapa
 
 1. **Definição do objetivo da política:** transformar a necessidade de negócio em critérios objetivos de análise.
 2. **Execução da simulação:** testar alternativas de política com mais autonomia, velocidade e controle.
@@ -229,7 +231,7 @@
 4. **Comparação de cenários:** avaliar trade-offs entre risco, retorno e aderência à política de crédito.
 5. **Encaminhamento da política:** aprovar ou direcionar uma recomendação tecnicamente justificável, com maior confiança no racional da decisão.
 
-#### 4.2.7 Dores ou dificuldades ao longo da jornada
+#### 4.2.6 Dores ou dificuldades ao longo da jornada
 
 - Necessidade de garantir que os parâmetros configurados reflitam corretamente as diretrizes de negócio e o apetite ao risco da instituição.
 - Dependência da clareza dos indicadores apresentados pela aplicação para interpretar corretamente os impactos de cada cenário.
@@ -237,7 +239,7 @@
 - Necessidade de confiar que a recomendação do modelo respeita as restrições definidas e não gera distorções nos limites sugeridos.
 - Responsabilidade de transformar os resultados analíticos em uma decisão de política compreensível e defensável para os demais stakeholders.
 
-#### 4.2.8 Oportunidades para a solução
+#### 4.2.7 Oportunidades para a solução
 
 - Aumentar a autonomia do time de Políticas de Crédito na execução de simulações e análises de sensibilidade.
 - Reduzir a dependência operacional do time técnico para mudanças simples de parâmetros e novas rodadas de análise.
@@ -246,7 +248,7 @@
 - Melhorar a rastreabilidade das decisões, registrando critérios utilizados, parâmetros aplicados e resultados obtidos.
 - Fortalecer a explicabilidade da recomendação, permitindo que Ygor defenda a política proposta com base em evidências objetivas.
 
-#### 4.2.9 Resultado esperado
+#### 4.2.8 Resultado esperado
 
 &emsp; Com acesso à aplicação, Ygor passa a conduzir o processo de revisão de limites de forma mais rápida, autônoma e segura. A jornada deixa de depender de ciclos extensos de solicitação, espera e retrabalho, sendo substituída por um fluxo estruturado de configuração, simulação, análise comparativa e validação da política recomendada.
 
