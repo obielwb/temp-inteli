@@ -98,7 +98,7 @@
 | US02 | Ygor Schneider | Como analista de política de crédito, eu quero testar rapidamente diferentes cenários de política de crédito, para validar o impacto de novas variáveis antes da implementação real. | Dor: Dificuldade em testar rapidamente diferentes cenários. | Agilidade e embasamento estatístico para propor mudanças estratégicas ao negócio. |
 | US03 | Ygor Schneider | Como analista de política de crédito, eu quero comparar o cenário atual com o cenário simulado, para avaliar diferenças em risco, retorno esperado e distribuição dos limites antes de propor uma nova política. | Necessidade: Visualizar o impacto de cada decisão em risco e rentabilidade. | Maior clareza para defender recomendações de política com base em cenários comparáveis e critérios objetivos. |
 | US04 | Ygor Schneider | Como analista de política de crédito, eu quero visualizar indicadores consolidados de inadimplência física, inadimplência financeira, retorno esperado e volume de limite ofertado, para avaliar se a política simulada está aderente às metas da carteira. | Necessidade: Avaliar risco e retorno de forma integrada antes da tomada de decisão. | Decisões mais seguras, interpretáveis e alinhadas ao apetite de risco e aos objetivos estratégicos da área de crédito. |
-| US05 | Ana Júlia | Como cientista de dados, eu quero que cada simulação registre os parâmetros utilizados, os resultados gerados e o responsável pela execução, para garantir rastreabilidade técnica e facilitar auditoria ou revisão posterior. | Necessidade: Manter governança, rastreabilidade e consistência no uso da solução analítica. | Maior controle sobre o uso do modelo, redução de ambiguidades em análises futuras e fortalecimento da confiabilidade do processo. |
+| US05 | Ana Júlia | Como cientista de dados, eu quero que cada simulação registre os parâmetros utilizados e os resultados gerados, para garantir rastreabilidade técnica e facilitar auditoria ou revisão posterior. | Necessidade: Manter governança, rastreabilidade e consistência no uso da solução analítica. | Maior controle sobre o uso do modelo, redução de ambiguidades em análises futuras e fortalecimento da confiabilidade do processo. |
 
 ### Descrição das User Stories
 
@@ -187,13 +187,12 @@
 
 ### US05: Registro e Rastreabilidade das Simulações (Ana Júlia)
 
-**Descrição:** Como cientista de dados, eu quero que cada simulação registre os parâmetros utilizados, os resultados gerados e o responsável pela execução, para garantir rastreabilidade técnica e facilitar auditoria ou revisão posterior.
+**Descrição:** Como cientista de dados, eu quero que cada simulação registre os parâmetros utilizados e os resultados gerados, para garantir rastreabilidade técnica e facilitar auditoria ou revisão posterior.
 
 ### Critérios de aceite
 
 - O sistema deve registrar os parâmetros utilizados em cada simulação.
 - O sistema deve armazenar os principais resultados gerados pela rodada simulada.
-- O sistema deve identificar o usuário responsável pela execução da simulação.
 - As informações registradas devem permitir revisão posterior do cenário analisado.
 - O histórico deve apoiar governança técnica e entendimento das decisões tomadas, sem expor dados sensíveis de forma inadequada.
 
