@@ -101,45 +101,144 @@ Essa diferenciação é especialmente relevante para o contexto do projeto porqu
 
 
 
-## 2. Matriz de Risco
+## 2. Matriz de Risco e Oportunidades
 
-### 2.1 Critérios de Classificação
+Esta seção apresenta a análise de riscos e oportunidades associados à solução proposta para o Banco Pan. O objetivo é mapear os principais eventos que podem impactar o resultado do modelo, a operação de crédito e o retorno financeiro da carteira, bem como identificar os ganhos que a solução pode gerar caso seja bem executada. Cada risco e cada oportunidade foram avaliados segundo dois critérios, probabilidade de ocorrência e magnitude do impacto no negócio, e posicionados em uma matriz conjunta que permite visualizar de forma clara quais pontos merecem maior atenção ao longo do desenvolvimento.
 
-> *[Explicar a escala usada para probabilidade (ex: baixa / média / alta) e impacto (ex: baixo / médio / alto / crítico), e como o grupo decidiu posicionar cada risco.]*
+### 2.1 Critérios de Classificação — Riscos
+
+Para posicionar cada risco na matriz, o grupo utilizou dois eixos de avaliação:
+
+**Probabilidade** mede a chance de o risco se concretizar ao longo do projeto, considerando o contexto técnico e o escopo da solução:
+
+| Nível | Probabilidade | Descrição |
+|-------|--------------|-----------|
+| Muito Provável | 90% | O evento tende a ocorrer na maioria dos cenários |
+| Provável | 70% | Há mais chance de ocorrer do que de não ocorrer |
+| Possível | 50% | Pode ocorrer em alguns cenários, especialmente se não houver atenção ao ponto |
+| Improvável | 30% | Pouco provável, mas não pode ser descartado |
+| Muito Improvável | 10% | Dificilmente ocorrerá dado o contexto atual do projeto |
+
+**Impacto** mede a gravidade das consequências para o modelo, para o resultado financeiro ou para a operação do banco caso o risco se concretize:
+
+| Nível | Descrição |
+|-------|-----------|
+| Severo | Compromete diretamente o resultado financeiro do banco ou invalida a solução |
+| Significante | Prejudica de forma relevante a qualidade ou a aplicabilidade da solução |
+| Moderado | Reduz a confiança na solução ou sua utilidade prática, mas não a invalida |
+| Pouco | Efeito limitado, contornável sem grandes esforços |
+| Insignificante | Impacto negligenciável no resultado final |
+
+O posicionamento de cada risco foi decidido com base na análise do escopo do projeto, das restrições do TAPI e das características da base de dados fornecida pelo Banco Pan. Riscos de maior probabilidade e impacto foram tratados como prioritários na análise crítica.
+
+---
 
 ### 2.2 Riscos Identificados
 
-| # | Risco | Causa Provável | Impacto Esperado | Probabilidade | Posição na Matriz |
+| # | Risco | Causa Provável | Impacto Esperado | Nível | Posição na Matriz |
 |---|-------|----------------|-----------------|---------------|-------------------|
-| R01 | Concessão de limites excessivamente altos para clientes arriscados | ... | ... | ... | Alto impacto / Alta prob. |
-| R02 | Concessão de limites muito baixos, reduzindo atratividade | ... | ... | ... | ... |
-| R03 | Função objetivo mal formulada, sem aderência ao negócio | ... | ... | ... | ... |
-| R04 | Uso inadequado ou mal interpretado das variáveis disponíveis | ... | ... | ... | ... |
-| R05 | Simplificações que prejudicam a interpretação econômica | ... | ... | ... | ... |
-| R06 | Descumprimento das restrições de inadimplência física e financeira | ... | ... | ... | ... |
-| R07 | Dificuldade de implementação no ambiente Python do parceiro | ... | ... | ... | ... |
-| R08 | Baixa explicabilidade da solução para stakeholders de negócio | ... | ... | ... | ... |
-| R09 | Inconsistências entre inadimplência física e financeira na carteira | ... | ... | ... | ... |
-| R10 | Dependência excessiva de premissas não validadas com o parceiro | ... | ... | ... | ... |
+| R01 | Concessão de limites altos para clientes com alto risco de inadimplência | Sem a restrição de alavancagem individual, o solver pode encontrar soluções aparentemente rentáveis na agregação que alocam crédito alto demais para clientes com PD elevado | Piora da inadimplência financeira da carteira, comprometendo a saúde financeira do banco e invalidando a solução perante o parceiro | Possível | Alta criticidade — Possível x Severo |
+| R02 | Concessão de limites excessivamente baixos, reduzindo a atratividade do produto | Restrições de risco mal calibradas podem fazer o solver priorizar a redução de inadimplência em detrimento do retorno esperado, tornando a oferta pouco atraente | Redução da taxa de conversão do produto e queda no retorno financeiro gerado pela carteira | Possível | Alta criticidade — Possível x Severo |
+| R03 | Formulação da função objetivo sem aderência ao negócio | Traduzir a lógica de rentabilidade do produto para uma expressão linear não é trivial, com risco de omitir componentes como receita de interchange ou perda esperada, ou de ponderá-los incorretamente | O modelo passaria a otimizar algo que não reflete o retorno financeiro real, invalidando os resultados perante o parceiro | Provável | Alta criticidade — Provável x Severo |
+| R04 | Uso inadequado ou mal interpretado das variáveis disponíveis | Com mais de 15 variáveis na base, é natural priorizar as mais óbvias — renda e PD — sem explorar campos como `delta_capacidade_pagamento` ou `score_credito_cross` | Enfraquecimento das restrições do modelo e comprometimento da qualidade dos limites sugeridos para perfis específicos | Provável | Alta criticidade — Provável x Severo |
+| R05 | Dependência excessiva de premissas não justificadas economicamente | Para manter o problema linear, simplificações são inevitáveis, mas há risco de tratá-las como neutras sem avaliar o quanto cada uma afeta os resultados | Redução da credibilidade da solução perante o parceiro, que não consegue avaliar a validade dos resultados sem conhecer as hipóteses adotadas | Provável | Criticidade moderada — Provável x Moderado |
+| R06 | Descumprimento das restrições de inadimplência física e financeira da carteira | As métricas de inadimplência física (média simples do PD) e financeira (média ponderada pelo limite) possuem lógicas distintas e podem ser confundidas ou ter uma delas omitida | Violação direta da política de crédito do banco, invalidando a solução mesmo que o modelo funcione tecnicamente | Possível | Alta criticidade — Possível x Severo |
+| R07 | Dificuldade de integração da solução com o ambiente do parceiro | Desenvolver sem considerar o ambiente de produção do banco pode resultar no uso de bibliotecas ou versões de Python indisponíveis na infraestrutura interna | A solução teria valor acadêmico, mas perderia aplicabilidade prática, inviabilizando a integração ao motor de crédito do banco | Possível | Criticidade moderada — Possível x Moderado |
+| R08 | Clusters insuficientemente discriminativos na abordagem clusterizada | Usar variáveis pouco relevantes ou criar grupos em quantidade insuficiente pode agrupar clientes com perfis de risco muito distintos | O limite definido para um cluster não seria adequado para nenhum cliente individualmente, diluindo o principal valor da abordagem | Improvável | Criticidade moderada — Improvável x Significante |
+| R09 | Ausência de validação comparativa com os limites praticados atualmente pelo banco | O foco no desenvolvimento do modelo pode fazer com que a etapa de comparação com o campo `limite_ofertado` seja deixada para o final ou esquecida | Sem essa comparação, o parceiro não tem argumento concreto para adotar a solução em produção | Provável | Alta criticidade — Provável x Severo |
+| R10 | Exposição de dados sigilosos fora do ambiente seguro | É comum versionar todos os arquivos do projeto sem configurar o `.gitignore` para excluir as bases de dados fornecidas pelo parceiro | Consequências contratuais e acadêmicas sérias para o grupo por violação do termo de confidencialidade do TAPI | Possível | Alta criticidade — Possível x Severo |
 
-### 2.3 Visualização da Matriz
+---
 
-> *[Inserir aqui o diagrama/tabela da matriz de risco com os riscos posicionados por quadrante.]*
+### 2.3 Análise dos Riscos Críticos
 
-```
-                    IMPACTO
-                Baixo  |  Médio  |  Alto  | Crítico
-           -----+-------+---------+--------+---------
-Alta       |    |       |         |        |
-           -----+-------+---------+--------+---------
-Média      |    |       |         |        |
-PROBABILI- -----+-------+---------+--------+---------
-DADE Baixa |    |       |         |        |
-           -----+-------+---------+--------+---------
-```
+O risco de maior criticidade absoluta é R06, classificado como **Muito Provável x Severo** e único nesse quadrante. Em seguida, R03 ocupa o quadrante **Provável x Severo** e R01 o quadrante **Possível x Severo**. Os três representam as principais ameaças à validade da solução perante o parceiro:
 
-### 2.4 Análise dos Riscos Críticos
-> *[Discutir os 2–3 riscos de maior criticidade e as ações de mitigação propostas pelo grupo.]*
+**R06 — Descumprimento das restrições de inadimplência física e financeira**
+
+Este é o risco de maior criticidade da matriz por combinar alta probabilidade com impacto severo. O banco exige que a carteira ofertada não piore a inadimplência física, que é a média simples da probabilidade de default de todos os clientes, nem a inadimplência financeira, que é a média ponderada dessa probabilidade pelo limite concedido. São duas restrições distintas que precisam ser satisfeitas simultaneamente, e a diferença entre elas não é imediata para quem não tem background em crédito. A chance de confundi-las ou de implementar apenas uma é alta, e o resultado seria uma solução que viola diretamente a política de crédito do banco, mesmo que o modelo funcione bem tecnicamente. A mitigação passa por esclarecer as definições com o parceiro e testar cada restrição de forma isolada antes de rodar a otimização completa.
+
+**R03 — Formulação da função objetivo sem aderência ao negócio**
+
+A função objetivo é o coração do modelo e, se ela não representar corretamente a rentabilidade esperada pelo banco, todo o processo de otimização estará maximizando a métrica errada. O risco é classificado como Provável porque a formulação da FO é a parte mais aberta e interpretativa do projeto, sem resposta única, envolvendo decisões sobre quais componentes incluir, como receita de interchange e perda esperada por inadimplência, e como ponderá-los de forma linear. Uma FO mal construída invalidaria os resultados perante o parceiro independentemente de quão bem as restrições estejam formuladas. A mitigação passa por validar a formulação diretamente com o parceiro antes de implementar.
+
+**R01 — Concessão de limites altos para clientes com alto risco de inadimplência**
+
+Este risco representa a falha mais direta na operação do banco, que seria o modelo sugerir limites elevados para clientes com PD alto por ausência ou má formulação da restrição de alavancagem individual. O impacto é severo porque afeta diretamente a saúde financeira da carteira, já que clientes alavancados além da sua capacidade de pagamento tendem a entrar em default, aumentando as perdas esperadas. A classificação como Possível reflete que esse erro depende de acertar múltiplas restrições ao mesmo tempo, mas é perfeitamente realizável se a restrição de alavancagem for negligenciada. A mitigação envolve testar o modelo com os casos extremos da base, especialmente clientes com PD muito alto, verificando se os limites sugeridos para esses perfis são compatíveis com sua capacidade de pagamento.
+
+---
+
+### 2.4 Critérios de Classificação — Oportunidades
+
+A matriz de oportunidades segue a mesma lógica estrutural da matriz de riscos, mas com interpretação invertida: enquanto os riscos mapeiam eventos negativos que o projeto precisa evitar ou mitigar, as oportunidades mapeiam resultados positivos que a solução pode gerar para o negócio e a operação do banco caso seja bem executada.
+
+Os dois eixos de avaliação são:
+
+**Probabilidade** mede a chance de a oportunidade se concretizar, considerando as escolhas técnicas do modelo e o contexto do parceiro. A escala é a mesma utilizada para os riscos:
+
+| Nível | Probabilidade | Descrição no contexto de oportunidades |
+|-------|--------------|----------------------------------------|
+| Muito Provável | 90% | A oportunidade tende a se realizar na maioria dos cenários de execução |
+| Provável | 70% | Há mais chance de se concretizar do que de não ocorrer, dado o escopo da solução |
+| Possível | 50% | Pode se realizar se o modelo for bem formulado e validado com o parceiro |
+| Improvável | 30% | Pouco provável dentro do escopo atual, mas realizável com esforço adicional |
+| Muito Improvável | 10% | Dificilmente se concretizará no horizonte do projeto |
+
+**Impacto** mede o ganho gerado para o negócio ou para a operação do banco caso a oportunidade se concretize. A escala espelha a de riscos, mas com sinal positivo:
+
+| Nível | Descrição no contexto de oportunidades |
+|-------|----------------------------------------|
+| Severo | Gera impacto positivo expressivo e direto no resultado financeiro ou na operação do banco |
+| Significante | Melhora de forma relevante a qualidade da decisão de crédito ou a eficiência operacional |
+| Moderado | Traz ganho real, mas de alcance mais limitado ou de realização mais longa |
+| Pouco | Benefício marginal, com efeito reduzido no negócio |
+| Insignificante | Ganho negligenciável para o resultado final |
+
+Assim como nos riscos, oportunidades de maior probabilidade e impacto foram posicionadas nos quadrantes de maior destaque da matriz e priorizadas na análise. Cada oportunidade foi avaliada de forma independente dos riscos, e a coincidência de posição entre um risco e uma oportunidade na matriz não implica relação entre eles, apenas reflete avaliações distintas sobre eventos de naturezas opostas.
+
+---
+
+### 2.5 Oportunidades Identificadas
+
+| # | Oportunidade | Condição para Realização | Benefício Esperado | Nível | Posição na Matriz |
+|---|--------------|--------------------------|-------------------|---------------|-------------------|
+| O01 | Aumento da rentabilidade esperada da carteira de crédito | O modelo identificar clientes que hoje recebem limites subótimos em relação ao seu perfil de risco e capacidade de pagamento, ajustando-os para valores mais adequados | Geração de mais receita de interchange sem aumento proporcional da inadimplência, melhorando o resultado financeiro do produto | Provável | Alto potencial — Provável x Severo |
+| O02 | Redução da inadimplência financeira da carteira | A correta formulação das restrições de alavancagem redirecionar crédito de clientes com PD alto para perfis mais saudáveis, reduzindo a exposição financeira ao risco de default | Melhora da qualidade da carteira e redução das perdas esperadas pelo banco no produto de cartão | Possível | Alto potencial — Possível x Severo |
+| O03 | Transformação da concessão de crédito em processo sistemático e replicável | O modelo ser entregue em Python com formulação teórica documentada, permitindo integração ao motor de crédito e ajustes rápidos frente a mudanças de cenário | Substituição de uma decisão empírica por um processo auditável, escalável e passível de melhoria contínua | Provável | Potencial relevante — Provável x Significante |
+| O04 | Redução do risco de superendividamento dos clientes | As restrições de capacidade de pagamento individual impedirem concessões incompatíveis com o perfil financeiro de cada cliente | Melhora da qualidade da carteira no longo prazo e redução da exposição a inadimplência tardia, além de alinhamento com práticas responsáveis de crédito | Possível | Potencial moderado — Possível x Moderado |
+| O05 | Apoio à estratégia de inclusão financeira responsável do banco | O modelo ampliar o acesso ao crédito para perfis subatendidos que hoje recebem limites excessivamente conservadores, sem comprometer os indicadores de risco da carteira | Expansão da base de clientes ativos com cartão, alinhada à agenda de inclusão financeira do Banco Pan e ao seu posicionamento de mercado | Possível | Potencial relevante — Possível x Significante |
+| O06 | Geração de base estruturada para evolução futura do modelo | A formulação em otimização linear criar uma estrutura extensível, à qual novas variáveis podem ser incorporadas sem reformulação completa do problema | Aceleração de ciclos futuros de melhoria do modelo, reduzindo o esforço necessário para incorporar novas evidências de negócio | Provável | Potencial moderado — Provável x Moderado |
+
+---
+
+### 2.6 Análise das Oportunidades Prioritárias
+
+As oportunidades de maior potencial são O01 (**Provável x Severo**) e O02 (**Possível x Severo**), seguidas de O03 e O05 nos quadrantes de impacto Significante. As três a seguir merecem destaque pela relevância direta ao negócio do parceiro:
+
+**O01 — Aumento da rentabilidade esperada da carteira**
+
+Esta é a oportunidade de maior impacto potencial e a que mais diretamente justifica o projeto para o Banco Pan. A premissa é que a política atual de concessão de limites, por ser empírica, tende a subestimar o limite adequado para clientes de bom perfil, deixando receita de interchange na mesa. Um modelo de otimização bem calibrado pode identificar sistematicamente esses clientes e sugerir limites melhor ajustados ao risco individual, gerando mais retorno sem aumentar proporcionalmente a inadimplência. A realização dessa oportunidade depende diretamente da qualidade da formulação da função objetivo e da correta incorporação das variáveis disponíveis na base.
+
+**O02 — Redução da inadimplência financeira da carteira**
+
+Ao incorporar explicitamente as restrições de alavancagem por perfil de risco, o modelo pode redirecionar crédito de clientes com alta probabilidade de default para perfis mais saudáveis. O resultado seria uma carteira com melhor qualidade de risco, tanto no percentual de inadimplência física quanto na inadimplência financeira, que pondera o risco pelo volume de crédito exposto. Essa oportunidade é classificada como Possível porque depende de calibragem cuidadosa das restrições, mas o impacto seria severo caso se concretize, afetando diretamente as perdas esperadas do banco.
+
+**O03 — Transformação da concessão em processo sistemático e replicável**
+
+Independentemente dos ganhos financeiros imediatos, a entrega de um modelo documentado, formulado teoricamente e implementado em Python representa um avanço estrutural para o banco. Hoje a decisão de limite é difícil de auditar, ajustar e escalar, e com a solução proposta o banco passa a ter um processo que pode ser revisado, atualizado com novos dados e integrado ao motor de crédito existente. Essa oportunidade tende a se concretizar como consequência natural de uma boa execução do projeto, tornando-a a de maior probabilidade entre as identificadas.
+
+---
+
+### 2.7 Visualização da Matriz
+
+A matriz abaixo apresenta os riscos (lado esquerdo — Ameaças) e as oportunidades (lado direito — Oportunidades) posicionados de forma independente, cada qual avaliado por seus próprios critérios de probabilidade e impacto. O espelhamento da escala de impacto reflete a simetria da análise: quanto mais à esquerda na ameaça, menor o impacto negativo; quanto mais à direita na oportunidade, menor o ganho potencial. 
+
+A imagem a seguir deve ser considerada em conjunto com as tabelas apresentadas anteriormente, aprensentando a localização de cada Risco e Oportunidade, que antes foi mostrada nas tabelas das seções 2.5 e 2.2:
+
+<figure align="center">
+  <img src="..\assets\MatrizDeRisco.png" alt="Matriz de Riscos e Oportunidades" width="600">
+  <figcaption>Matriz de Riscos e Oportunidades - Autoria própria</figcaption>
+</figure>
 
 ---
 
