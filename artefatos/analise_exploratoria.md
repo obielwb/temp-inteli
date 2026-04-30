@@ -146,6 +146,12 @@ A tabela abaixo resume o comportamento nos extremos da distribuição de risco:
 
 Isso confirma que a PD é a métrica correta para ancorar a função de perda do modelo.
 
+<div align="center">
+  <sub>Figura 1: Inadimplência Real por Faixa de PD</sub><br>
+  <img src="../assets/inad_por_pd.png" alt="Inadimplência Real por Faixa de PD" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2025).</sup>
+</div>
+
 ---
 
 ### 2.3 Score Interno e Qualidade de Crédito
@@ -168,6 +174,12 @@ Uma descoberta crucial da análise foi o fator de **alavancagem** (razão entre 
 
 Embora o banco tenha indicado que os multiplicadores podem chegar a **1,7x**, os dados históricos mostram uma concessão muito mais conservadora na média. Isso sugere que há espaço para otimização do limite para bons pagadores sem necessariamente comprometer a saúde da carteira, desde que respeitada a restrição de inadimplência financeira total.
 
+<div align="center">
+  <sub>Figura 2: Alavancagem Média por Faixa de PD</sub><br>
+  <img src="../assets/alavancagem_por_pd.png" alt="Alavancagem Média por Faixa de PD" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2025).</sup>
+</div>
+
 ---
 
 ### 2.5 Distribuição da PD e Segmentação de Risco
@@ -184,6 +196,12 @@ A distribuição da variável `pd_produto` apresenta os seguintes marcos estatí
 | P95 | 0,434 |
 
 A média geral situa-se em **0,321**. Essa distribuição permite fatiar a carteira em grupos de risco homogêneos para aplicação de diferentes políticas de multiplicadores.
+
+<div align="center">
+  <sub>Figura 3: Distribuição da Probabilidade de Inadimplência (PD_PRODUTO)</sub><br>
+  <img src="../assets/dist_pd.png" alt="Distribuição da Probabilidade de Inadimplência" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2025).</sup>
+</div>
 
 ---
 
