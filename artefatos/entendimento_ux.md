@@ -44,42 +44,44 @@
 
 &emsp; Para Ana Júlia, a solução é um ganhador de produtividade. Ao fornecer um dashboard onde a persona de crédito tem autonomia, a Ana Júlia elimina a necessidade de uma troca constante de e-mails e reuniões de alinhamento técnico. Ela ganha liberdade para focar na evolução do modelo, sabendo que a aplicação das regras de negócio e a validação de coerência dos limites estão agora nas mãos de quem realmente detém o conhecimento de mercado, de forma automatizada e segura.
 
-### 2.2 Persona 2
+### 3.2 Persona 2
 
-#### 2.2.1 Imagem da Persona
+#### 3.2.1 Imagem da Persona
 ![Persona 2](./caminho-da-imagem-ou-arquivo.png)
 
-#### 2.2.2 Identificação
-**Nome da Persona:** [Inserir nome]  
-**Cargo/Função:** [Inserir cargo ou papel]  
-**Área de atuação:** [Inserir área]  
-**Nível de experiência:** [Inserir nível]  
+#### 3.2.2 Identificação
+**Nome da Persona:** Ygor Schneider  
+**Cargo/Função:** Analista de Políticas de Crédito  
+**Área de atuação:** Políticas de crédito para carteira de cartões  
+**Nível de experiência:** Pleno  
 
-#### 2.2.2 Quem é essa Persona
-[Descrever quem é essa pessoa, qual seu papel no contexto do projeto e por que ela é relevante para a solução.]
+#### 3.2.3 Quem é essa Persona
+Ygor Schneider representa o profissional do time de Políticas de Crédito responsável por apoiar a definição, revisão e validação de estratégias relacionadas aos limites pré-aprovados de cartão. Sua atuação está diretamente conectada ao equilíbrio entre crescimento da carteira, controle de risco, aderência às regras internas e sustentabilidade financeira das decisões de concessão.
 
-#### 2.2.4 Contexto de atuação
-[Descrever o ambiente em que atua, o tipo de responsabilidade que possui, o tipo de decisão que precisa tomar e como se relaciona com o problema.]
+No contexto do projeto, Ygor é uma Persona central porque utiliza os resultados da solução para avaliar cenários, validar recomendações de limite e sustentar decisões de política de crédito com maior segurança analítica. Ele não atua apenas como consumidor de uma saída técnica, mas como usuário de negócio que precisa compreender, comparar e defender as recomendações geradas pela solução.
 
-#### 2.2.5 Objetivos principais
-- [Objetivo 1]
-- [Objetivo 2]
-- [Objetivo 2]
+#### 3.2.4 Contexto de atuação
+Ygor trabalha em um ambiente de decisão sensível, no qual alterações nos limites ofertados podem impactar diretamente a conversão de clientes, o retorno esperado e o risco de inadimplência da carteira. Em sua rotina, precisa lidar com metas de negócio, restrições de crédito, capacidade de pagamento dos clientes e necessidade de justificar tecnicamente as decisões tomadas.
 
-#### 2.2.6 Principais dores
-- [Dor 1]
-- [Dor 2]
-- [Dor 2]
-- [Dor 4]
+Antes da solução proposta, parte desse processo dependia de análises manuais, trocas com o time técnico e avaliações empíricas sobre quais limites seriam mais adequados. Isso tornava o fluxo mais lento, menos autônomo e mais sujeito a retrabalho. Com a aplicação de uma solução estruturada de otimização, espera-se que sua tomada de decisão passe a ser mais objetiva, rastreável e orientada por cenários comparáveis.
 
-#### 2.2.7 Necessidades principais
-- [Necessidade 1]
-- [Necessidade 2]
-- [Necessidade 2]
-- [Necessidade 4]
+#### 3.2.5 Objetivos principais
+- Definir limites pré-aprovados com mais critério, consistência e apoio analítico.
+- Equilibrar retorno esperado, risco de inadimplência e aderência à política de crédito.
+- Ganhar eficiência, escalabilidade e segurança na tomada de decisão.
 
-#### 2.2.8 Como a solução ajuda essa Persona
-[Explicar de forma objetiva como a solução proposta pode apoiar essa Persona e quais ganhos ela teria com a utilização da ferramenta.]
+#### 3.2.6 Principais dores
+- Dificuldade em equilibrar atratividade da oferta, risco de inadimplência e retorno financeiro ao mesmo tempo.
+- Dependência de critérios parcialmente empíricos, o que dificulta defender tecnicamente as decisões de política de crédito.
+
+#### 3.2.7 Necessidades principais
+- Receber recomendações de limite claras e justificáveis, para apoiar decisões com segurança e consistência.
+- Visualizar o impacto de cada decisão em risco e rentabilidade, para equilibrar crescimento da carteira e controle da inadimplência.
+
+#### 3.2.8 Como a solução ajuda essa Persona
+A solução apoia Ygor ao transformar o processo de definição de limites em uma decisão mais estruturada, explicável e orientada por dados. Por meio do modelo de otimização, ele passa a ter acesso a recomendações de limite alinhadas às restrições de negócio, à capacidade de pagamento dos clientes e aos objetivos de risco e retorno da carteira.
+
+Com isso, Ygor consegue comparar cenários de forma mais clara, reduzir a dependência de análises manuais e tomar decisões com maior previsibilidade. A solução também fortalece sua capacidade de justificar tecnicamente as políticas propostas, tornando o processo mais eficiente, seguro e alinhado às necessidades estratégicas da área de crédito.]
 
 ## 3. User Stories
 
