@@ -136,7 +136,6 @@ Nesta formulação, os dados de entrada são separados das variáveis de decisã
 | $LGD$ | 60% | loss given default adotado |
 | $L_{min}$ | R$ 200 | limite mínimo operacional |
 | $L_{max}$ | R$ 25.000 | limite máximo operacional |
-| $B_{fis}$ | 7,51% | baseline de inadimplência física |
 | $B_{fin}$ | 5,53% | baseline de inadimplência financeira |
 
 #### Detalhamento dos principais parâmetros
@@ -208,14 +207,6 @@ onde:
 
 * $L_i$ representa o limite concedido ao cliente $i$
 
-Para garantir consistência entre aprovação e limite, aplica-se o vínculo:
-
-$$L_i \leq L_{max} \cdot X_i$$
-
-$$L_i \geq L_{min} \cdot X_i$$
-
-Esse vínculo garante que, se o cliente não for aprovado, então seu limite será nulo; e, se for aprovado, o limite respeitará o mínimo operacional.
-
 ### 2.5 Função Objetivo
 
 O objetivo central do modelo é maximizar a rentabilidade total esperada da carteira. A rentabilidade de cada cliente é composta por dois pilares fundamentais:
@@ -253,13 +244,13 @@ onde:
 
 ### 2.6 Restrições
 
-#### 2.6.1 Restrições operacionais de limite
+#### 2.6.1 Restrição operacional de limite
 
-$$L_i \leq L_{max} \cdot X_i$$
+O limite concedido deve respeitar tanto o teto máximo de R$ 25.000 quanto o mínimo operacional de R$ 200. Caso o modelo sugira um valor abaixo do mínimo, este deve ser igualado a zero (não concessão):
 
-$$L_i \geq L_{min} \cdot X_i$$
+$$L_i \in \{0\} \cup [L_{min}, L_{max}]$$
 
-Essas restrições garantem coerência entre aprovação e limite concedido.
+Essa restrição garante que não sejam emitidos cartões com limites irrisórios, mantendo a viabilidade operacional e comercial do produto.
 
 #### 2.6.2 Restrição de capacidade de pagamento
 
@@ -275,25 +266,9 @@ $$PD_a > PD_b \Rightarrow M_{g(a)} \leq M_{g(b)}$$
 
 Essa regra formaliza a política de crédito por risco.
 
-#### 2.6.4 Restrição de inadimplência física linearizada
+#### 2.6.4 Restrição de inadimplência financeira linearizada
 
-A forma fracionária observada no relatório foi transformada em uma desigualdade linear equivalente:
-
-$$\sum_{i \in C} PD_i \cdot X_i \leq B_{fis} \sum_{i \in C} X_i$$
-
-ou, de forma expandida:
-
-$$\sum_{i \in C} (PD_i - B_{fis}) \cdot X_i \leq 0$$
-
-onde:
-
-* $B_{fis} = 7,51\%$
-
-Essa formulação evita divisão por soma de variáveis de decisão e mantém a linearidade.
-
-#### 2.6.5 Restrição de inadimplência financeira linearizada
-
-Como o limite já é nulo quando o cliente não é aprovado, a restrição financeira pode ser escrita de forma linear como:
+Como o modelo agora foca na variável contínua de limite, o controle de risco é feito prioritariamente via inadimplência financeira (valor exposto), que é a métrica mais relevante para a rentabilidade da carteira:
 
 $$\sum_{i \in C} PD_i \cdot L_i \leq B_{fin} \sum_{i \in C} L_i$$
 
@@ -341,28 +316,15 @@ Os limites foram definidos com mais detalhe nas faixas de menor risco, onde há 
 
 ### 2.8 Síntese da Formulação
 
-O modelo final pode ser resumido por:
+O modelo final de otimização pode ser resumido por:
 
-$$\max Z = \sum_{i \in C} P_i \cdot L_i \cdot U_i \cdot (INT - LGD \cdot PD_i)$$
+$$\max Z = \sum_{i \in C} L_i \cdot [ P_i \cdot U_i \cdot INT - (LGD \cdot PD_i \cdot U_i) ]$$
 
-sujeito a:
+Sujeito a:
 
-$$L_i \leq L_{max} \cdot X_i$$
-
-
-$$L_i \geq L_{min} \cdot X_i$$
-
-
-$$L_i \leq M_{g(i)} \cdot CP_i$$
-
-
-$$\sum_{i \in C} (PD_i - B_{fis}) \cdot X_i \leq 0$$
-
-
-$$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
-
-
-$$X_i \in \{0,1\},\quad L_i \in [0, L_{max}]$$
+1. **Faixa Operacional:** $L_i \in \{0\} \cup [L_{min}, L_{max}]$
+2. **Capacidade de Pagamento e Risco:** $L_i \leq M_{g(i)} \cdot CP_i, \quad \forall i \in C$
+3. **Equilíbrio de Risco da Carteira:** $\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$
 
 ---
 
