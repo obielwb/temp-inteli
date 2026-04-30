@@ -491,8 +491,12 @@ Vale destacar que o **potencial da solução cresce substancialmente nos anos se
 
 ### 5. Referências
 
-- [Blue Ocean Strategy - Four Actions Framework](https://www.blueoceanstrategy.com/tools/four-actions-framework/)
-- [Banco PAN - Divulgação de Resultados 4T24](https://ri.bancopan.com.br/Download.aspx?Arquivo=jCdr5WHt4IpHc4mmXIkKKQ%3D%3D&linguagem=pt)
-- [Banco Central do Brasil - Relatório de Cidadania Financeira 2025](https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/RIF/Relatorio_de_Cidadania_Financeira_2025.pdf)
-- [Banco Central do Brasil - Resolução CMN nº 4.557/2017](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50344/Res_4557_v12_P.pdf)
-- [Presidência da República - Lei nº 14.181/2021](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14181.htm)
+BLUE OCEAN STRATEGY. **Four Actions Framework**. Disponível em: <https://www.blueoceanstrategy.com/tools/four-actions-framework/>. Acesso em: 30 abr. 2026.
+
+BANCO PAN. **Divulgação de Resultados 4T24**. São Paulo, 2025. Disponível em: <https://ri.bancopan.com.br/Download.aspx?Arquivo=jCdr5WHt4IpHc4mmXIkKKQ%3D%3D&linguagem=pt>. Acesso em: 30 abr. 2026.
+
+BANCO CENTRAL DO BRASIL. **Relatório de Cidadania Financeira 2025**. Brasília, DF: Banco Central do Brasil, 2025. Disponível em: <https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/RIF/Relatorio_de_Cidadania_Financeira_2025.pdf>. Acesso em: 30 abr. 2026.
+
+BANCO CENTRAL DO BRASIL. **Resolução CMN nº 4.557, de 23 de fevereiro de 2017**. Dispõe sobre a estrutura de gerenciamento de riscos e a estrutura de gerenciamento de capital. Brasília, DF: Banco Central do Brasil, 2017. Disponível em: <https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50344/Res_4557_v12_P.pdf>. Acesso em: 30 abr. 2026.
+
+BRASIL. **Lei nº 14.181, de 1º de julho de 2021**. Altera a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), e a Lei nº 10.741, de 1º de outubro de 2003 (Estatuto do Idoso), para aperfeiçoar a disciplina do crédito ao consumidor e dispor sobre a prevenção e o tratamento do superendividamento. Brasília, DF: Presidência da República, 2021. Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14181.htm>. Acesso em: 30 abr. 2026.
