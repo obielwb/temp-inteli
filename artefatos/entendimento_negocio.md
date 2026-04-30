@@ -1,22 +1,20 @@
-# Entendimento do Negócio
-## Projeto de Otimização de Limites de Crédito — Banco Pan / BTG Pactual
-
+# Entendimento do Negócio - Projeto de Otimização de Limites de Crédito — Banco Pan / BTG Pactual
 
 ## 1. Matriz de avaliação de valor - Oceano Azul
 
 ### 1.1. Contexto da comparação
 
-A matriz compara três abordagens possíveis para a definição de limites pré-aprovados de cartão de crédito no Banco PAN:
+&emsp; A matriz compara três abordagens possíveis para a definição de limites pré-aprovados de cartão de crédito no Banco PAN:
 
 1. **Prática tradicional/empírica de crédito**: definição de limites com forte peso de histórico, regras herdadas e julgamento analítico, sem uma otimização formal da carteira.
 2. **Solução simples por regras fixas**: aplicação de faixas predefinidas por score, renda, capacidade de pagamento ou filtros de política, com padronização maior, porém baixa personalização econômica.
 3. **Solução proposta pelo grupo**: modelo de otimização linear que seleciona o limite pré-aprovado por cliente ou por agrupamentos de alta granularidade, maximizando retorno esperado e respeitando simultaneamente restrições de risco, capacidade de pagamento e política de crédito.
 
-A comparação está ancorada no desafio do projeto: transformar a definição de limites em uma decisão científica, escalável e auditável, capaz de equilibrar atratividade comercial, risco de inadimplência, retorno esperado e saúde da carteira.
+&emsp; A comparação está ancorada no desafio do projeto: transformar a definição de limites em uma decisão científica, escalável e auditável, capaz de equilibrar atratividade comercial, risco de inadimplência, retorno esperado e saúde da carteira.
 
 ### 1.2. Escala e critérios de atribuição das notas
 
-As notas variam de **1 a 5**, em que **1** indica baixa entrega de valor no atributo e **5** indica alta entrega de valor para o Banco PAN.
+&emsp; As notas variam de **1 a 5**, em que **1** indica baixa entrega de valor no atributo e **5** indica alta entrega de valor para o Banco PAN.
 
 Para evitar uma avaliação apenas intuitiva, as notas foram atribuídas com base em cinco critérios:
 
@@ -48,13 +46,13 @@ Para evitar uma avaliação apenas intuitiva, as notas foram atribuídas com bas
 
 ### 1.4. Leitura estratégica da matriz
 
-A curva de valor da solução proposta se destaca porque ela entrega valor alto justamente nos atributos mais críticos para o problema do parceiro: precisão do limite, balanceamento risco-retorno, aderência à capacidade de pagamento e flexibilidade para metas de negócio.
+&emsp; A curva de valor da solução proposta se destaca porque ela entrega valor alto justamente nos atributos mais críticos para o problema do parceiro: precisão do limite, balanceamento risco-retorno, aderência à capacidade de pagamento e flexibilidade para metas de negócio.
 
-A prática tradicional preserva continuidade operacional, mas não torna explícito o racional econômico da decisão. A alternativa por regras fixas melhora a padronização, porém ainda captura pouco a heterogeneidade dos clientes e dos cenários de carteira.
+&emsp; A prática tradicional preserva continuidade operacional, mas não torna explícito o racional econômico da decisão. A alternativa por regras fixas melhora a padronização, porém ainda captura pouco a heterogeneidade dos clientes e dos cenários de carteira.
 
 ### 1.5. Evidências externas que reforçam a comparação
 
-Alguns fatos públicos ajudam a justificar por que esses atributos foram escolhidos e por que a solução proposta tende a ter maior valor:
+&emsp; Alguns fatos públicos ajudam a justificar por que esses atributos foram escolhidos e por que a solução proposta tende a ter maior valor:
 
 - **Estratégia do parceiro**: na divulgação de resultados do 4T24, o PAN afirma que cartão de crédito e empréstimo pessoal são produtos essenciais para engajar e reter clientes, e que clientes terão mais limite à medida que utilizarem o cartão adequadamente. Isso reforça a relevância dos atributos de atratividade, ativação e progressão de limite.
 - **Crédito responsável e capacidade de pagamento**: o Banco Central aponta, no Relatório de Cidadania Financeira 2025, que o comprometimento médio de renda com cartão chegou a 54% em 2024, o que fortalece a necessidade de tratar capacidade de pagamento como elemento central, e não secundário, da matriz.
@@ -94,20 +92,17 @@ Alguns fatos públicos ajudam a justificar por que esses atributos foram escolhi
 
 ### 1.7. Como a solução gera diferenciação
 
-A solução proposta cria valor para o Banco PAN/BTG porque conecta a decisão de limite ao resultado econômico esperado da carteira. Em vez de apenas aprovar ou negar clientes, ela busca responder qual limite deve ser pré-aprovado para cada cliente elegível, considerando que limites baixos podem reduzir conversão e atratividade, enquanto limites altos podem elevar inadimplência e comprometer a saúde financeira do produto.
+&emsp; A solução proposta cria valor para o Banco PAN/BTG porque conecta a decisão de limite ao resultado econômico esperado da carteira. Em vez de apenas aprovar ou negar clientes, ela busca responder qual limite deve ser pré-aprovado para cada cliente elegível, considerando que limites baixos podem reduzir conversão e atratividade, enquanto limites altos podem elevar inadimplência e comprometer a saúde financeira do produto.
 
-Essa diferenciação é especialmente relevante para o contexto do projeto porque o Banco PAN/BTG atua em crédito massificado e canais digitais, onde decisões precisam ser escaláveis, consistentes e governadas. Ao formalizar função objetivo, variáveis de decisão e restrições de risco, a solução do grupo oferece uma forma mais robusta de comparar o limite previamente concedido com o limite sugerido pelo modelo, que é justamente um dos critérios de validação indicados pelo parceiro.
-
-
-
+&emsp; Essa diferenciação é especialmente relevante para o contexto do projeto porque o Banco PAN/BTG atua em crédito massificado e canais digitais, onde decisões precisam ser escaláveis, consistentes e governadas. Ao formalizar função objetivo, variáveis de decisão e restrições de risco, a solução do grupo oferece uma forma mais robusta de comparar o limite previamente concedido com o limite sugerido pelo modelo, que é justamente um dos critérios de validação indicados pelo parceiro.
 
 ## 2. Matriz de Risco e Oportunidades
 
-Esta seção apresenta a análise de riscos e oportunidades associados à solução proposta para o Banco Pan. O objetivo é mapear os principais eventos que podem impactar o resultado do modelo, a operação de crédito e o retorno financeiro da carteira, bem como identificar os ganhos que a solução pode gerar caso seja bem executada. Cada risco e cada oportunidade foram avaliados segundo dois critérios, probabilidade de ocorrência e magnitude do impacto no negócio, e posicionados em uma matriz conjunta que permite visualizar de forma clara quais pontos merecem maior atenção ao longo do desenvolvimento.
+&emsp; Esta seção apresenta a análise de riscos e oportunidades associados à solução proposta para o Banco Pan. O objetivo é mapear os principais eventos que podem impactar o resultado do modelo, a operação de crédito e o retorno financeiro da carteira, bem como identificar os ganhos que a solução pode gerar caso seja bem executada. Cada risco e cada oportunidade foram avaliados segundo dois critérios, probabilidade de ocorrência e magnitude do impacto no negócio, e posicionados em uma matriz conjunta que permite visualizar de forma clara quais pontos merecem maior atenção ao longo do desenvolvimento.
 
 ### 2.1 Critérios de Classificação — Riscos
 
-Para posicionar cada risco na matriz, o grupo utilizou dois eixos de avaliação:
+&emsp; Para posicionar cada risco na matriz, o grupo utilizou dois eixos de avaliação:
 
 **Probabilidade** mede a chance de o risco se concretizar ao longo do projeto, considerando o contexto técnico e o escopo da solução:
 
@@ -129,7 +124,7 @@ Para posicionar cada risco na matriz, o grupo utilizou dois eixos de avaliação
 | Pouco | Efeito limitado, contornável sem grandes esforços |
 | Insignificante | Impacto negligenciável no resultado final |
 
-O posicionamento de cada risco foi decidido com base na análise do escopo do projeto, das restrições do TAPI e das características da base de dados fornecida pelo Banco Pan. Riscos de maior probabilidade e impacto foram tratados como prioritários na análise crítica.
+&emsp; O posicionamento de cada risco foi decidido com base na análise do escopo do projeto, das restrições do TAPI e das características da base de dados fornecida pelo Banco Pan. Riscos de maior probabilidade e impacto foram tratados como prioritários na análise crítica.
 
 ---
 
@@ -152,29 +147,29 @@ O posicionamento de cada risco foi decidido com base na análise do escopo do pr
 
 ### 2.3 Análise dos Riscos Críticos
 
-O risco de maior criticidade absoluta é R06, classificado como **Muito Provável x Severo** e único nesse quadrante. Em seguida, R03 ocupa o quadrante **Provável x Severo** e R01 o quadrante **Possível x Severo**. Os três representam as principais ameaças à validade da solução perante o parceiro:
+&emsp; O risco de maior criticidade absoluta é R06, classificado como **Muito Provável x Severo** e único nesse quadrante. Em seguida, R03 ocupa o quadrante **Provável x Severo** e R01 o quadrante **Possível x Severo**. Os três representam as principais ameaças à validade da solução perante o parceiro:
 
 **R06 — Descumprimento das restrições de inadimplência física e financeira**
 
-Este é o risco de maior criticidade da matriz por combinar alta probabilidade com impacto severo. O banco exige que a carteira ofertada não piore a inadimplência física, que é a média simples da probabilidade de default de todos os clientes, nem a inadimplência financeira, que é a média ponderada dessa probabilidade pelo limite concedido. São duas restrições distintas que precisam ser satisfeitas simultaneamente, e a diferença entre elas não é imediata para quem não tem background em crédito. A chance de confundi-las ou de implementar apenas uma é alta, e o resultado seria uma solução que viola diretamente a política de crédito do banco, mesmo que o modelo funcione bem tecnicamente. A mitigação passa por esclarecer as definições com o parceiro e testar cada restrição de forma isolada antes de rodar a otimização completa.
+&emsp; Este é o risco de maior criticidade da matriz por combinar alta probabilidade com impacto severo. O banco exige que a carteira ofertada não piore a inadimplência física, que é a média simples da probabilidade de default de todos os clientes, nem a inadimplência financeira, que é a média ponderada dessa probabilidade pelo limite concedido. São duas restrições distintas que precisam ser satisfeitas simultaneamente, e a diferença entre elas não é imediata para quem não tem background em crédito. A chance de confundi-las ou de implementar apenas uma é alta, e o resultado seria uma solução que viola diretamente a política de crédito do banco, mesmo que o modelo funcione bem tecnicamente. A mitigação passa por esclarecer as definições com o parceiro e testar cada restrição de forma isolada antes de rodar a otimização completa.
 
 **R03 — Formulação da função objetivo sem aderência ao negócio**
 
-A função objetivo é o coração do modelo e, se ela não representar corretamente a rentabilidade esperada pelo banco, todo o processo de otimização estará maximizando a métrica errada. O risco é classificado como Provável porque a formulação da FO é a parte mais aberta e interpretativa do projeto, sem resposta única, envolvendo decisões sobre quais componentes incluir, como receita de interchange e perda esperada por inadimplência, e como ponderá-los de forma linear. Uma FO mal construída invalidaria os resultados perante o parceiro independentemente de quão bem as restrições estejam formuladas. A mitigação passa por validar a formulação diretamente com o parceiro antes de implementar.
+&emsp; A função objetivo é o coração do modelo e, se ela não representar corretamente a rentabilidade esperada pelo banco, todo o processo de otimização estará maximizando a métrica errada. O risco é classificado como Provável porque a formulação da FO é a parte mais aberta e interpretativa do projeto, sem resposta única, envolvendo decisões sobre quais componentes incluir, como receita de interchange e perda esperada por inadimplência, e como ponderá-los de forma linear. Uma FO mal construída invalidaria os resultados perante o parceiro independentemente de quão bem as restrições estejam formuladas. A mitigação passa por validar a formulação diretamente com o parceiro antes de implementar.
 
 **R01 — Concessão de limites altos para clientes com alto risco de inadimplência**
 
-Este risco representa a falha mais direta na operação do banco, que seria o modelo sugerir limites elevados para clientes com PD alto por ausência ou má formulação da restrição de alavancagem individual. O impacto é severo porque afeta diretamente a saúde financeira da carteira, já que clientes alavancados além da sua capacidade de pagamento tendem a entrar em default, aumentando as perdas esperadas. A classificação como Possível reflete que esse erro depende de acertar múltiplas restrições ao mesmo tempo, mas é perfeitamente realizável se a restrição de alavancagem for negligenciada. A mitigação envolve testar o modelo com os casos extremos da base, especialmente clientes com PD muito alto, verificando se os limites sugeridos para esses perfis são compatíveis com sua capacidade de pagamento.
+&emsp; Este risco representa a falha mais direta na operação do banco, que seria o modelo sugerir limites elevados para clientes com PD alto por ausência ou má formulação da restrição de alavancagem individual. O impacto é severo porque afeta diretamente a saúde financeira da carteira, já que clientes alavancados além da sua capacidade de pagamento tendem a entrar em default, aumentando as perdas esperadas. A classificação como Possível reflete que esse erro depende de acertar múltiplas restrições ao mesmo tempo, mas é perfeitamente realizável se a restrição de alavancagem for negligenciada. A mitigação envolve testar o modelo com os casos extremos da base, especialmente clientes com PD muito alto, verificando se os limites sugeridos para esses perfis são compatíveis com sua capacidade de pagamento.
 
 ---
 
 ### 2.4 Critérios de Classificação — Oportunidades
 
-A matriz de oportunidades segue a mesma lógica estrutural da matriz de riscos, mas com interpretação invertida: enquanto os riscos mapeiam eventos negativos que o projeto precisa evitar ou mitigar, as oportunidades mapeiam resultados positivos que a solução pode gerar para o negócio e a operação do banco caso seja bem executada.
+&emsp; A matriz de oportunidades segue a mesma lógica estrutural da matriz de riscos, mas com interpretação invertida: enquanto os riscos mapeiam eventos negativos que o projeto precisa evitar ou mitigar, as oportunidades mapeiam resultados positivos que a solução pode gerar para o negócio e a operação do banco caso seja bem executada.
 
-Os dois eixos de avaliação são:
+&emsp; Os dois eixos de avaliação são:
 
-**Probabilidade** mede a chance de a oportunidade se concretizar, considerando as escolhas técnicas do modelo e o contexto do parceiro. A escala é a mesma utilizada para os riscos:
+&emsp; **Probabilidade** mede a chance de a oportunidade se concretizar, considerando as escolhas técnicas do modelo e o contexto do parceiro. A escala é a mesma utilizada para os riscos:
 
 | Nível | Probabilidade | Descrição no contexto de oportunidades |
 |-------|--------------|----------------------------------------|
@@ -184,7 +179,7 @@ Os dois eixos de avaliação são:
 | Improvável | 30% | Pouco provável dentro do escopo atual, mas realizável com esforço adicional |
 | Muito Improvável | 10% | Dificilmente se concretizará no horizonte do projeto |
 
-**Impacto** mede o ganho gerado para o negócio ou para a operação do banco caso a oportunidade se concretize. A escala espelha a de riscos, mas com sinal positivo:
+&emsp; **Impacto** mede o ganho gerado para o negócio ou para a operação do banco caso a oportunidade se concretize. A escala espelha a de riscos, mas com sinal positivo:
 
 | Nível | Descrição no contexto de oportunidades |
 |-------|----------------------------------------|
@@ -194,7 +189,7 @@ Os dois eixos de avaliação são:
 | Pouco | Benefício marginal, com efeito reduzido no negócio |
 | Insignificante | Ganho negligenciável para o resultado final |
 
-Assim como nos riscos, oportunidades de maior probabilidade e impacto foram posicionadas nos quadrantes de maior destaque da matriz e priorizadas na análise. Cada oportunidade foi avaliada de forma independente dos riscos, e a coincidência de posição entre um risco e uma oportunidade na matriz não implica relação entre eles, apenas reflete avaliações distintas sobre eventos de naturezas opostas.
+&emsp; Assim como nos riscos, oportunidades de maior probabilidade e impacto foram posicionadas nos quadrantes de maior destaque da matriz e priorizadas na análise. Cada oportunidade foi avaliada de forma independente dos riscos, e a coincidência de posição entre um risco e uma oportunidade na matriz não implica relação entre eles, apenas reflete avaliações distintas sobre eventos de naturezas opostas.
 
 ---
 
@@ -213,27 +208,27 @@ Assim como nos riscos, oportunidades de maior probabilidade e impacto foram posi
 
 ### 2.6 Análise das Oportunidades Prioritárias
 
-As oportunidades de maior potencial são O01 (**Provável x Severo**) e O02 (**Possível x Severo**), seguidas de O03 e O05 nos quadrantes de impacto Significante. As três a seguir merecem destaque pela relevância direta ao negócio do parceiro:
+&emsp; As oportunidades de maior potencial são O01 (**Provável x Severo**) e O02 (**Possível x Severo**), seguidas de O03 e O05 nos quadrantes de impacto Significante. As três a seguir merecem destaque pela relevância direta ao negócio do parceiro:
 
 **O01 — Aumento da rentabilidade esperada da carteira**
 
-Esta é a oportunidade de maior impacto potencial e a que mais diretamente justifica o projeto para o Banco Pan. A premissa é que a política atual de concessão de limites, por ser empírica, tende a subestimar o limite adequado para clientes de bom perfil, deixando receita de interchange na mesa. Um modelo de otimização bem calibrado pode identificar sistematicamente esses clientes e sugerir limites melhor ajustados ao risco individual, gerando mais retorno sem aumentar proporcionalmente a inadimplência. A realização dessa oportunidade depende diretamente da qualidade da formulação da função objetivo e da correta incorporação das variáveis disponíveis na base.
+&emsp; Esta é a oportunidade de maior impacto potencial e a que mais diretamente justifica o projeto para o Banco Pan. A premissa é que a política atual de concessão de limites, por ser empírica, tende a subestimar o limite adequado para clientes de bom perfil, deixando receita de interchange na mesa. Um modelo de otimização bem calibrado pode identificar sistematicamente esses clientes e sugerir limites melhor ajustados ao risco individual, gerando mais retorno sem aumentar proporcionalmente a inadimplência. A realização dessa oportunidade depende diretamente da qualidade da formulação da função objetivo e da correta incorporação das variáveis disponíveis na base.
 
 **O02 — Redução da inadimplência financeira da carteira**
 
-Ao incorporar explicitamente as restrições de alavancagem por perfil de risco, o modelo pode redirecionar crédito de clientes com alta probabilidade de default para perfis mais saudáveis. O resultado seria uma carteira com melhor qualidade de risco, tanto no percentual de inadimplência física quanto na inadimplência financeira, que pondera o risco pelo volume de crédito exposto. Essa oportunidade é classificada como Possível porque depende de calibragem cuidadosa das restrições, mas o impacto seria severo caso se concretize, afetando diretamente as perdas esperadas do banco.
+&emsp; Ao incorporar explicitamente as restrições de alavancagem por perfil de risco, o modelo pode redirecionar crédito de clientes com alta probabilidade de default para perfis mais saudáveis. O resultado seria uma carteira com melhor qualidade de risco, tanto no percentual de inadimplência física quanto na inadimplência financeira, que pondera o risco pelo volume de crédito exposto. Essa oportunidade é classificada como Possível porque depende de calibragem cuidadosa das restrições, mas o impacto seria severo caso se concretize, afetando diretamente as perdas esperadas do banco.
 
 **O03 — Transformação da concessão em processo sistemático e replicável**
 
-Independentemente dos ganhos financeiros imediatos, a entrega de um modelo documentado, formulado teoricamente e implementado em Python representa um avanço estrutural para o banco. Hoje a decisão de limite é difícil de auditar, ajustar e escalar, e com a solução proposta o banco passa a ter um processo que pode ser revisado, atualizado com novos dados e integrado ao motor de crédito existente. Essa oportunidade tende a se concretizar como consequência natural de uma boa execução do projeto, tornando-a a de maior probabilidade entre as identificadas.
+&emsp; Independentemente dos ganhos financeiros imediatos, a entrega de um modelo documentado, formulado teoricamente e implementado em Python representa um avanço estrutural para o banco. Hoje a decisão de limite é difícil de auditar, ajustar e escalar, e com a solução proposta o banco passa a ter um processo que pode ser revisado, atualizado com novos dados e integrado ao motor de crédito existente. Essa oportunidade tende a se concretizar como consequência natural de uma boa execução do projeto, tornando-a a de maior probabilidade entre as identificadas.
 
 ---
 
 ### 2.7 Visualização da Matriz
 
-A matriz abaixo apresenta os riscos (lado esquerdo — Ameaças) e as oportunidades (lado direito — Oportunidades) posicionados de forma independente, cada qual avaliado por seus próprios critérios de probabilidade e impacto. O espelhamento da escala de impacto reflete a simetria da análise: quanto mais à esquerda na ameaça, menor o impacto negativo; quanto mais à direita na oportunidade, menor o ganho potencial. 
+&emsp; A matriz abaixo apresenta os riscos (lado esquerdo — Ameaças) e as oportunidades (lado direito — Oportunidades) posicionados de forma independente, cada qual avaliado por seus próprios critérios de probabilidade e impacto. O espelhamento da escala de impacto reflete a simetria da análise: quanto mais à esquerda na ameaça, menor o impacto negativo; quanto mais à direita na oportunidade, menor o ganho potencial. 
 
-A imagem a seguir deve ser considerada em conjunto com as tabelas apresentadas anteriormente, aprensentando a localização de cada Risco e Oportunidade, que antes foi mostrada nas tabelas das seções 2.5 e 2.2:
+&emsp; A imagem a seguir deve ser considerada em conjunto com as tabelas apresentadas anteriormente, aprensentando a localização de cada Risco e Oportunidade, que antes foi mostrada nas tabelas das seções 2.5 e 2.2:
 
 <figure align="center">
   <img src="..\assets\MatrizDeRisco.png" alt="Matriz de Riscos e Oportunidades" width="600">
@@ -246,9 +241,9 @@ A imagem a seguir deve ser considerada em conjunto com as tabelas apresentadas a
 
 ### 3.1 Contexto e nível de análise
 
-O Canvas da Proposta de Valor foi construído a partir do **cliente direto da solução**: os times internos do Banco PAN/BTG responsáveis por planejar, solicitar, avaliar e aprovar mudanças de política de limite para a carteira.
+&emsp; O Canvas da Proposta de Valor foi construído a partir do **cliente direto da solução**: os times internos do Banco PAN/BTG responsáveis por planejar, solicitar, avaliar e aprovar mudanças de política de limite para a carteira.
 
-Essa escolha é coerente com o TAPI porque o uso da solução ocorre de maneira conjunta entre Data Science e estratégia de crédito, com integração futura ao motor de crédito. O Canvas também reconhece o **cliente final impactado**: os correntistas elegíveis ao cartão de crédito, que recebem limites mais ou menos adequados conforme a qualidade da política definida.
+&emsp; Essa escolha é coerente com o TAPI porque o uso da solução ocorre de maneira conjunta entre Data Science e estratégia de crédito, com integração futura ao motor de crédito. O Canvas também reconhece o **cliente final impactado**: os correntistas elegíveis ao cartão de crédito, que recebem limites mais ou menos adequados conforme a qualidade da política definida.
 
 ### 3.2 Segmento de cliente
 
@@ -265,7 +260,7 @@ Essa escolha é coerente com o TAPI porque o uso da solução ocorre de maneira 
 - **Cliente final impactado:** correntistas elegíveis que recebem ofertas de limite mais compatíveis com seu perfil de risco e capacidade de pagamento.
 
 
-<img src="../assets//value-proposition-canvas.png">
+<img src="../assets/value-proposition-canvas.png">
 <figcaption style="text-align: center;">
  Figura 2: Canvas da Proposta de Valor
 </figcaption>
@@ -337,9 +332,9 @@ Essa escolha é coerente com o TAPI porque o uso da solução ocorre de maneira 
 
 ### 3.6 Síntese da proposta de valor
 
-A solução proposta entrega valor ao Banco PAN/BTG ao permitir que o time de políticas de crédito defina limites pré-aprovados de forma mais científica, ágil e governada, substituindo um processo dependente de simulações pontuais e validações manuais por uma lógica estruturada de otimização, capaz de mostrar como cada decisão afeta risco, retorno e aderência à capacidade de pagamento.
+&emsp; A solução proposta entrega valor ao Banco PAN/BTG ao permitir que o time de políticas de crédito defina limites pré-aprovados de forma mais científica, ágil e governada, substituindo um processo dependente de simulações pontuais e validações manuais por uma lógica estruturada de otimização, capaz de mostrar como cada decisão afeta risco, retorno e aderência à capacidade de pagamento.
 
-Do ponto de vista do banco, a proposta reduz o risco de conceder limites inadequados, melhora a alocação de exposição da carteira e cria uma base mais robusta para tomada de decisão em crédito massificado. Do ponto de vista do correntista elegível, o impacto esperado é receber uma oferta de limite mais compatível com seu perfil financeiro, favorecendo a atratividade do produto sem estimular endividamento incompatível com sua capacidade de pagamento.
+&emsp; Do ponto de vista do banco, a proposta reduz o risco de conceder limites inadequados, melhora a alocação de exposição da carteira e cria uma base mais robusta para tomada de decisão em crédito massificado. Do ponto de vista do correntista elegível, o impacto esperado é receber uma oferta de limite mais compatível com seu perfil financeiro, favorecendo a atratividade do produto sem estimular endividamento incompatível com sua capacidade de pagamento.
 
 ## 4. Análise Financeira do Projeto
 
@@ -349,7 +344,7 @@ Do ponto de vista do banco, a proposta reduz o risco de conceder limites inadequ
 
 ### 4.1 Premissas Gerais da Análise
 
-As premissas abaixo combinam dados extraídos diretamente das bases fornecidas pelo parceiro (safras M1, M2 e M3) com estimativas de mercado para os itens sem referência nos dados. Cada premissa está identificada pela sua origem.
+&emsp; As premissas abaixo combinam dados extraídos diretamente das bases fornecidas pelo parceiro (safras M1, M2 e M3) com estimativas de mercado para os itens sem referência nos dados. Cada premissa está identificada pela sua origem.
 
 | Código | Premissa | Valor | Origem |
 |--------|----------|-------|--------|
@@ -398,11 +393,11 @@ Custos para manter a solução funcionando ao longo do primeiro ano.
 
 ### 4.4 Receita Incremental Gerada pelo Projeto (1 ano)
 
-Seguindo a orientação de usar apenas o **aumento causado pela solução**, os benefícios são calculados sobre os 250.000 clientes cobertos no ano 1 (P9) e apresentados com o comparativo "antes vs. depois".
+&emsp; Seguindo a orientação de usar apenas o **aumento causado pela solução**, os benefícios são calculados sobre os 250.000 clientes cobertos no ano 1 (P9) e apresentados com o comparativo "antes vs. depois".
 
 #### Benefício 1 — Redução de perdas por inadimplência *(economia — custo evitado)*
 
-O modelo otimiza a alocação de limites ao perfil de risco individual, reduzindo marginalmente a inadimplência da carteira coberta em **0,2 p.p.** (P7).
+&emsp; O modelo otimiza a alocação de limites ao perfil de risco individual, reduzindo marginalmente a inadimplência da carteira coberta em **0,2 p.p.** (P7).
 
 ```
 Perda líquida por inadimplente: R$ 1.178 × 70% = R$ 824,60  (P2 × (1 – P8))
@@ -420,7 +415,7 @@ Economia (redução de perda): R$ 13.993.058 – R$ 13.620.217 = R$ 372.841
 
 #### Benefício 2 — Aumento de receita via interchange *(receita incremental)*
 
-Com limites mais adequados ao perfil de cada cliente, espera-se que clientes bem calibrados transacionem mais. Adota-se **crescimento de 3%** no volume transacionado da base ativa coberta(P11).
+&emsp; Com limites mais adequados ao perfil de cada cliente, espera-se que clientes bem calibrados transacionem mais. Adota-se **crescimento de 3%** no volume transacionado da base ativa coberta(P11).
 
 ```
 Clientes ativos: 226.000 × 86,1% (P4) = 194.586 clientes
@@ -474,11 +469,11 @@ Payback = Investimento Inicial / (Benefício Líquido / 12 meses)
 
 ### 4.7 Interpretação do Resultado
 
-O ROI de **~165%** indica que o projeto é financeiramente viável: o ganho gerado no primeiro ano supera o investimento inicial em mais de uma vez e meia, com **payback em torno de 7 meses**. Esse resultado é obtido com cobertura conservadora de apenas 10% da carteira elegível (~226.000 clientes).
+&emsp; O ROI de **~165%** indica que o projeto é financeiramente viável: o ganho gerado no primeiro ano supera o investimento inicial em mais de uma vez e meia, com **payback em torno de 7 meses**. Esse resultado é obtido com cobertura conservadora de apenas 10% da carteira elegível (~226.000 clientes).
 
-O **benefício dominante é a redução de perdas por inadimplência** (~56% do total incremental), calculado com base na taxa de default real das três safras M1, M2 e M3 (média de 7,51%). O segundo benefício, receita de interchange (~44%), reflete o efeito da melhor adequação dos limites sobre o volume transacionado pelos clientes ativos.
+&emsp; O **benefício dominante é a redução de perdas por inadimplência** (~56% do total incremental), calculado com base na taxa de default real das três safras M1, M2 e M3 (média de 7,51%). O segundo benefício, receita de interchange (~44%), reflete o efeito da melhor adequação dos limites sobre o volume transacionado pelos clientes ativos.
 
-Vale destacar que o **potencial da solução cresce substancialmente nos anos seguintes**: com o investimento inicial já amortizado e a cobertura expandida para 100% da base elegível (~2,26M clientes), os benefícios incrementais escalam proporcionalmente enquanto o custo anual permanece fixo em ~R$ 128.800, tornando o projeto ainda mais atrativo a partir do segundo ano.
+&emsp; Vale destacar que o **potencial da solução cresce substancialmente nos anos seguintes**: com o investimento inicial já amortizado e a cobertura expandida para 100% da base elegível (~2,26M clientes), os benefícios incrementais escalam proporcionalmente enquanto o custo anual permanece fixo em ~R$ 128.800, tornando o projeto ainda mais atrativo a partir do segundo ano.
 
 **Sensibilidades relevantes:**
 - Se a cobertura do ano 1 atingir 15% da carteira (339.000 clientes), o ROI sobe para ~210%.
@@ -491,12 +486,12 @@ Vale destacar que o **potencial da solução cresce substancialmente nos anos se
 
 ### 5. Referências
 
-BLUE OCEAN STRATEGY. **Four Actions Framework**. Disponível em: <https://www.blueoceanstrategy.com/tools/four-actions-framework/>. Acesso em: 30 abr. 2026.
+[1] BLUE OCEAN STRATEGY. **Four Actions Framework**. Disponível em: <https://www.blueoceanstrategy.com/tools/four-actions-framework/>. Acesso em: 30 abr. 2026.
 
-BANCO PAN. **Divulgação de Resultados 4T24**. São Paulo, 2025. Disponível em: <https://ri.bancopan.com.br/Download.aspx?Arquivo=jCdr5WHt4IpHc4mmXIkKKQ%3D%3D&linguagem=pt>. Acesso em: 30 abr. 2026.
+[2] BANCO PAN. **Divulgação de Resultados 4T24**. São Paulo, 2025. Disponível em: <https://ri.bancopan.com.br/Download.aspx?Arquivo=jCdr5WHt4IpHc4mmXIkKKQ%3D%3D&linguagem=pt>. Acesso em: 30 abr. 2026.
 
-BANCO CENTRAL DO BRASIL. **Relatório de Cidadania Financeira 2025**. Brasília, DF: Banco Central do Brasil, 2025. Disponível em: <https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/RIF/Relatorio_de_Cidadania_Financeira_2025.pdf>. Acesso em: 30 abr. 2026.
+[3] BANCO CENTRAL DO BRASIL. **Relatório de Cidadania Financeira 2025**. Brasília, DF: Banco Central do Brasil, 2025. Disponível em: <https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/RIF/Relatorio_de_Cidadania_Financeira_2025.pdf>. Acesso em: 30 abr. 2026.
 
-BANCO CENTRAL DO BRASIL. **Resolução CMN nº 4.557, de 23 de fevereiro de 2017**. Dispõe sobre a estrutura de gerenciamento de riscos e a estrutura de gerenciamento de capital. Brasília, DF: Banco Central do Brasil, 2017. Disponível em: <https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50344/Res_4557_v12_P.pdf>. Acesso em: 30 abr. 2026.
+[4] BANCO CENTRAL DO BRASIL. **Resolução CMN nº 4.557, de 23 de fevereiro de 2017**. Dispõe sobre a estrutura de gerenciamento de riscos e a estrutura de gerenciamento de capital. Brasília, DF: Banco Central do Brasil, 2017. Disponível em: <https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50344/Res_4557_v12_P.pdf>. Acesso em: 30 abr. 2026.
 
-BRASIL. **Lei nº 14.181, de 1º de julho de 2021**. Altera a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), e a Lei nº 10.741, de 1º de outubro de 2003 (Estatuto do Idoso), para aperfeiçoar a disciplina do crédito ao consumidor e dispor sobre a prevenção e o tratamento do superendividamento. Brasília, DF: Presidência da República, 2021. Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14181.htm>. Acesso em: 30 abr. 2026.
+[5] BRASIL. **Lei nº 14.181, de 1º de julho de 2021**. Altera a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), e a Lei nº 10.741, de 1º de outubro de 2003 (Estatuto do Idoso), para aperfeiçoar a disciplina do crédito ao consumidor e dispor sobre a prevenção e o tratamento do superendividamento. Brasília, DF: Presidência da República, 2021. Disponível em: <https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14181.htm>. Acesso em: 30 abr. 2026.

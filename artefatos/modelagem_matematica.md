@@ -1,8 +1,8 @@
 # Modelagem Matemática
 
-Este documento apresenta a modelagem matemática definida pelo grupo para o problema de otimização combinatória para a definição de limites pré-aprovados de cartão de crédito ótimos, levando me consideração o retorno financeiro ao banco, o risco de inadimplência possível e atual da carteira, a capacidade de pagamento do cliente e a propensão de utilização do cartão. Nesse sentido, a solução tenta encontrar os melhores limites para cada cliente que representem a melhor rentabilidade para a instituição financeira sem representar grandes riscos, mas que ainda sejam compatíveis e desejáveis ao cliente.
+&emsp; Este documento apresenta a modelagem matemática definida pelo grupo para o problema de otimização combinatória para a definição de limites pré-aprovados de cartão de crédito ótimos, levando me consideração o retorno financeiro ao banco, o risco de inadimplência possível e atual da carteira, a capacidade de pagamento do cliente e a propensão de utilização do cartão. Nesse sentido, a solução tenta encontrar os melhores limites para cada cliente que representem a melhor rentabilidade para a instituição financeira sem representar grandes riscos, mas que ainda sejam compatíveis e desejáveis ao cliente.
 
-OBS: o item b) do artefato de modelagem matemática está presente na seção 3, enquanto o item a) corresponde a todo o restante deste documento.
+*OBS: o item b) do artefato de modelagem matemática está presente na seção 3, enquanto o item a) corresponde a todo o restante deste documento.*
 
 ## Sumário
 
@@ -28,13 +28,13 @@ OBS: o item b) do artefato de modelagem matemática está presente na seção 3,
 
 ### 1.1 Contexto do problema
 
-Ao fazer um pedido de solicitação de crédito, o cliente passa por uma análise de crédito para determinar se ele é elegível ao produto e qual será o limite pré-aprovado ideal. Dados como sua capacidade de pagamento, renda, utilização de outros produtos do banco e se deixou de pagar alguma parcela são considerados para a decisão final sobre o limite a ser ofertado para ele. Esses dados podem ser intrabanco, quando dizem respeito ao relacionamento do cliente com uma instituição financeira específica, ou externos, quando estão públicos e acessíveis em bureaus de crédito, por exemplo.
+&emsp; Ao fazer um pedido de solicitação de crédito, o cliente passa por uma análise de crédito para determinar se ele é elegível ao produto e qual será o limite pré-aprovado ideal. Dados como sua capacidade de pagamento, renda, utilização de outros produtos do banco e se deixou de pagar alguma parcela são considerados para a decisão final sobre o limite a ser ofertado para ele. Esses dados podem ser intrabanco, quando dizem respeito ao relacionamento do cliente com uma instituição financeira específica, ou externos, quando estão públicos e acessíveis em bureaus de crédito, por exemplo.
 
-Atualmente, a definição de scores, entendimento do risco de cada cliente e a definição de seu limite ofertado são tarefas estruturadas como problemas não lineares, o que aumenta a complexidade e diminui a velocidade de resposta das soluções já existentes. O principal objetivo do modelo matemático a ser apresentado é tratar das variáveis já citadas em um problema linear, dando respostas próximas à otimalidade de forma mais rápida e afim de auxiliar na tomada de decisão do banco.
+&emsp; Atualmente, a definição de scores, entendimento do risco de cada cliente e a definição de seu limite ofertado são tarefas estruturadas como problemas não lineares, o que aumenta a complexidade e diminui a velocidade de resposta das soluções já existentes. O principal objetivo do modelo matemático a ser apresentado é tratar das variáveis já citadas em um problema linear, dando respostas próximas à otimalidade de forma mais rápida e afim de auxiliar na tomada de decisão do banco.
 
 ### 1.2 Dados disponíveis
 
-Foram disponibilizados 3 arquivos com dados de clientes elegíveis ou não ao produto de crédito em três meses: M1, M2 e M3. Além dos dados, também foram extraídos outros das conversas com o banco parceiro, como taxa de uso do cartão entre 70%-80% e taxa de interchange de 1,75%. Nos datasets em questão, as principais variáveis disponíveis são:
+&emsp; Foram disponibilizados 3 arquivos com dados de clientes elegíveis ou não ao produto de crédito em três meses: M1, M2 e M3. Além dos dados, também foram extraídos outros das conversas com o banco parceiro, como taxa de uso do cartão entre 70%-80% e taxa de interchange de 1,75%. Nos datasets em questão, as principais variáveis disponíveis são:
 
 **Risco**
 
@@ -72,19 +72,19 @@ Foram disponibilizados 3 arquivos com dados de clientes elegíveis ou não ao pr
 
 ### 1.2.1 Análise exploratória e entendimento dos dados
 
-As informações detalhadas sobre a análise exploratória e o entendimento das variáveis estão disponíveis no documento auxiliar: [Análise Exploratória](analise_exploratoria.md).
+&emsp; As informações detalhadas sobre a análise exploratória e o entendimento das variáveis estão disponíveis no documento auxiliar: [Análise Exploratória](analise_exploratoria.md).
 
 ---
 
 ### 1.3 Objetivo da modelagem
 
-O objetivo central do modelo de otimização é maximizar a rentabilidade esperada da carteira, respeitando as restrições operacionais e de risco definidas pelo parceiro, mantendo o índice de inadimplência em níveis compatíveis com a política atual e considerando a capacidade de pagamento de cada cliente.
+&emsp; O objetivo central do modelo de otimização é maximizar a rentabilidade esperada da carteira, respeitando as restrições operacionais e de risco definidas pelo parceiro, mantendo o índice de inadimplência em níveis compatíveis com a política atual e considerando a capacidade de pagamento de cada cliente.
 
 ---
 
 ## 2. Formulação Matemática Formal
 
-O problema é formulado como um modelo de otimização com variável contínua, com o objetivo de definir, para cada cliente elegível, o limite pré-aprovado ideal de forma a:
+&emsp; O problema é formulado como um modelo de otimização com variável contínua, com o objetivo de definir, para cada cliente elegível, o limite pré-aprovado ideal de forma a:
 
 * maximizar a rentabilidade esperada;
 * preservar o baseline atual de inadimplência;
@@ -116,7 +116,7 @@ Cada cliente $i$ é associado a uma faixa $g(i) \in G$, usada para aplicação d
 
 ### 2.2 Parâmetros do Modelo
 
-Nesta formulação, os dados de entrada são separados das variáveis de decisão. Os parâmetros abaixo são considerados conhecidos antes da otimização.
+&emsp; Nesta formulação, os dados de entrada são separados das variáveis de decisão. Os parâmetros abaixo são considerados conhecidos antes da otimização.
 
 #### Parâmetros por cliente
 
@@ -178,7 +178,7 @@ onde:
 
 ### 2.3 Pré-processamento e Normalização
 
-O pré-processamento é necessário para separar variáveis que alimentam o modelo de variáveis que são usadas apenas em análise exploratória ou calibração de regras.
+&emsp; O pré-processamento é necessário para separar variáveis que alimentam o modelo de variáveis que são usadas apenas em análise exploratória ou calibração de regras.
 
 * $pd\_produto$ já representa uma probabilidade no intervalo $[0,1]$, portanto não requer normalização adicional.
 * Os scores $score\_interno$, $score\_generico\_1$, $score\_generico\_2$ e $score\_credito\_cross$ são utilizados apenas para segmentação, validação e construção das regras de política de crédito.
@@ -246,7 +246,7 @@ onde:
 
 #### 2.6.1 Restrição operacional de limite
 
-O limite concedido deve respeitar tanto o teto máximo de R$ 25.000 quanto o mínimo operacional de R$ 200. Caso o modelo sugira um valor abaixo do mínimo, este deve ser igualado a zero (não concessão):
+&emsp; O limite concedido deve respeitar tanto o teto máximo de R$ 25.000 quanto o mínimo operacional de R$ 200. Caso o modelo sugira um valor abaixo do mínimo, este deve ser igualado a zero (não concessão):
 
 $$L_i \in \{0\} \cup [L_{min}, L_{max}]$$
 
@@ -268,7 +268,7 @@ Essa regra formaliza a política de crédito por risco.
 
 #### 2.6.4 Restrição de inadimplência financeira linearizada
 
-Como o modelo agora foca na variável contínua de limite, o controle de risco é feito prioritariamente via inadimplência financeira (valor exposto), que é a métrica mais relevante para a rentabilidade da carteira:
+&emsp; Como o modelo agora foca na variável contínua de limite, o controle de risco é feito prioritariamente via inadimplência financeira (valor exposto), que é a métrica mais relevante para a rentabilidade da carteira:
 
 $$\sum_{i \in C} PD_i \cdot L_i \leq B_{fin} \sum_{i \in C} L_i$$
 
@@ -312,7 +312,7 @@ A tabela adotada pela equipe utiliza algumas faixas de PD, priorizando facilidad
 
 **Justificativa**
 
-Os limites foram definidos com mais detalhe nas faixas de menor risco, onde há mais clientes e maior potencial de retorno. Os cortes em 0,10, 0,15 e 0,20 ajudam a separar melhor os perfis de maior qualidade e mais confiaveis. Já entre 0,20 e 0,30, os clientes são agrupados como risco alto, com menor alavancagem, e acima de 0,30 ficam os de risco muito alto, com o menor multiplicador. A estrutura também segue as regras de monotonicidade de risco da seção 2.6.3 e pode ser ajustada no futuro conforme os resultados do modelo.
+&emsp; Os limites foram definidos com mais detalhe nas faixas de menor risco, onde há mais clientes e maior potencial de retorno. Os cortes em 0,10, 0,15 e 0,20 ajudam a separar melhor os perfis de maior qualidade e mais confiaveis. Já entre 0,20 e 0,30, os clientes são agrupados como risco alto, com menor alavancagem, e acima de 0,30 ficam os de risco muito alto, com o menor multiplicador. A estrutura também segue as regras de monotonicidade de risco da seção 2.6.3 e pode ser ajustada no futuro conforme os resultados do modelo.
 
 ### 2.8 Síntese da Formulação
 
@@ -330,9 +330,9 @@ Sujeito a:
 
 ## 3. Limitações da modelagem e análise dos efeitos de variações em parâmetros
 
-O modelo apresenta limitações relevantes. A primeira diz respeito ao uso do score_propensao_contrato como proxy de utilização do limite: contratação e uso efetivo são comportamentos distintos, e essa aproximação introduz erro sistemático na estimativa de receita, podendo superestimar o retorno de clientes com alta propensão mas baixo engajamento real - levando o banco a ofertar limites maiores do que o comportamento histórico justificaria. A segunda limitação é a estaticidade dos parâmetros: PD, taxa de uso e interchange são tratados como fixos, ignorando que choques econômicos ou mudanças comportamentais podem alterar simultaneamente risco e receita esperada, tornando a política ótima calibrada em dados históricos inadequada para cenários futuros e potencialmente gerando decisões de concessão sistematicamente equivocadas.
+&emsp; O modelo apresenta limitações relevantes. A primeira diz respeito ao uso do score_propensao_contrato como proxy de utilização do limite: contratação e uso efetivo são comportamentos distintos, e essa aproximação introduz erro sistemático na estimativa de receita, podendo superestimar o retorno de clientes com alta propensão mas baixo engajamento real - levando o banco a ofertar limites maiores do que o comportamento histórico justificaria. A segunda limitação é a estaticidade dos parâmetros: PD, taxa de uso e interchange são tratados como fixos, ignorando que choques econômicos ou mudanças comportamentais podem alterar simultaneamente risco e receita esperada, tornando a política ótima calibrada em dados históricos inadequada para cenários futuros e potencialmente gerando decisões de concessão sistematicamente equivocadas.
 
-Em relação aos efeitos de mudanças nos parâmetros, variações na taxa de uso (U_i) afetam simultaneamente receita e perda esperada, criando efeitos assimétricos por perfil de risco. Para clientes de baixo risco, um aumento em U_i eleva a receita de interchange proporcionalmente mais do que a perda esperada, incentivando limites maiores. Para clientes de alto risco, o mesmo aumento amplifica a EAD e pressiona a restrição de inadimplência financeira - podendo forçar redução de limites mesmo antes de atingir o teto operacional. Do ponto de vista da tomada de decisão, isso significa que uma calibração incorreta de U_i pode levar o banco a aprovar uma carteira aparentemente rentável que, na prática, concentra risco acima do tolerado - recomendando-se análise de cenários com diferentes faixas de U_i antes de implementar a política comercialmente.
+&emsp; Em relação aos efeitos de mudanças nos parâmetros, variações na taxa de uso ($U_{i}$) afetam simultaneamente receita e perda esperada, criando efeitos assimétricos por perfil de risco. Para clientes de baixo risco, um aumento em $U_{i}$ eleva a receita de interchange proporcionalmente mais do que a perda esperada, incentivando limites maiores. Para clientes de alto risco, o mesmo aumento amplifica a EAD e pressiona a restrição de inadimplência financeira - podendo forçar redução de limites mesmo antes de atingir o teto operacional. Do ponto de vista da tomada de decisão, isso significa que uma calibração incorreta de $U_{i}$ pode levar o banco a aprovar uma carteira aparentemente rentável que, na prática, concentra risco acima do tolerado - recomendando-se análise de cenários com diferentes faixas de $U_{i}$ antes de implementar a política comercialmente.
 
 ## 4. Conclusão
 
@@ -351,16 +351,16 @@ Assim, a modelagem não apenas descreve o problema, mas estrutura uma solução 
 
 ## 5. Referências
 
-- Estatísticas monetárias e de crédito. Disponível em: Banco Central do Brasil.
+[1] Estatísticas monetárias e de crédito. Disponível em: Banco Central do Brasil.
 [https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito](https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito).
 Acesso em: 29 abr. 2026.
 
-- Relatório de Estabilidade Financeira – outubro de 2025. Brasília: Banco Central do Brasil, 2025.
+[2] Relatório de Estabilidade Financeira – outubro de 2025. Brasília: Banco Central do Brasil, 2025.
 Disponível em: [https://www.bcb.gov.br/content/publicacoes/ref/202510/RELESTAB202510-refPub.pdf](https://www.bcb.gov.br/content/publicacoes/ref/202510/RELESTAB202510-refPub.pdf).
 Acesso em: 29 abr. 2026.
 
-- Manual de risco e operações. BTG Pactual. Disponível em: [https://investimentos.btgpactual.com/manuais/risco-e-operacoes](https://investimentos.btgpactual.com/manuais/risco-e-operacoes).
+[3] Manual de risco e operações. BTG Pactual. Disponível em: [https://investimentos.btgpactual.com/manuais/risco-e-operacoes](https://investimentos.btgpactual.com/manuais/risco-e-operacoes).
 Acesso em: 29 abr. 2026.
 
-- Relatório de informações financeiras / risco de crédito. Banco Pan. Disponível em: [https://ri.bancopan.com.br/Download.aspx?Arquivo=ObJrtV3+czgG8/hi5FRZxg==&linguagem=pt](https://ri.bancopan.com.br/Download.aspx?Arquivo=ObJrtV3+czgG8/hi5FRZxg==&linguagem=pt).
+[4] Relatório de informações financeiras / risco de crédito. Banco Pan. Disponível em: [https://ri.bancopan.com.br/Download.aspx?Arquivo=ObJrtV3+czgG8/hi5FRZxg==&linguagem=pt](https://ri.bancopan.com.br/Download.aspx?Arquivo=ObJrtV3+czgG8/hi5FRZxg==&linguagem=pt).
 Acesso em: 29 abr. 2026.
