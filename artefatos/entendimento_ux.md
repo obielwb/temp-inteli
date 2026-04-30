@@ -47,7 +47,7 @@
 ### 3.2 Persona 2
 
 #### 3.2.1 Imagem da Persona
-![Persona 2](./caminho-da-imagem-ou-arquivo.png)
+![Persona 2 - Ygor Schneider](/assets/ygorsch.png)
 
 #### 3.2.2 Identificação
 
