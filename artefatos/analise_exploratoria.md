@@ -2,6 +2,21 @@
 
 Este documento contém a análise exploratória detalhada e o entendimento dos dados utilizados na modelagem matemática para a definição de limites de crédito.
 
+## Sumário
+
+- [1. Entendimento das principais variáveis](#1-entendimento-das-principais-variáveis)
+- [2. Análise exploratória dos dados](#2-análise-exploratória-dos-dados)
+    - [2.1 Baseline da Carteira Atual](#21-baseline-da-carteira-atual)
+    - [2.2 Relação entre PD e Inadimplência Observada](#22-relação-entre-pd-e-inadimplência-observada)
+    - [2.3 Score Interno e Qualidade de Crédito](#23-score-interno-e-qualidade-de-crédito)
+    - [2.4 Capacidade de Pagamento e Alavancagem](#24-capacidade-de-pagamento-e-alavancagem-historicamente-concedida)
+    - [2.5 Distribuição da PD e Segmentação de Risco](#25-distribuição-da-pd-e-segmentação-de-risco)
+    - [2.6 Propensão de Contratação e Conversão](#26-propensão-de-contratação-e-conversão)
+    - [2.7 Filtros de Elegibilidade](#27-filtros-de-elegibilidade)
+    - [2.8 Conclusão da Análise Exploratória](#28-conclusão-da-análise-exploratória)
+
+---
+
 ## 1. Entendimento das principais variáveis
 
 **`safra_ref_uso`**
@@ -106,228 +121,96 @@ pois somente nesses casos a variável de atraso possui significado econômico.
 
 ### 2.1 Baseline da Carteira Atual
 
-A primeira análise consistiu em identificar o comportamento atual da carteira aprovada pelo banco, que servirá como referência para a construção das restrições do modelo.
+A primeira análise consistiu em identificar o comportamento atual da carteira aprovada pelo banco, que serve como referência para as restrições do modelo. Foram considerados aproximadamente **19.693 clientes** válidos (que contrataram e ativaram o produto) nas três safras consolidadas.
 
-Foram calculadas duas métricas principais:
+| Métrica | Valor Consolidado |
+| :--- | :---: |
+| Inadimplência Física | **7,51%** |
+| Inadimplência Financeira | **5,53%** |
 
-**Inadimplência Física**
-
-Representa o percentual de clientes que apresentaram atraso superior a 30 dias nas três primeiras parcelas:
-
-$$\text{Inadimplência Física} = \frac{\sum over30mob3}{N}$$
-
-onde:
-
-* `over30mob3 = 1` indica inadimplência
-* (N) representa o total de clientes válidos
-
-O resultado consolidado foi:
-
-$$7,51\%$$
-
----
-
-**Inadimplência Financeira**
-
-Representa o percentual financeiro exposto ao risco, ponderado pelo limite historicamente concedido:
-
-$$\text{Inadimplência Financeira} = \frac{\sum(over30mob3 \times limite_ofertado)}{\sum limite_ofertado}$$
-
-resultado consolidado:
-
-$$5,53\%$$
-
----
-
-Esses dois valores são particularmente importantes porque representam a performance atual da política de crédito do banco.
-
-Como o objetivo do projeto não é aumentar risco da carteira, mas sim melhorar a eficiência da concessão de limites, optou-se por utilizar esses percentuais como restrições obrigatórias do modelo:
-
-* a nova carteira não poderá apresentar inadimplência física superior a 7,51%
-* a nova carteira não poderá apresentar inadimplência financeira superior a 5,53%
-
-Essa análise foi a principal base para a formulação das restrições de risco.
+Esses valores são fundamentais, pois o modelo de otimização deve garantir que a nova política não ultrapasse esses patamares de risco histórico.
 
 ---
 
 ### 2.2 Relação entre PD e Inadimplência Observada
 
-A variável `pd_produto` representa a Probability of Default (PD), ou seja, a probabilidade estimada de inadimplência no produto cartão de crédito.
+A análise de decis de `pd_produto` validou que a variável é um excelente preditor de risco real. Observou-se uma progressão clara da inadimplência real (`over30mob3`) conforme o PD aumenta.
 
-Como o parceiro informou que essa variável já representa diretamente a probabilidade de default no produto, foi necessário validar empiricamente se ela possuía aderência ao comportamento real observado na base.
+A tabela abaixo resume o comportamento nos extremos da distribuição de risco:
 
-Para isso, os clientes foram segmentados em faixas de PD (decis), e analisou-se:
+| Segmento de Risco | PD Médio | Inad. Real (over30mob3) | Limite Médio Concedido |
+| :--- | :---: | :---: | :---: |
+| **Baixo Risco (Decil 1)** | 14,8% | 3,02% | R$ 1.800 |
+| **Risco Moderado** | 33,5% | 7,41% | R$ 616 |
+| **Alto Risco (Decil 10)** | 43,8% | 10,4% | R$ 380 |
 
-* inadimplência observada (`over30mob3`)
-* limite médio historicamente concedido
-
-Os resultados mostraram comportamento consistente:
-
-* clientes com menor PD apresentaram menor inadimplência real
-* clientes com maior PD apresentaram maior incidência de default
-* clientes menos arriscados receberam limites significativamente maiores
-
-Por exemplo:
-
-* faixas de menor PD apresentaram inadimplência próxima de 3%
-* faixas de maior PD apresentaram inadimplência superior a 10%
-
-Além disso:
-
-* clientes de menor risco receberam limites médios próximos de R$ 1.800
-* clientes de maior risco receberam limites próximos de R$ 400
-
-Esse comportamento confirma que `pd_produto` é uma variável robusta e aderente ao risco real e justifica sua utilização direta como principal variável de risco do modelo, sem necessidade de transformação adicional.
-
-Essa análise também fundamenta a criação de faixas de multiplicadores por risco.
+Isso confirma que a PD é a métrica correta para ancorar a função de perda do modelo.
 
 ---
 
 ### 2.3 Score Interno e Qualidade de Crédito
 
-Além da PD, a base disponibiliza o `score_interno`, que representa o score proprietário do banco para avaliação de risco no cartão de crédito.
+A comparação entre o `score_interno` e outros scores (genéricos e cross) demonstrou que o score proprietário do banco é o que possui a correlação mais estável e linear com a inadimplência observada. Enquanto os scores genéricos de mercado apresentam variações menos previsíveis, o `score_interno` declina de forma consistente à medida que o PD e a inadimplência aumentam.
 
-Segundo o parceiro, esse score é superior aos scores genéricos de mercado para análise do produto e deve ser tratado como principal score auxiliar.
-
-A análise consistiu em segmentar clientes por faixas de score interno e observar:
-
-* inadimplência real (`over30mob3`)
-* limite historicamente concedido
-
-O comportamento encontrado foi altamente consistente:
-
-* scores mais altos apresentaram menor inadimplência
-* scores mais altos receberam limites maiores
-
-Exemplo observado:
-
-* faixas inferiores de score apresentaram inadimplência próxima de 9%
-* faixas superiores apresentaram inadimplência próxima de 4%
-
-Além disso:
-
-* clientes com melhores scores receberam limites até quatro vezes maiores
-
-Essa evidência reforça que o score maior representa melhor qualidade de crédito e confirma o uso do `score_interno` como variável complementar importante para segmentação de clientes, ainda que a variável principal de risco permaneça sendo a PD.
+Essa evidência sustenta a decisão de utilizar o `score_interno` como a principal variável auxiliar para segmentação fina de clientes, caso o PD sozinho não seja suficiente para algumas decisões de política.
 
 ---
 
-### 2.4 Capacidade de Pagamento e Alavancagem
+### 2.4 Capacidade de Pagamento e Alavancagem Historicamente Concedida
 
-Uma das exigências explícitas do parceiro foi que o modelo respeitasse a capacidade de pagamento do cliente, evitando superalavancagem financeira.
+Uma descoberta crucial da análise foi o fator de **alavancagem** (razão entre o limite ofertado e a capacidade de pagamento). A análise consolidada mostrou que:
 
-Para isso, analisou-se a relação entre:
+| Perfil de Risco | PD Médio | Alavancagem Média (L/CP) |
+| :--- | :---: | :---: |
+| **Baixíssimo Risco** | < 0.18 | **0,40** |
+| **Risco Médio** | 0.31 | **0,25** |
+| **Alto Risco** | > 0.42 | **0,22** |
 
-* `capacidade_pagamento`
-* risco (`pd_produto`)
-* inadimplência observada
-* limite historicamente concedido
-
-Os clientes foram agrupados por faixas de capacidade e observou-se:
-
-* quanto maior a capacidade de pagamento, menor a PD média
-* quanto maior a capacidade, menor a inadimplência observada
-* maiores capacidades estavam associadas a limites mais elevados
-
-Por exemplo:
-
-clientes com baixa capacidade apresentaram:
-
-* PD média acima de 35%
-* inadimplência próxima de 10%
-* limite médio inferior a R$ 400
-
-enquanto clientes com maior capacidade apresentaram:
-
-* PD próxima de 26%
-* inadimplência próxima de 6%
-* limite médio superior a R$ 1.800
-
-Esse comportamento reforça que a capacidade de pagamento é uma restrição estrutural do problema e justifica a inclusão da restrição:
-
-$$L_i \leq M_i \times CapacidadePagamento_i$$
-
-onde (M_i) representa o multiplicador de alavancagem permitido para cada faixa de risco.
-
-Essa análise foi fundamental para a construção da tabela de multiplicadores.
+Embora o banco tenha indicado que os multiplicadores podem chegar a **1,7x**, os dados históricos mostram uma concessão muito mais conservadora na média. Isso sugere que há espaço para otimização do limite para bons pagadores sem necessariamente comprometer a saúde da carteira, desde que respeitada a restrição de inadimplência financeira total.
 
 ---
 
 ### 2.5 Distribuição da PD e Segmentação de Risco
 
-Como o banco não disponibilizou diretamente uma tabela ótima de multiplicadores por cliente, tornou-se necessário construir uma estrutura paramétrica inicial.
+A distribuição da variável `pd_produto` apresenta os seguintes marcos estatísticos (percentis):
 
-Para isso, foi analisada a distribuição da variável `pd_produto`.
+| Percentil | Valor de PD |
+| :--- | :---: |
+| P10 | 0,190 |
+| P25 | 0,260 |
+| **P50 (Mediana)** | **0,336** |
+| P75 | 0,394 |
+| P90 | 0,424 |
+| P95 | 0,434 |
 
-Resumo estatístico observado:
-
-* média: 0,321
-* mediana: 0,336
-* desvio padrão: 0,089
-
-Percentis principais:
-
-* P10 = 0,190
-* P25 = 0,260
-* P50 = 0,336
-* P75 = 0,394
-* P90 = 0,424
-
-Esses resultados mostram uma distribuição relativamente concentrada, com cauda superior relevante para clientes de maior risco.
-
-Essa análise permite definir faixas operacionais de risco para a política de crédito, por exemplo:
-
-* baixo risco
-* risco moderado
-* risco elevado
-* risco crítico
-
-e associar a cada faixa um multiplicador máximo de alavancagem.
-
-Exemplo conceitual:
-
-| Faixa de PD      | Multiplicador |
-| ---------------- | ------------: |
-| baixa PD         |           1,7 |
-| PD intermediária |           1,0 |
-| alta PD          |           0,4 |
-
-Essa abordagem evita decisões puramente arbitrárias e permite posterior calibração com o próprio modelo de otimização.
+A média geral situa-se em **0,321**. Essa distribuição permite fatiar a carteira em grupos de risco homogêneos para aplicação de diferentes políticas de multiplicadores.
 
 ---
 
-### 2.6 Comparação entre Scores Internos e Scores Externos
+### 2.6 Propensão de Contratação e Conversão
 
-Além do `score_interno`, a base contém:
+A variável `score_propensao_contrato` foi analisada em relação à conversão real (`flag_contrato`). Notou-se que a taxa de conversão é extremamente baixa em toda a base (média inferior a **0,1%**). 
 
-* `score_generico_1`
-* `score_generico_2`
-* `score_credito_cross`
-
-Esses scores representam bureaus externos ou interno entre produtos, além do risco consolidado de relacionamento bancário.
-
-Foi realizada uma análise comparando essas variáveis com a PD observada.
-
-O comportamento encontrado mostrou que:
-
-* à medida que a PD aumenta, os scores externos diminuem
-* o mesmo ocorre com o score cross
-* o score interno apresenta a relação mais consistente com inadimplência real
-
-Isso reforça o entendimento fornecido pelo parceiro: o score interno e a PD devem liderar a tomada de decisão enquanto scores externos devem atuar como variáveis complementares e não como drivers principais da política de concessão.
-
-Essa conclusão reduz ruído na modelagem e melhora a aderência ao processo real de crédito do banco.
+No entanto, o score ainda funciona como um sinal relativo: clientes nos decís superiores de propensão têm uma chance significativamente maior de contratar do que os decís inferiores. Por essa razão, essa variável será utilizada como um **peso de priorização comercial ($P_i$)** na função objetivo, favorecendo a oferta de limites maiores para quem tem maior chance de aceitar o produto.
 
 ---
 
-### 2.7 Conclusão da Análise Exploratória
+### 2.7 Filtros de Elegibilidade
 
-A análise exploratória confirmou que:
+A base foi analisada em relação à variável `flag_filtros`. Observou-se que:
+* **84%** dos clientes passam nos filtros de negócio.
+* **16%** são barrados por restrições duras (ex: idade, restritivos externos, etc).
 
-* a PD é a melhor variável de risco do problema
-* o score interno possui forte aderência ao comportamento observado
-* a capacidade de pagamento precisa atuar como restrição obrigatória
-* a carteira atual possui baseline de inadimplência que deve ser preservado
-* a construção de multiplicadores por faixa de risco é tecnicamente justificável
+O modelo de otimização integrará essa lógica como uma restrição binária de elegibilidade, garantindo que nenhum limite seja proposto para clientes com `flag_filtros = 0`.
 
-Esses resultados sustentam diretamente a formulação matemática proposta e garantem que o modelo de otimização seja aderente tanto aos dados históricos quanto à lógica operacional do parceiro de negócio.
+---
+
+### 2.8 Conclusão da Análise Exploratória
+
+A análise exploratória fundamenta tecnicamente todos os pilares do modelo matemático:
+1.  **Risco:** Confirma PD como driver principal.
+2.  **Rentabilidade:** Define o uso da propensão como peso de prioridade.
+3.  **Segurança:** Estabelece os limites de 7,51% (físico) e 5,53% (financeiro) como barreiras intransponíveis.
+4.  **Alavancagem:** Identifica que os multiplicadores históricos são conservadores, abrindo janela para otimização baseada em dados.
+
+Esses resultados garantem que a solução proposta não é apenas matematicamente correta, mas sim operacionalmente viável e aderente ao apetite de risco do banco.
