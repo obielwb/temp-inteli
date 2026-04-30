@@ -374,18 +374,6 @@ O objetivo central do modelo de otimização é maximizar a rentabilidade espera
 
 ---
 
-### 1.5 Limitações da modelagem
-
-A modelagem apresenta as seguintes limitações que devem ser consideradas na interpretação dos resultados:
-
-* **Linearidade forçada**: para manter a velocidade de processamento, a função objetivo é linear e não considera efeitos não-lineares como rotativo ou juros compostos
-* **Dados históricos**: o modelo se baseia em comportamento passado e pode não capturar mudanças futuras no mercado ou comportamento do cliente
-* **Premissas pré-definidas**: multiplicadores e taxas de uso são determinados empiricamente e podem variar com estratégias comerciais
-* **Independência de clientes**: o modelo não considera possíveis correlações de default entre clientes
-* **Estabilidade econômica**: assume-se que as condições econômicas permanecem estáveis
-
----
-
 ## 2. Formulação Matemática Formal
 
 O problema é formulado como um modelo de otimização com variável contínua, com o objetivo de definir, para cada cliente elegível, o limite pré-aprovado ideal de forma a:
