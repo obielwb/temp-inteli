@@ -50,38 +50,45 @@
 ![Persona 2](./caminho-da-imagem-ou-arquivo.png)
 
 #### 3.2.2 Identificação
+
 **Nome da Persona:** Ygor Schneider  
 **Cargo/Função:** Analista de Políticas de Crédito  
 **Área de atuação:** Políticas de crédito para carteira de cartões  
 **Nível de experiência:** Pleno  
 
 #### 3.2.3 Quem é essa Persona
-Ygor Schneider representa o profissional do time de Políticas de Crédito responsável por apoiar a definição, revisão e validação de estratégias relacionadas aos limites pré-aprovados de cartão. Sua atuação está diretamente conectada ao equilíbrio entre crescimento da carteira, controle de risco, aderência às regras internas e sustentabilidade financeira das decisões de concessão.
 
-No contexto do projeto, Ygor é uma Persona central porque utiliza os resultados da solução para avaliar cenários, validar recomendações de limite e sustentar decisões de política de crédito com maior segurança analítica. Ele não atua apenas como consumidor de uma saída técnica, mas como usuário de negócio que precisa compreender, comparar e defender as recomendações geradas pela solução.
+&emsp; Ygor Schneider representa o profissional do time de Políticas de Crédito responsável por apoiar a definição, revisão e validação de estratégias relacionadas aos limites pré-aprovados de cartão. Sua atuação está diretamente conectada ao equilíbrio entre crescimento da carteira, controle de risco, aderência às regras internas e sustentabilidade financeira das decisões de concessão.
+
+&emsp; No contexto do projeto, Ygor é uma Persona central porque utiliza os resultados da solução para avaliar cenários, validar recomendações de limite e sustentar decisões de política de crédito com maior segurança analítica. Ele não atua apenas como consumidor de uma saída técnica, mas como usuário de negócio que precisa compreender, comparar e defender as recomendações geradas pela solução.
 
 #### 3.2.4 Contexto de atuação
-Ygor trabalha em um ambiente de decisão sensível, no qual alterações nos limites ofertados podem impactar diretamente a conversão de clientes, o retorno esperado e o risco de inadimplência da carteira. Em sua rotina, precisa lidar com metas de negócio, restrições de crédito, capacidade de pagamento dos clientes e necessidade de justificar tecnicamente as decisões tomadas.
 
-Antes da solução proposta, parte desse processo dependia de análises manuais, trocas com o time técnico e avaliações empíricas sobre quais limites seriam mais adequados. Isso tornava o fluxo mais lento, menos autônomo e mais sujeito a retrabalho. Com a aplicação de uma solução estruturada de otimização, espera-se que sua tomada de decisão passe a ser mais objetiva, rastreável e orientada por cenários comparáveis.
+&emsp; Ygor trabalha em um ambiente de decisão sensível, no qual alterações nos limites ofertados podem impactar diretamente a conversão de clientes, o retorno esperado e o risco de inadimplência da carteira. Em sua rotina, precisa lidar com metas de negócio, restrições de crédito, capacidade de pagamento dos clientes e necessidade de justificar tecnicamente as decisões tomadas.
+
+&emsp; Antes da solução proposta, parte desse processo dependia de análises manuais, trocas com o time técnico e avaliações empíricas sobre quais limites seriam mais adequados. Isso tornava o fluxo mais lento, menos autônomo e mais sujeito a retrabalho. Com a aplicação de uma solução estruturada de otimização, espera-se que sua tomada de decisão passe a ser mais objetiva, rastreável e orientada por cenários comparáveis.
 
 #### 3.2.5 Objetivos principais
+
 - Definir limites pré-aprovados com mais critério, consistência e apoio analítico.
 - Equilibrar retorno esperado, risco de inadimplência e aderência à política de crédito.
 - Ganhar eficiência, escalabilidade e segurança na tomada de decisão.
 
 #### 3.2.6 Principais dores
+
 - Dificuldade em equilibrar atratividade da oferta, risco de inadimplência e retorno financeiro ao mesmo tempo.
 - Dependência de critérios parcialmente empíricos, o que dificulta defender tecnicamente as decisões de política de crédito.
 
 #### 3.2.7 Necessidades principais
+
 - Receber recomendações de limite claras e justificáveis, para apoiar decisões com segurança e consistência.
 - Visualizar o impacto de cada decisão em risco e rentabilidade, para equilibrar crescimento da carteira e controle da inadimplência.
 
 #### 3.2.8 Como a solução ajuda essa Persona
-A solução apoia Ygor ao transformar o processo de definição de limites em uma decisão mais estruturada, explicável e orientada por dados. Por meio do modelo de otimização, ele passa a ter acesso a recomendações de limite alinhadas às restrições de negócio, à capacidade de pagamento dos clientes e aos objetivos de risco e retorno da carteira.
 
-Com isso, Ygor consegue comparar cenários de forma mais clara, reduzir a dependência de análises manuais e tomar decisões com maior previsibilidade. A solução também fortalece sua capacidade de justificar tecnicamente as políticas propostas, tornando o processo mais eficiente, seguro e alinhado às necessidades estratégicas da área de crédito.]
+&emsp; A solução apoia Ygor ao transformar o processo de definição de limites em uma decisão mais estruturada, explicável e orientada por dados. Por meio do modelo de otimização, ele passa a ter acesso a recomendações de limite alinhadas às restrições de negócio, à capacidade de pagamento dos clientes e aos objetivos de risco e retorno da carteira.
+
+&emsp; Com isso, Ygor consegue comparar cenários de forma mais clara, reduzir a dependência de análises manuais e tomar decisões com maior previsibilidade. A solução também fortalece sua capacidade de justificar tecnicamente as políticas propostas, tornando o processo mais eficiente, seguro e alinhado às necessidades estratégicas da área de crédito.
 
 ## 3. User Stories
 
