@@ -188,49 +188,71 @@
 
 &emsp; Atualmente, o resultado é um processo lento (que pode levar semanas), desgastante para as equipes envolvidas e sujeito a erros de julgamento por falta de ferramentas de comparação dinâmica. A política final muitas vezes é uma "versão possível" dentro do prazo, e não a "versão otimizada" matematicamente.
 
-### 6.2 Jornada 2
+### 4.2 Jornada 2
 
-#### 6.2.1 Imagem da Jornada
-![Jornada 2](./caminho-da-imagem-ou-arquivo.png)
+#### 4.2.1 Imagem da Jornada
 
-#### 6.2.2 Persona relacionada
-**Nome da Persona:** [Inserir nome da persona relacionada]
+![Jornada 2](/assets/jornada_2.png)
 
-#### 6.2.3 Situação inicial
-[Descrever em que contexto a Persona inicia sua jornada e qual necessidade, dificuldade ou objetivo a coloca nesse fluxo.]
+#### 4.2.2 Persona relacionada
 
-#### 6.2.4 Etapas da jornada
-- **Etapa 1:** [Nome da etapa]
-- **Etapa 2:** [Nome da etapa]
-- **Etapa 3:** [Nome da etapa]
-- **Etapa 4:** [Nome da etapa]
-- **Etapa 5:** [Nome da etapa]
+**Nome da Persona:** Ygor Schneider
 
-#### 6.2.5 Ações realizadas pela Persona
-- [Ação 1]
-- [Ação 2]
-- [Ação 3]
-- [Ação 4]
+#### 4.2.3 Situação inicial
 
-#### 6.2.6 Objetivos da Persona em cada etapa
-- [Objetivo 1]
-- [Objetivo 2]
-- [Objetivo 3]
+&emsp; Após a implementação da solução, Ygor passa a ter acesso a uma aplicação capaz de apoiar a definição estratégica dos limites pré-aprovados da carteira de cartões. Em vez de depender exclusivamente do time técnico para solicitar simulações, aguardar processamento e interpretar planilhas estáticas, ele consegue configurar critérios da análise, executar simulações, visualizar cenários comparativos e validar recomendações de forma mais autônoma, rápida e orientada por dados.
 
-#### 6.2.7 Dores ou dificuldades ao longo da jornada
-- [Dor 1]
-- [Dor 2]
-- [Dor 3]
+&emsp; Nesse novo contexto, a jornada de Ygor deixa de ser centrada em solicitações manuais e ciclos longos de retrabalho, passando a ser estruturada em um fluxo mais direto, rastreável e analítico. A aplicação permite que a área de Políticas de Crédito tome decisões com maior segurança, considerando risco, retorno, perfil do cliente e aderência às diretrizes internas de crédito.
 
-#### 6.2.8 Oportunidades para a solução
-- [Oportunidade 1]
-- [Oportunidade 2]
-- [Oportunidade 3]
+#### 4.2.4 Etapas da jornada
 
-#### 6.2.9 Resultado esperado
-[Explicar qual resultado positivo a Persona deveria alcançar ao final da jornada com apoio da solução.]
+1. **Definição do objetivo da política:** configuração dos critérios da análise e definição do foco da simulação.
+2. **Execução da simulação:** ajuste dos parâmetros permitidos e processamento da rodada pela aplicação.
+3. **Recebimento dos resultados:** visualização e interpretação dos cenários gerados pela solução.
+4. **Comparação de cenários:** análise das alternativas simuladas e seleção da opção mais adequada.
+5. **Encaminhamento da política:** validação final da recomendação e direcionamento para aprovação ou implementação.
 
-## 7. Considerações finais
+#### 4.2.5 Ações realizadas pela Persona
+
+- Definir o objetivo da análise, como priorizar rentabilidade, controle de risco ou equilíbrio entre crescimento e inadimplência.
+- Configurar critérios e parâmetros permitidos pela aplicação, respeitando as regras de negócio e as diretrizes da política de crédito.
+- Executar simulações diretamente na solução, sem depender de solicitações manuais para cada nova rodada de análise.
+- Visualizar os resultados gerados pelo modelo, interpretando impactos em risco, retorno e comportamento esperado da carteira.
+- Comparar cenários alternativos para identificar a recomendação mais coerente com os objetivos estratégicos da área.
+- Validar a política final com base em evidências analíticas e encaminhá-la para as próximas etapas de aprovação ou implementação.
+
+#### 4.2.6 Objetivos da Persona em cada etapa
+
+1. **Definição do objetivo da política:** transformar a necessidade de negócio em critérios objetivos de análise.
+2. **Execução da simulação:** testar alternativas de política com mais autonomia, velocidade e controle.
+3. **Recebimento dos resultados:** compreender o comportamento esperado da carteira a partir das recomendações geradas.
+4. **Comparação de cenários:** avaliar trade-offs entre risco, retorno e aderência à política de crédito.
+5. **Encaminhamento da política:** aprovar ou direcionar uma recomendação tecnicamente justificável, com maior confiança no racional da decisão.
+
+#### 4.2.7 Dores ou dificuldades ao longo da jornada
+
+- Necessidade de garantir que os parâmetros configurados reflitam corretamente as diretrizes de negócio e o apetite ao risco da instituição.
+- Dependência da clareza dos indicadores apresentados pela aplicação para interpretar corretamente os impactos de cada cenário.
+- Possível dificuldade inicial de adaptação ao novo fluxo, especialmente na leitura dos resultados e comparação entre alternativas.
+- Necessidade de confiar que a recomendação do modelo respeita as restrições definidas e não gera distorções nos limites sugeridos.
+- Responsabilidade de transformar os resultados analíticos em uma decisão de política compreensível e defensável para os demais stakeholders.
+
+#### 4.2.8 Oportunidades para a solução
+
+- Aumentar a autonomia do time de Políticas de Crédito na execução de simulações e análises de sensibilidade.
+- Reduzir a dependência operacional do time técnico para mudanças simples de parâmetros e novas rodadas de análise.
+- Substituir planilhas estáticas por visualizações mais claras, comparáveis e orientadas à tomada de decisão.
+- Permitir comparação direta entre cenários, facilitando a escolha da alternativa com melhor equilíbrio entre risco e retorno.
+- Melhorar a rastreabilidade das decisões, registrando critérios utilizados, parâmetros aplicados e resultados obtidos.
+- Fortalecer a explicabilidade da recomendação, permitindo que Ygor defenda a política proposta com base em evidências objetivas.
+
+#### 4.2.9 Resultado esperado
+
+&emsp; Com acesso à aplicação, Ygor passa a conduzir o processo de revisão de limites de forma mais rápida, autônoma e segura. A jornada deixa de depender de ciclos extensos de solicitação, espera e retrabalho, sendo substituída por um fluxo estruturado de configuração, simulação, análise comparativa e validação da política recomendada.
+
+&emsp; O resultado esperado é uma decisão mais consistente, explicável e alinhada aos objetivos da área de crédito, permitindo que a política final seja escolhida com base em dados, cenários comparáveis e critérios previamente definidos. Dessa forma, a solução contribui para reduzir subjetividade, aumentar eficiência operacional e melhorar a qualidade das decisões relacionadas à concessão de limites pré-aprovados.
+
+## 5. Considerações finais
 
 &emsp; A construção deste artefato permitiu organizar uma visão inicial sobre os usuários mais relevantes da solução, suas dores, necessidades e expectativas em relação ao problema tratado pelo projeto. A partir das Personas, das User Stories e da Jornada do Usuário, o grupo estabelece uma base mais consistente para orientar o desenvolvimento da solução com foco em valor, aderência ao contexto real e alinhamento com os objetivos do projeto.
 
