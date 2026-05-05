@@ -21,8 +21,13 @@
     - [2.7 Definição dos Multiplicadores de Alavancagem](#27-definição-dos-multiplicadores-de-alavancagem)
     - [2.8 Síntese da Formulação](#28-síntese-da-formulação)
 - [3. Limitações da modelagem e análise dos efeitos de variações em parâmetros](#3-limitações-da-modelagem-e-análise-dos-efeitos-de-variações-em-parâmetros)
-- [4. Conclusão](#4-conclusão)
-- [5. Referências](#5-referências)
+- [4. Análise de Sensibilidade](#4-análise-de-sensibilidade)
+    - [4.1 Aplicação Prática](#41-aplicação-prática)
+    - [4.2 Variações na Função Objetivo](#42-variações-na-função-objetivo)
+    - [4.3 Restrições e Preços Sombra](#43-restrições-e-preços-sombra)
+    - [4.4 Tomada de Decisão em Ambiente Real](#44-tomada-de-decisão-em-ambiente-real)
+- [5. Conclusão](#5-conclusão)
+- [6. Referências](#6-referências)
 
 ## 1. Estrutura da modelagem
 
@@ -334,9 +339,130 @@ Sujeito a:
 
 &emsp; Em relação aos efeitos de mudanças nos parâmetros, variações na taxa de uso ($U_{i}$) afetam simultaneamente receita e perda esperada, criando efeitos assimétricos por perfil de risco. Para clientes de baixo risco, um aumento em $U_{i}$ eleva a receita de interchange proporcionalmente mais do que a perda esperada, incentivando limites maiores. Para clientes de alto risco, o mesmo aumento amplifica a EAD e pressiona a restrição de inadimplência financeira - podendo forçar redução de limites mesmo antes de atingir o teto operacional. Do ponto de vista da tomada de decisão, isso significa que uma calibração incorreta de $U_{i}$ pode levar o banco a aprovar uma carteira aparentemente rentável que, na prática, concentra risco acima do tolerado - recomendando-se análise de cenários com diferentes faixas de $U_{i}$ antes de implementar a política comercialmente.
 
-## 4. Conclusão
+## 4. Análise de Sensibilidade
 
-A modelagem matemática proposta impacta o projeto de forma direta ao transformar uma decisão de crédito baseada apenas em critérios qualitativos em uma estrutura analítica, replicável e auditável. Com isso, o projeto passa a contar com uma base formal para apoiar a definição de limites, a priorização de clientes e o controle de risco da carteira.
+&emsp; A análise de sensibilidade é um instrumento crítico para decisões de crédito em ambientes dinâmicos. Ela investiga como variações em parâmetros-chave do modelo afetam a composição ótima da carteira, os limites concedidos e a rentabilidade esperada. No contexto deste modelo, a sensibilidade é particularmente relevante porque: 
+
+(i) os parâmetros são calibrados em dados históricos e não contemplam mudanças comportamentais ou choques externos; 
+
+(ii) a decisão está embarcada em sistemas operacionais que, uma vez implantados, têm custo alto para readequação; 
+
+(iii) pequenas variações em valores-chave como interchange, LGD ou baselines de risco podem redistribuir significativamente recursos (limites) entre segmentos de clientes.
+
+### 4.1 Aplicação Prática
+
+#### 4.1.1 Por que a análise de sensibilidade importa neste projeto?
+
+&emsp; Em um cenário real, os parâmetros do modelo não são constantes. O banco enfrenta incertezas em múltiplas dimensões:
+
+**Receita esperada (Interchange)**
+
+&emsp; A taxa de interchange ($INT = 1,75\%$) é estabelecida por acordos comerciais com bandeiras de cartão, mas pode sofrer pressão regulatória ou renegociação contratual. Uma mudança de 1,75% para 1,5% reduz a receita esperada de cada cliente em aproximadamente 14%. Isso impacta diretamente a rentabilidade marginal de se conceder limites maiores a clientes de baixo risco, podendo tornar economicamente irracional a alavancagem de 1,7x que hoje é adotada para esse segmento.
+
+**Perdas esperadas (LGD e PD)**
+
+&emsp; O LGD ($LGD = 60\%$) reflete a recuperação histórica em processos de cobrança. Em períodos de crise econômica, como aumentos de desemprego ou renda reduzida, a recuperação tende a cair (LGD aumenta), aumentando o custo do risco. 
+
+&emsp; Simultaneamente, as probabilidades de inadimplência ($PD_i$) podem aumentar de forma geral. Esse efeito duplo amplifica a perda esperada: um cliente com $PD_i = 0,10$ em condições normais pode passar a $PD_i = 0,15$ em recessão, enquanto o $LGD$ sobe de 60% para 70%.
+
+&emsp; A perda esperada daquele cliente, para um limite de 5 mil reais, subiria de 300 reais para 525 reais, um aumento de 75%.
+
+**Taxa de uso (comportamento de consumo)**
+
+&emsp; A premissa adotada (70% - 80% de utilização) reflete padrões observados historicamente. Contudo, a taxa de uso é comportamental e responde a:
+
+* *Mudanças no ciclo econômico:* em períodos de retração, consumo cai, reduzindo $U_i$ e, consequentemente, a receita esperada
+* *Saturação do crédito:* se o cliente já possui múltiplos cartões, a taxa marginal de uso pode ser inferior
+* *Efeitos de oferecimento:* limites maiores não garantem uso proporcional; o efeito "disponibilidade" pode levar a uso subadditivo
+
+&emsp; Uma redução de 75% para 60% na taxa de uso reduz a receita em 20%, mas reduz a perda esperada em apenas 20% também, mantendo a proporção risco/retorno, embora com menores valores absolutos em ambos os lados.
+
+**Baseline de inadimplência (restrição de portfólio)**
+
+&emsp; O baseline de inadimplência financeira ($B_{fin} = 5,53\%$) é usado na restrição de risco agregado:
+
+$$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
+
+&emsp; Este parâmetro reflete a tolerância institucional de risco. Se o banco tiver uma mudança estratégica e desejar tomar mais risco (por exemplo, aumentando $B_{fin}$ para 6,5%), conseguirá ofertar limites maiores, especialmente aos clientes de baixo risco, aumentando receita mas também risco agregado. Inversamente, um choque de crédito poderia forçar o banco a reduzir $B_{fin}$ para 4,5%, contraindo a oferta de limite.
+
+#### 4.1.2 Impactos concretos na tomada de decisão
+
+&emsp; A análise de sensibilidade permite ao banco responder perguntas operacionais críticas:
+
+**Pergunta 1: Qual é a robustez da política atualmente simulada?**
+
+&emsp; Executa-se o modelo sob diferentes cenários (pessimista, base, otimista) para os parâmetros mais incertos: $INT$, $LGD$, $PD_{agregado}$, $U_i$. Para cada cenário, replica-se a otimização e compara-se a solução. Se a política ótima permanece praticamente idêntica entre cenários, ela é robusta. Se muda radicalmente (ex: multiplicadores mudam significativamente entre segmentos, ou a carteira ótima exclui grupos inteiros), a política é frágil e exige revisão mais frequente ou margem de segurança embutida.
+
+&emsp; *Ex:* Se a simulação base sugere oferecer limite máximo a clientes com $PD \leq 0,10$, mas o cenário pessimista (INT 1,5%, LGD 70%, PD global +100 bps, ou seja, basis points, o que indica um aumento de 1 ponto percentual) sugere reduzir esse limite em 40%, o gerente de risco deve decidir se:
+- Reduz a oferta logo (sendo conservador);
+- Oferece limite intermediário (50% da simulação base);
+- Implementa uma recalibração.
+
+**Pergunta 2: Qual parâmetro mais afeta a rentabilidade?**
+
+&emsp; Varia-se um parâmetro de cada vez mantendo os demais fixos, e mede-se a mudança na rentabilidade agregada ($Z$) e no limite médio concedido. Se a rentabilidade é muito sensível a interchange (ex: subir ou descer 0,1% muda $Z$ em > 5%), o banco deve assegurar estabilidade nesse termo contratual. Se é insensível a LGD (ex: mesmo dobrando LGD, $Z$ cai < 3%), a incerteza em recuperação é menos crítica.
+
+&emsp; *Ex:* Testes de sensibilidade podem revelar que a rentabilidade é mais sensível a mudanças em $U_i$ (taxa de uso) do que em INT (interchange). Isso indicaria que o banco deve investir mais em compreender e estimular a utilização do cartão do que em renegociar interfaces com bandeiras.
+
+**Pergunta 3: "Como mudar a política se um parâmetro se move?"**
+
+&emsp; Após identificar sensibilidades críticas, o banco estabelece regras de gatilho. Por exemplo:
+- Se taxa de uso cair abaixo de 65%, reduzir multiplicadores por 10% em todos os segmentos
+- Se baseline de inadimplência subir para 6%, capped limites máximos em 30% da capacidade de pagamento
+- Se LGD informado subir para 70%, rejeitar clientes com $PD > 0,25$
+
+&emsp; Essas regras são incorporadas em critérios operacionais para aprovação de crédito, evitando que as decisões fiquem descasadas da realidade.
+
+**Pergunta 4: "Qual é o pior cenário viável?"**
+
+&emsp; A análise de sensibilidade também serve como teste de stress. Coloca-se os parâmetros em seus piores valores plausíveis e verifica-se se a carteira resultante ainda é viável (lucro positivo, risco dentro dos limites). Se mesmo em stress extreme a carteira é lucrativa, há confiança elevada no modelo. Se não, identifica-se quais parâmetros são críticos para "quebra" da viabilidade, informando onde o banco deve focar monitoramento.
+
+&emsp; *Ex:* Um teste de stress onde INT = 1,2%, LGD = 75%, PD agregado sobe 150 bps, e taxa de uso cai para 65% pode revelar que lucro agregado passa de positivo para breakeven ou pequena perda. Isso sinaliza que em cenários muito adversos, a política precisa ser suspensa ou radicalmente alterada.
+
+#### 4.1.3 Parâmetros prioritários para análise de sensibilidade
+
+&emsp; Dada a complexidade de análise simultânea de todos os parâmetros, recomenda-se priorizar os seguintes:
+
+| Parâmetro | Razão da prioridade | Faixa de variação sugerida |
+| --- | --- | --- |
+| $INT$ | Define receita bruta; sujeito a negociação e regulação | 1,2% a 2,2% |
+| $LGD$ | Incerteza de recuperação; afeta perda esperada | 50% a 80% |
+| Taxa de uso agregada ($\bar{U}$) | Comportamental; varia com ciclo econômico | 55% a 85% |
+| Baseline de inadimplência ($B_{fin}$) | Reflete apetite de risco; pode ser redef. estratégica | 4,0% a 7,0% |
+| $PD_i$ agregada (choque geral) | Reflete condições da economia; afeta carteira toda | -100 bps a +200 bps |
+| Multiplicadores ($M_i$) | Definem política de alavancagem por risco | ±30% em torno dos valores base |
+
+#### 4.1.4 Saídas esperadas da análise de sensibilidade
+
+&emsp; Uma análise bem conduzida deve gerar:
+
+1. **Matriz de sensibilidade:** Variações de cada parâmetro (isolado ou combinado) versus impacto em rentabilidade agregada, limite médio por segmento, e número de clientes rejeitados.
+
+2. **Gráficos de tornado:** Ranqueam os parâmetros por magnitude de impacto, facilitando comunicação executiva sobre quais incertezas mais importam.
+
+3. **Tabelas de cenários:** Comparabilidade entre políticas ótimas em cenário base, pessimista, otimista e stress extreme.
+
+4. **Regras de gatilho:** Limiares operacionais por parâmetro que, quando ultrapassados, disparam revisão de política.
+
+5. **Recomendações de monitoramento:** Quais dados devem ser monitorados com maior frequência (ex: diariamente o interchange; semanalmente a taxa de uso; mensalmente o baseline de inadimplência).
+
+#### 4.1.5 Integração com a governança de crédito
+
+&emsp; A análise de sensibilidade não é um exercício analítico isolado, mas um pilar de governança:
+
+* **Documentação:** Toda simulação de sensibilidade, incluindo hipóteses e resultados, é documentada e rastreável para auditoria.
+
+* **Validação periódica:** A cada trimestre (ou quando parâmetros-chave se movem significativamente), a análise é realizada e comparada com a realidade observada. Se os "worst-case scenarios" ocorrem com frequência, o modelo é recalibrado.
+
+* **Comunicação:** Os resultados de sensibilidade informam atas de comitês de risco e recomendações ao business, conectando análise técnica com decisão estratégica.
+
+* **Flexibilidade:** O modelo é desenhado para ser rápido de reotimizar; mudanças em parâmetros levam a nova política em horas, não semanas.
+
+&emsp; Dessa forma, a análise de sensibilidade transforma o modelo de otimização de uma "solução estática" em uma "ferramenta adaptativa", permitindo ao banco navegar incerteza com mais confiança e rapidez.
+
+## 5. Conclusão
+
+&emsp; A modelagem matemática proposta impacta o projeto de forma direta ao transformar uma decisão de crédito baseada apenas em critérios qualitativos em uma estrutura analítica, replicável e auditável. Com isso, o projeto passa a contar com uma base formal para apoiar a definição de limites, a priorização de clientes e o controle de risco da carteira.
 
 Do ponto de vista prático, essa formulação permite:
 
@@ -347,9 +473,9 @@ Do ponto de vista prático, essa formulação permite:
 * facilitar a calibragem futura do modelo com novos dados;
 * apoiar a validação técnica e a governança da solução.
 
-Assim, a modelagem não apenas descreve o problema, mas estrutura uma solução operacional para o projeto, conectando negócio, dados e restrições matemáticas em uma mesma lógica de decisão.
+&emsp; Assim, a modelagem não apenas descreve o problema, mas estrutura uma solução operacional para o projeto, conectando negócio, dados e restrições matemáticas em uma mesma lógica de decisão.
 
-## 5. Referências
+## 6. Referências
 
 [1] Estatísticas monetárias e de crédito. Disponível em: Banco Central do Brasil.
 [https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito](https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito).
