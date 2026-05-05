@@ -11,8 +11,8 @@ class Cliente:
     pd_produto: float
     capacidade_pagamento: float
     score_propensao_contrato: float
-    taxa_uso: float
-    elegivel: bool = True
+    # taxa_uso: float
+    # elegivel: bool = True
 
 
 @dataclass(frozen=True)
@@ -21,10 +21,12 @@ class ParametrosModelo:
 
     interchange: float = 0.0175
     lgd: float = 0.60
-    limite_minimo: float = 200.0
+    limite_minimo: float = 0.0
+    limite_maximo_rejeitado: float = 200.0
     limite_maximo: float = 25000.0
     baseline_inadimplencia_financeira: float = 0.0553
-    passo_limite: float = 100.0
+    passo_limite: float = 50.0
+    taxa_uso: float = 0.70
 
 
 @dataclass(frozen=True)
@@ -32,12 +34,12 @@ class AvaliacaoCliente:
     """Guarda os calculos comuns feitos antes da escolha de um algoritmo."""
 
     cliente: Cliente
-    propensao_normalizada: float
+    # propensao_normalizada: float
     limite_candidato: float
     renda_esperada: float
     perda_esperada: float
     retorno_esperado: float
-    motivo_rejeicao: str | None = None
+    # motivo_rejeicao: str | None = None
 
 
 @dataclass(frozen=True)
@@ -48,13 +50,13 @@ class ResultadoCliente:
     pd_produto: float
     capacidade_pagamento: float
     score_propensao_normalizado: float
-    taxa_uso: float
+    # taxa_uso: float
     elegivel: bool
     limite_sugerido: float
     renda_esperada: float
     perda_esperada: float
     retorno_esperado: float
-    motivo: str
+    # motivo: str
 
 
 @dataclass(frozen=True)
