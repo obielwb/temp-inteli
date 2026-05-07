@@ -1,0 +1,110 @@
+from __future__ import annotations
+
+from math import floor
+
+from modelos import (
+    AvaliacaoCliente,
+    Cliente,
+    ParametrosModelo,
+    ResultadoCarteira,
+    ResultadoCliente,
+)
+
+FAIXAS_MULTIPLICADOR: list[tuple[float, float]] = [
+    (0.10, 1.70),
+    (0.15, 1.40),
+    (0.20, 1.00),
+    (0.30, 0.60),
+    (float("inf"), 0.30),
+]
+
+
+def multiplicador_por_pd(pd_produto: float) -> float:
+    """Retorna o multiplicador de alavancagem para a faixa de PD."""
+
+    for pd_maximo, multiplicador in FAIXAS_MULTIPLICADOR:
+        if pd_produto <= pd_maximo:
+            return multiplicador
+    return FAIXAS_MULTIPLICADOR[-1][1]
+
+
+def limite_maximo_cliente(cliente: Cliente, parametros: ParametrosModelo) -> float:
+    """Calcula o teto operacional individual antes da otimizacao."""
+
+    teto_por_risco = multiplicador_por_pd(cliente.pd_produto) * cliente.capacidade_pagamento
+    teto = min(parametros.limite_maximo, teto_por_risco)
+    return floor(teto / parametros.passo_limite) * parametros.passo_limite
+
+
+def calcular_metricas(
+    limite: float,
+    cliente: Cliente,
+    parametros: ParametrosModelo,
+) -> AvaliacaoCliente:
+    """Calcula renda, perda e retorno esperados para um limite definido."""
+
+    ead = limite * parametros.taxa_uso
+    renda = (
+        cliente.score_propensao_contrato
+        * limite
+        * parametros.taxa_uso
+        * parametros.interchange
+    )
+    perda = parametros.lgd * cliente.pd_produto * ead
+
+    return AvaliacaoCliente(
+        cliente=cliente,
+        limite_candidato=limite,
+        renda_esperada=renda,
+        perda_esperada=perda,
+        retorno_esperado=renda - perda,
+    )
+
+
+def montar_resultados(
+    clientes: list[Cliente],
+    limites_otimos: list[float],
+    parametros: ParametrosModelo,
+    algoritmo: str,
+) -> ResultadoCarteira:
+    """Monta os resultados individuais e o resumo agregado da carteira."""
+
+    if len(clientes) != len(limites_otimos):
+        raise ValueError("A quantidade de limites deve ser igual a quantidade de clientes.")
+
+    resultados: list[ResultadoCliente] = []
+    for cliente, limite in zip(clientes, limites_otimos):
+        avaliacao = calcular_metricas(limite, cliente, parametros)
+        resultados.append(
+            ResultadoCliente(
+                token=cliente.token,
+                pd_produto=cliente.pd_produto,
+                capacidade_pagamento=cliente.capacidade_pagamento,
+                score_propensao_normalizado=cliente.score_propensao_contrato,
+                limite_sugerido=round(limite, 2),
+                renda_esperada=round(avaliacao.renda_esperada, 4),
+                perda_esperada=round(avaliacao.perda_esperada, 4),
+                retorno_esperado=round(avaliacao.retorno_esperado, 4),
+            )
+        )
+
+    limite_total = sum(resultado.limite_sugerido for resultado in resultados)
+    renda_total = sum(resultado.renda_esperada for resultado in resultados)
+    perda_total = sum(resultado.perda_esperada for resultado in resultados)
+    retorno_total = sum(resultado.retorno_esperado for resultado in resultados)
+    risco_ponderado = sum(
+        resultado.pd_produto * resultado.limite_sugerido
+        for resultado in resultados
+    )
+    inadimplencia = risco_ponderado / limite_total if limite_total > 0 else 0.0
+
+    return ResultadoCarteira(
+        clientes=resultados,
+        limite_total=round(limite_total, 2),
+        renda_total=round(renda_total, 4),
+        perda_total=round(perda_total, 4),
+        retorno_total=round(retorno_total, 4),
+        inadimplencia_financeira=round(inadimplencia, 6),
+        baseline_inadimplencia_financeira=parametros.baseline_inadimplencia_financeira,
+        algoritmo=algoritmo,
+    )
