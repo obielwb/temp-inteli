@@ -1,27 +1,67 @@
 from __future__ import annotations
 
 from modelos import Cliente, ParametrosModelo
-from avaliacao import limite_maximo_cliente
+from avaliacao import limite_maximo_cliente, calcular_metricas
 import numpy as np
 
 
-def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo) -> list[float]:
+def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo, ) -> list[float]:
+    n = len(clientes)
 
-    c = []
+    # Vetor objetivo: coeficiente de L_i na função objetivo
+    c = [
+        calcular_metricas(
+            limite=1.0,
+            cliente=cliente,
+            parametros=parametros,
+        ).retorno_esperado
+        for cliente in clientes
+    ]
+
+    # Matriz A e vetor b — forma padrão Ax ≤ b
     A = []
     b = []
 
-    for cliente in clientes:
+    # Restrições individuais:
+    # L_i ≤ min(L_max, multiplicador × capacidade_pagamento)
+    for idx, cliente in enumerate(clientes):
+        linha = [0.0] * n
+        linha[idx] = 1.0
+        A.append(linha)
 
-        c.append(cliente.score_propensao_contrato * parametros.taxa_uso * parametros.interchange - parametros.lgd * cliente.pd_produto * parametros.taxa_uso)
+        teto = limite_maximo_cliente(cliente, parametros)
+        b.append(teto)
 
-        A.append([limite_maximo_cliente(cliente, ParametrosModelo), cliente.pd_produto - parametros.baseline_inadimplencia_financeira])
+    # Restrição global de inadimplência financeira:
+    # Σ (PD_i − baseline) × L_i ≤ 0
+    linha_inad = [
+        cliente.pd_produto - parametros.baseline_inadimplencia_financeira
+        for cliente in clientes
+    ]
+    A.append(linha_inad)
+    b.append(0.0)
 
-        b.append(np.minimum(cliente.capacidade_pagamento, parametros.limite_maximo))
+    # Restrições para clientes com retorno esperado negativo:
+    # L_i = 0 (representado como L_i ≤ 0, já que L_i ≥ 0 por padrão)
+    for idx, retorno in enumerate(c):
+        if retorno < 0:
+            linha_zero = [0.0] * n
+            linha_zero[idx] = 1.0
+            A.append(linha_zero)
+            b.append(0.0)
 
-    x, z = simplex(np.array(c), np.array(A), np.array(b))
+    x, _ = simplex(
+        np.array(c),
+        np.array(A),
+        np.array(b),
+    )
 
-    return x
+    # Pós-processamento:
+    # abaixo do mínimo operacional → não concessão
+    return [
+        xi if xi >= parametros.limite_minimo else 0.0
+        for xi in x
+    ]
 
 def simplex(c, A, b):
     """

@@ -16,9 +16,9 @@ def imprimir_resultado(resultado: ResultadoCarteira) -> None:
     print(f"Algoritmo utilizado: {resultado.algoritmo}")
     print(f"Total de clientes: {len(resultado.clientes)}")
     print(f"Limite total sugerido: R$ {resultado.limite_total:,.2f}")
-    print(f"Renda esperada total: R$ {resultado.renda_total:,.4f}")
-    print(f"Perda esperada total: R$ {resultado.perda_total:,.4f}")
-    print(f"Retorno esperado total: R$ {resultado.retorno_total:,.4f}")
+    print(f"Renda esperada total: R$ {resultado.renda_total:,.2f}")
+    print(f"Perda esperada total: R$ {resultado.perda_total:,.2f}")
+    print(f"Retorno esperado total: R$ {resultado.retorno_total:,.2f}")
     print(f"Inadimplencia financeira estimada: {resultado.inadimplencia_financeira:.4%}")
     print(f"Baseline financeiro permitido: {resultado.baseline_inadimplencia_financeira:.4%}")
 
@@ -27,8 +27,8 @@ def imprimir_resultado(resultado: ResultadoCarteira) -> None:
         print(
             f"{cliente.token}: limite=R$ {cliente.limite_sugerido:,.2f} | "
             f"PD={cliente.pd_produto:.2%} | "
-            f"propensao={cliente.score_propensao_normalizado:.4f} | "
-            f"retorno=R$ {cliente.retorno_esperado:,.4f}"
+            f"propensao={cliente.score_propensao_normalizado:.2f} | "
+            f"retorno=R$ {cliente.retorno_esperado:,.2f}"
         )
 
 

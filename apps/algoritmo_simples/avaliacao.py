@@ -82,9 +82,9 @@ def montar_resultados(
                 capacidade_pagamento=cliente.capacidade_pagamento,
                 score_propensao_normalizado=cliente.score_propensao_contrato,
                 limite_sugerido=round(limite, 2),
-                renda_esperada=round(avaliacao.renda_esperada, 4),
-                perda_esperada=round(avaliacao.perda_esperada, 4),
-                retorno_esperado=round(avaliacao.retorno_esperado, 4),
+                renda_esperada=round(avaliacao.renda_esperada, 2),
+                perda_esperada=round(avaliacao.perda_esperada, 2),
+                retorno_esperado=round(avaliacao.retorno_esperado, 2),
             )
         )
 
@@ -101,9 +101,9 @@ def montar_resultados(
     return ResultadoCarteira(
         clientes=resultados,
         limite_total=round(limite_total, 2),
-        renda_total=round(renda_total, 4),
-        perda_total=round(perda_total, 4),
-        retorno_total=round(retorno_total, 4),
+        renda_total=round(renda_total, 2),
+        perda_total=round(perda_total, 2),
+        retorno_total=round(retorno_total, 2),
         inadimplencia_financeira=round(inadimplencia, 6),
         baseline_inadimplencia_financeira=parametros.baseline_inadimplencia_financeira,
         algoritmo=algoritmo,
