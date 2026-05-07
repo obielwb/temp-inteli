@@ -11,8 +11,6 @@ class Cliente:
     pd_produto: float
     capacidade_pagamento: float
     score_propensao_contrato: float
-    # taxa_uso: float
-    # elegivel: bool = True
 
 
 @dataclass(frozen=True)
@@ -31,15 +29,13 @@ class ParametrosModelo:
 
 @dataclass(frozen=True)
 class AvaliacaoCliente:
-    """Guarda os calculos comuns feitos antes da escolha de um algoritmo."""
+    """Guarda os calculos financeiros de um limite candidato para um cliente."""
 
     cliente: Cliente
-    # propensao_normalizada: float
     limite_candidato: float
     renda_esperada: float
     perda_esperada: float
     retorno_esperado: float
-    # motivo_rejeicao: str | None = None
 
 
 @dataclass(frozen=True)
@@ -50,13 +46,10 @@ class ResultadoCliente:
     pd_produto: float
     capacidade_pagamento: float
     score_propensao_normalizado: float
-    # taxa_uso: float
-    elegivel: bool
     limite_sugerido: float
     renda_esperada: float
     perda_esperada: float
     retorno_esperado: float
-    # motivo: str
 
 
 @dataclass(frozen=True)

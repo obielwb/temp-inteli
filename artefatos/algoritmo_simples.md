@@ -19,7 +19,6 @@ Arquivos principais:
 - `apps/algoritmo_simples/ingestao.py`: leitura de CSV/console e gravação de resultados.
 - `apps/algoritmo_simples/restricoes.py`: funções reutilizáveis de restrições, limite candidato, retorno esperado e baseline financeiro.
 - `apps/algoritmo_simples/algoritmos.py`: algoritmos cadastrados com a mesma interface.
-- `apps/algoritmo_simples/comparar_algoritmos.py`: execução de múltiplos algoritmos na mesma entrada para comparação.
 - `apps/algoritmo_simples/otimizador_credito.py`: compatibilidade com a primeira versão, chamando o algoritmo guloso.
 - `apps/algoritmo_simples/tests/test_otimizador_credito.py`: testes unitários.
 - `apps/algoritmo_simples/exemplos/*.csv`: entradas e saídas usadas nas execuções.
@@ -70,14 +69,6 @@ python apps/algoritmo_simples/main.py \
   --algoritmo sequencial
 ```
 
-Para comparar vários algoritmos em uma única tabela:
-
-```bash
-python apps/algoritmo_simples/comparar_algoritmos.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_base.csv \
-  --saida-resumo apps/algoritmo_simples/exemplos/comparacao_algoritmos.csv \
-  --algoritmos guloso sequencial
-```
 
 ## Saídas da aplicação
 

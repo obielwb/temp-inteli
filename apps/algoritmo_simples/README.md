@@ -1,66 +1,72 @@
-# Algoritmo simples de limite pre-aprovado
+# Pipeline modular de limite pre-aprovado
 
-Este app implementa uma versao simplificada do problema de definicao de limites pre-aprovados de cartao de credito.
+Este app implementa um fluxo simples para sugerir limites pre-aprovados de cartao
+de credito. A ideia principal e separar cada etapa para facilitar leitura,
+testes e troca de algoritmos.
+
+## Fluxo
+
+1. Carregar CSV ou Parquet.
+2. Validar as colunas obrigatorias.
+3. Remover linhas incompletas e normalizar `score_propensao_contrato` por MinMax.
+4. Executar o algoritmo escolhido.
+5. Montar metricas individuais e agregadas da carteira.
+6. Imprimir o resultado e, opcionalmente, salvar um CSV.
 
 ## Entrada
 
-A aplicacao pode ler os clientes via console ou por arquivo CSV. O CSV deve conter:
+O arquivo precisa ter as colunas:
 
 - `token`
 - `pd_produto`
 - `capacidade_pagamento`
 - `score_propensao_contrato`
-- `taxa_uso`
-- `elegivel`
 
-## Saida
-
-A aplicacao imprime um resumo da carteira no console e, quando `--saida` e informado, grava um CSV com o limite sugerido e as metricas de retorno por cliente.
+Campos extras em CSVs antigos, como `taxa_uso` e `elegivel`, sao ignorados. A
+taxa de uso agora e um parametro global do modelo.
 
 ## Execucao
 
 ```bash
 python apps/algoritmo_simples/main.py \
   --entrada apps/algoritmo_simples/exemplos/clientes_base.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_base.csv \
-  --algoritmo guloso \
-  --baseline-financeiro 0.0553
+  --algoritmo simplex
 ```
 
-Tambem existe o algoritmo `sequencial`, usado como baseline simples de comparacao:
+Para salvar a saida:
 
 ```bash
 python apps/algoritmo_simples/main.py \
   --entrada apps/algoritmo_simples/exemplos/clientes_base.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_sequencial.csv \
-  --algoritmo sequencial
+  --saida apps/algoritmo_simples/exemplos/resultado_base.csv \
+  --algoritmo mock
 ```
 
-## Organizacao modular
+## Organizacao
 
-- `modelos.py`: classes de entrada, parametros e resultados.
-- `ingestao.py`: leitura de CSV/console e escrita do CSV de saida.
-- `restricoes.py`: regras reutilizaveis de limite candidato, retorno esperado e baseline financeiro.
-- `algoritmos.py`: estrategias de otimizacao que usam o mesmo contrato.
-- `comparar_algoritmos.py`: executa mais de um algoritmo na mesma entrada e gera um resumo comparativo.
+- `modelos.py`: dataclasses de entrada, parametros e resultados.
+- `ingestao.py`: leitura, validacao e pre-processamento.
+- `avaliacao.py`: calculos financeiros e agregacao da carteira.
+- `algoritmos/`: estrategias plugaveis que retornam uma lista de limites.
+- `pipeline.py`: orquestracao do fluxo completo.
+- `main.py`: interface de linha de comando.
 
-Para criar um novo algoritmo, adicione uma funcao em `algoritmos.py` com a assinatura:
+## Algoritmos
+
+Todo algoritmo deve seguir a assinatura:
 
 ```python
-def meu_algoritmo(clientes: list[Cliente], parametros: ParametrosModelo) -> ResultadoCarteira:
+def meu_algoritmo(clientes: list[Cliente], parametros: ParametrosModelo) -> list[float]:
     ...
 ```
 
-Depois registre a funcao no dicionario `ALGORITMOS`.
+O retorno deve ter um limite por cliente, na mesma ordem recebida. Depois, registre
+a funcao em `algoritmos/__init__.py`.
 
-## Comparacao de algoritmos
+Algoritmos atuais:
 
-```bash
-python apps/algoritmo_simples/comparar_algoritmos.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_base.csv \
-  --saida-resumo apps/algoritmo_simples/exemplos/comparacao_algoritmos.csv \
-  --algoritmos guloso sequencial
-```
+- `simplex`: ponto de entrada mockado para a futura implementacao com `linprog`.
+- `mock`: retorna o teto individual calculado pelas regras simples de avaliacao.
 
 ## Testes
 

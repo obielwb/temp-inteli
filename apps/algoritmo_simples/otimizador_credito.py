@@ -1,17 +1,20 @@
 from __future__ import annotations
 
-from algoritmos import algoritmo_guloso
+from algoritmos import executar_algoritmo
+from avaliacao import calcular_metricas, limite_maximo_cliente, montar_resultados, multiplicador_por_pd
+from ingestao import carregar_dados, pre_processar
 from modelos import Cliente, ParametrosModelo, ResultadoCarteira, ResultadoCliente
-from restricoes import calcular_retorno, limite_candidato, multiplicador_por_pd, normalizar_propensao
 
 
 def otimizar_limites(
     clientes: list[Cliente],
     parametros: ParametrosModelo,
+    algoritmo: str = "simplex",
 ) -> ResultadoCarteira:
-    """Mantem compatibilidade com a primeira versao, usando o algoritmo guloso."""
+    """Mantem uma entrada simples para executar um algoritmo e montar a carteira."""
 
-    return algoritmo_guloso(clientes, parametros)
+    limites = executar_algoritmo(algoritmo, clientes, parametros)
+    return montar_resultados(clientes, limites, parametros, algoritmo)
 
 
 __all__ = [
@@ -19,9 +22,11 @@ __all__ = [
     "ParametrosModelo",
     "ResultadoCarteira",
     "ResultadoCliente",
-    "calcular_retorno",
-    "limite_candidato",
+    "calcular_metricas",
+    "carregar_dados",
+    "limite_maximo_cliente",
+    "montar_resultados",
     "multiplicador_por_pd",
-    "normalizar_propensao",
     "otimizar_limites",
+    "pre_processar",
 ]

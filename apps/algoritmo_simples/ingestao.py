@@ -1,87 +1,129 @@
 from __future__ import annotations
 
 import csv
+from collections.abc import Iterable, Mapping
 from pathlib import Path
+from typing import Any
 
 from modelos import Cliente, ResultadoCarteira
 
+COLUNAS_OBRIGATORIAS = {
+    "token",
+    "pd_produto",
+    "capacidade_pagamento",
+    "score_propensao_contrato",
+}
 
-def float_decimal(valor: str) -> float:
+
+def float_decimal(valor: Any) -> float:
     """Converte numeros com ponto ou virgula decimal para float."""
 
-    return float(valor.replace(",", "."))
+    if isinstance(valor, str):
+        return float(valor.replace(",", "."))
+    return float(valor)
 
 
-def bool_elegivel(valor: str) -> bool:
-    """Converte valores textuais comuns para um booleano de elegibilidade."""
+def carregar_dados(caminho: str | Path) -> list[dict[str, Any]]:
+    """Le um arquivo CSV ou Parquet e devolve linhas como dicionarios."""
 
-    return valor.strip().lower() in {"1", "true", "sim", "s", "yes", "y"}
+    caminho = Path(caminho)
+    sufixo = caminho.suffix.lower()
+
+    if sufixo == ".csv":
+        return _carregar_csv(caminho)
+    if sufixo in {".parquet", ".pq"}:
+        return _carregar_parquet(caminho)
+
+    raise ValueError(f"Formato nao suportado: '{sufixo}'. Use .csv ou .parquet.")
 
 
-def ler_clientes_csv(caminho: Path, taxa_uso_padrao: float) -> list[Cliente]:
-    """Le clientes de um CSV e devolve uma lista padronizada de Cliente."""
-
-    clientes: list[Cliente] = []
+def _carregar_csv(caminho: Path) -> list[dict[str, Any]]:
     with caminho.open(newline="", encoding="utf-8") as arquivo:
         leitor = csv.DictReader(arquivo)
-        for linha in leitor:
-            clientes.append(
-                Cliente(
-                    token=linha["token"],
-                    pd_produto=float_decimal(linha["pd_produto"]),
-                    capacidade_pagamento=float_decimal(linha["capacidade_pagamento"]),
-                    score_propensao_contrato=float_decimal(linha["score_propensao_contrato"]),
-                    taxa_uso=float_decimal(linha.get("taxa_uso") or str(taxa_uso_padrao)),
-                    elegivel=bool_elegivel(linha.get("elegivel", "1")),
-                )
-            )
-    return clientes
+        _validar_colunas(leitor.fieldnames or [])
+        return list(leitor)
 
 
-def ler_clientes_console(taxa_uso_padrao: float) -> list[Cliente]:
-    """Le clientes manualmente pelo console usando o mesmo contrato do CSV."""
+def _carregar_parquet(caminho: Path) -> list[dict[str, Any]]:
+    try:
+        import pandas as pd
+    except ImportError as erro:
+        raise RuntimeError("Leitura de Parquet requer pandas e pyarrow instalados.") from erro
 
-    quantidade = int(input("Quantidade de clientes: ").strip())
+    df = pd.read_parquet(caminho)
+    _validar_colunas(df.columns)
+    return df.to_dict("records")
+
+
+def _validar_colunas(colunas: Iterable[str]) -> None:
+    faltando = COLUNAS_OBRIGATORIAS - set(colunas)
+    if faltando:
+        colunas_faltando = ", ".join(sorted(faltando))
+        raise ValueError(f"Colunas ausentes no arquivo: {colunas_faltando}")
+
+
+def pre_processar(linhas: Iterable[Mapping[str, Any]]) -> list[Cliente]:
+    """Remove linhas incompletas, normaliza propensao e instancia clientes."""
+
+    registros = [
+        linha
+        for linha in linhas
+        if all(_tem_valor(linha.get(coluna)) for coluna in COLUNAS_OBRIGATORIAS)
+    ]
+
+    propensoes = [
+        float_decimal(linha["score_propensao_contrato"])
+        for linha in registros
+    ]
+    propensoes_normalizadas = _normalizar_minmax(propensoes)
+
     clientes: list[Cliente] = []
-
-    for indice in range(1, quantidade + 1):
-        print(f"\nCliente {indice}")
-        token = input("token: ").strip() or f"cliente_{indice}"
-        pd_produto = float_decimal(input("pd_produto (0 a 1): ").strip())
-        capacidade = float_decimal(input("capacidade_pagamento: ").strip())
-        propensao = float_decimal(input("score_propensao_contrato: ").strip())
-        taxa_uso_texto = input(f"taxa_uso [padrao {taxa_uso_padrao}]: ").strip()
-        elegivel_texto = input("elegivel? [s/N]: ").strip() or "s"
-
+    for linha, propensao in zip(registros, propensoes_normalizadas):
         clientes.append(
             Cliente(
-                token=token,
-                pd_produto=pd_produto,
-                capacidade_pagamento=capacidade,
+                token=str(linha["token"]),
+                pd_produto=float_decimal(linha["pd_produto"]),
+                capacidade_pagamento=float_decimal(linha["capacidade_pagamento"]),
                 score_propensao_contrato=propensao,
-                taxa_uso=float_decimal(taxa_uso_texto) if taxa_uso_texto else taxa_uso_padrao,
-                elegivel=bool_elegivel(elegivel_texto),
             )
         )
-
     return clientes
+
+
+def _tem_valor(valor: Any) -> bool:
+    return valor is not None and str(valor).strip() != ""
+
+
+def _normalizar_minmax(valores: list[float]) -> list[float]:
+    if not valores:
+        return []
+
+    menor = min(valores)
+    maior = max(valores)
+    if maior == menor:
+        return [0.5 for _ in valores]
+
+    return [(valor - menor) / (maior - menor) for valor in valores]
+
+
+def ler_clientes(caminho: str | Path) -> list[Cliente]:
+    """Executa leitura e pre-processamento em uma unica chamada."""
+
+    return pre_processar(carregar_dados(caminho))
 
 
 def salvar_resultado_csv(resultado: ResultadoCarteira, caminho: Path) -> None:
-    """Grava o resultado padronizado para comparar algoritmos em outro momento."""
+    """Grava o resultado padronizado da carteira em CSV."""
 
     campos = [
         "token",
         "pd_produto",
         "capacidade_pagamento",
         "score_propensao_normalizado",
-        "taxa_uso",
-        "elegivel",
         "limite_sugerido",
         "renda_esperada",
         "perda_esperada",
         "retorno_esperado",
-        "motivo",
     ]
     with caminho.open("w", newline="", encoding="utf-8") as arquivo:
         escritor = csv.DictWriter(arquivo, fieldnames=campos)
