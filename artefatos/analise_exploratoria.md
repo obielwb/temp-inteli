@@ -149,7 +149,7 @@ Isso confirma que a PD é a métrica correta para ancorar a função de perda do
 <div align="center">
   <sub>Figura 1: Inadimplência Real por Faixa de PD</sub><br>
   <img src="../assets/inad_por_pd.png" alt="Inadimplência Real por Faixa de PD" style="max-width:100%; height:auto;">
-  <br><sup>Fonte: Autoria própria (2025).</sup>
+  <br><sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 ---
@@ -177,7 +177,7 @@ Embora o banco tenha indicado que os multiplicadores podem chegar a **1,7x**, os
 <div align="center">
   <sub>Figura 2: Alavancagem Média por Faixa de PD</sub><br>
   <img src="../assets/alavancagem_por_pd.png" alt="Alavancagem Média por Faixa de PD" style="max-width:100%; height:auto;">
-  <br><sup>Fonte: Autoria própria (2025).</sup>
+  <br><sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 ---
@@ -200,7 +200,7 @@ Embora o banco tenha indicado que os multiplicadores podem chegar a **1,7x**, os
 <div align="center">
   <sub>Figura 3: Distribuição da Probabilidade de Inadimplência (PD_PRODUTO)</sub><br>
   <img src="../assets/dist_pd.png" alt="Distribuição da Probabilidade de Inadimplência" style="max-width:100%; height:auto;">
-  <br><sup>Fonte: Autoria própria (2025).</sup>
+  <br><sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 ---

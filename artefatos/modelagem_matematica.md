@@ -460,6 +460,68 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
 &emsp; Dessa forma, a análise de sensibilidade transforma o modelo de otimização de uma "solução estática" em uma "ferramenta adaptativa", permitindo ao banco navegar incerteza com mais confiança e rapidez.
 
+### 4.2 Simulador de Sensibilidade e Estratégia de Concessão
+
+#### 4.2.1 Propósito e Justificativa
+
+&emsp; A planilha simuladora de sensibilidade foi desenvolvido como uma ferramenta de transposição entre a teoria estatística e a execução operacional. A sua criação justifica-se pela necessidade de testar a robustez da Função Objetivo ($Z$) e das Restrições de Portfólio sob condições dinâmicas de mercado.
+
+Diferente de uma calculadora comum, esta planilha funciona como um ambiente de stress testing, onde é possível alterar premissas globais, como o percentual de perda em caso de incumprimento (LGD) ou a receita de Interchange, e observar o impacto imediato na viabilidade financeira de cada faixa de risco (G1 a G5).
+
+[Clique aqui](https://docs.google.com/spreadsheets/d/1AB7zQWmLdkRs1wpAGvBasnTDOBi-l0lrIZjLOGkUJKU/edit?usp=sharing) para acessar a planilha na íntegra. Crie uma cópia para modificar seus parâmetros livremente.
+
+#### 4.2.2 Estrutura e Dinamismo
+
+A arquitetura da planilha foi desenhada para garantir a integridade dos dados através de três camadas interdependentes:
+
+- **Centralização de Parâmetros:** Todas as fórmulas de rentabilidade e risco estão ligadas às abas "Resumo do Modelo" e "Política de multiplicadores". Isso permite que a estratégia de risco seja alterada de forma centralizada (ex: ajustando o baseline de inadimplência financeira $B_{fin}$ ou alterando os multiplicadores de alavancagem), sem a necessidade de editar fórmulas individuais.
+
+<div align="center">
+  <sub>Figura 1: Aba de Resumo do modelo</sub><br>
+  <img src="../assets/resumo_modelo.png" alt="Aba de Resumo do modelo" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 2: Aba de Política de multiplicadores</sub><br>
+  <img src="../assets/parametros.png" alt="Aba de Política de multiplicadores" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+- **Cenários de Stress (Impacto Macroeconômico):** O simulador integra quatro cenários (Base, Pessimista, Otimista e Stress Regulatório) via funções de busca dinâmica. Isso permite ao analista de política de crédito prever em que ponto uma carteira lucrativa se torna deficitária perante um choque de mercado.
+
+<div align="center">
+  <sub>Figura 3: Seção de cenários</sub><br>
+  <img src="../assets/risco.png" alt="Seção de cenários" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+
+- **Lógica Decisória Binária:** O campo de Status automatiza a regra de concessão, aprovando o limite apenas se houver convergência entre lucro marginal positivo e conformidade com o teto de risco do banco.
+
+<div align="center">
+  <sub>Figura 4: Aba de Análise de sensibilidade</sub><br>
+  <img src="../assets/analise.png" alt="Aba de Análise de sensibilidade" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+&emsp; Na tabela mais abaixo da imagem na figura 4, é possível ver 15 clientes. A primeira linha (linha 10) detalha um cliente-exemplo base. A partir daí, todas as alterações feitas, mudando diferentes fatores, como a probabilidade de inadimplência e propensão a contratação, foram coloridas de rosa.
+
+&emsp; Com essas mudanças, comparando com o cenário-base, é possível ver se a rentabilidade aumenta ou diminui, bem como também a variação da contribuição da inadimplência financeira e o Status.
+
+#### 4.2.3 Contribuições para a Análise de Risco
+
+&emsp; A utilização desta ferramenta traz contribuições analíticas fundamentais para a defesa do projeto:
+
+- **Identificação de Clientes:** Através da métrica de Contribuição da Inadimplência Financeira, o simulador permite identificar clientes que, apesar de gerarem lucro ($Z > 0$), possuem um PD superior ao $B_{fin}$. Estes clientes são classificados como "Revisar", pois o seu crescimento descontrolado no portfólio violaria a restrição central de segurança.
+
+- **Ajuste de Alavancagem Conservadora:** A planilha demonstra matematicamente que a alavancagem de 1.7x (G1) só é sustentável em níveis de baixíssimo risco. Para perfis de maior risco, o simulador valida a necessidade de multiplicadores reduzidos (0.6x ou 0.3x) para evitar a destruição de valor.
+
+- **Ponderação pela Propensão ($P_i$):** A propensão contratual como peso na função objetivo permite priorizar a alocação de capital para clientes que têm maior probabilidade de aceitar a oferta, otimizando o ROE (Return on Equity) da operação.
+
+- **Visibilidade do Ponto de Equilíbrio (Break-even):** A análise permite visualizar com clareza o trade-off entre receita e risco, servindo como base técnica para futuras negociações de taxas de interchange ou políticas de recuperação de crédito.
+
+
 ## 5. Conclusão
 
 &emsp; A modelagem matemática proposta impacta o projeto de forma direta ao transformar uma decisão de crédito baseada apenas em critérios qualitativos em uma estrutura analítica, replicável e auditável. Com isso, o projeto passa a contar com uma base formal para apoiar a definição de limites, a priorização de clientes e o controle de risco da carteira.
