@@ -23,9 +23,10 @@
 - [3. Limitações da modelagem e análise dos efeitos de variações em parâmetros](#3-limitações-da-modelagem-e-análise-dos-efeitos-de-variações-em-parâmetros)
 - [4. Análise de Sensibilidade](#4-análise-de-sensibilidade)
     - [4.1 Aplicação Prática](#41-aplicação-prática)
-    - [4.2 Variações na Função Objetivo](#42-variações-na-função-objetivo)
-    - [4.3 Restrições e Preços Sombra](#43-restrições-e-preços-sombra)
-    - [4.4 Tomada de Decisão em Ambiente Real](#44-tomada-de-decisão-em-ambiente-real)
+    - [4.2 Simulador de Sensibilidade e Estratégia de Concessão](#42-simulador)
+    - [4.3 Variações na Função Objetivo](#43-variações-na-função-objetivo)
+    - [4.4 Restrições e Preços Sombra](#44-restrições-e-preços-sombra)
+    - [4.5 Tomada de Decisão em Ambiente Real](#45-tomada-de-decisão-em-ambiente-real)
 - [5. Conclusão](#5-conclusão)
 - [6. Referências](#6-referências)
 
@@ -520,7 +521,6 @@ A arquitetura da planilha foi desenhada para garantir a integridade dos dados at
 - **Ponderação pela Propensão ($P_i$):** A propensão contratual como peso na função objetivo permite priorizar a alocação de capital para clientes que têm maior probabilidade de aceitar a oferta, otimizando o ROE (Return on Equity) da operação.
 
 - **Visibilidade do Ponto de Equilíbrio (Break-even):** A análise permite visualizar com clareza o trade-off entre receita e risco, servindo como base técnica para futuras negociações de taxas de interchange ou políticas de recuperação de crédito.
-
 
 ## 5. Conclusão
 
