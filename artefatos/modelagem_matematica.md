@@ -252,7 +252,7 @@ onde:
 
 #### 2.6.1 Restrição operacional de limite
 
-&emsp; O limite concedido deve respeitar tanto o teto máximo de R$ 25.000 quanto o mínimo operacional de R$ 200. Caso o modelo sugira um valor abaixo do mínimo, este deve ser igualado a zero (não concessão):
+&emsp; O limite concedido deve respeitar tanto o teto máximo de 25.000 reais quanto o mínimo operacional de 200 reais. Caso o modelo sugira um valor abaixo do mínimo, este deve ser igualado a zero (não concessão):
 
 $$L_i \in \{0\} \cup [L_{min}, L_{max}]$$
 
