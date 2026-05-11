@@ -18,7 +18,7 @@ class ParametrosModelo:
     """Agrupa todos os parametros globais usados pelos algoritmos."""
 
     interchange: float = 0.0175
-    lgd: float = 0.60
+    lgd: float = 0.80
     limite_minimo: float = 0.0
     limite_maximo_rejeitado: float = 200.0
     limite_maximo: float = 25000.0

@@ -1,7 +1,0 @@
-token,pd_produto,capacidade_pagamento,score_propensao_normalizado,taxa_uso,elegivel,limite_sugerido,renda_esperada,perda_esperada,retorno_esperado,motivo
-R001,0.035,4800.0,1.0,0.75,True,0.0,0.0,0.0,0.0,retorno esperado nao positivo
-R002,0.06,4200.0,0.875,0.75,True,0.0,0.0,0.0,0.0,retorno esperado nao positivo
-R003,0.12,3000.0,0.5,0.75,True,0.0,0.0,0.0,0.0,retorno esperado nao positivo
-R004,0.18,2500.0,0.375,0.75,True,0.0,0.0,0.0,0.0,retorno esperado nao positivo
-R005,0.3,1800.0,0.3,0.75,True,0.0,0.0,0.0,0.0,retorno esperado nao positivo
-R006,0.02,900.0,0.0,0.75,False,0.0,0.0,0.0,0.0,cliente inelegivel pelos filtros de negocio

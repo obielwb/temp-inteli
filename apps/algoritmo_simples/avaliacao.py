@@ -49,7 +49,7 @@ def calcular_metricas(
         * limite
         * parametros.taxa_uso
         * parametros.interchange
-    )
+    ) 
     perda = parametros.lgd * cliente.pd_produto * ead
 
     return AvaliacaoCliente(

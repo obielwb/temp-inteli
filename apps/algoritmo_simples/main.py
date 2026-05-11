@@ -47,7 +47,7 @@ def criar_parser() -> argparse.ArgumentParser:
         help="Algoritmo usado para escolher os limites.",
     )
     parser.add_argument("--interchange", type=float, default=0.0175)
-    parser.add_argument("--lgd", type=float, default=0.60)
+    parser.add_argument("--lgd", type=float, default=0.80)
     parser.add_argument("--limite-minimo", type=float, default=200.0)
     parser.add_argument("--limite-maximo-rejeitado", type=float, default=200.0)
     parser.add_argument("--limite-maximo", type=float, default=25000.0)

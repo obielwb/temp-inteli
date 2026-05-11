@@ -133,7 +133,7 @@ Cada cliente $i$ é associado a uma faixa $g(i) \in G$, usada para aplicação d
 | Parâmetro | Valor | Descrição |
 | --- | ---: | --- |
 | $INT$ | 1,75% | taxa de interchange |
-| $LGD$ | 60% | loss given default adotado |
+| $LGD$ | 80% | loss given default adotado |
 | $L_{min}$ | R$ 200 | limite mínimo operacional |
 | $L_{max}$ | R$ 25.000 | limite máximo operacional |
 | $B_{fin}$ | 5,53% | baseline de inadimplência financeira |
