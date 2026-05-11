@@ -133,7 +133,7 @@ Cada cliente $i$ é associado a uma faixa $g(i) \in G$, usada para aplicação d
 | Parâmetro | Valor | Descrição |
 | --- | ---: | --- |
 | $INT$ | 1,75% | taxa de interchange |
-| $LGD$ | 60% | loss given default adotado |
+| $LGD$ | 80% | loss given default adotado |
 | $L_{min}$ | R$ 200 | limite mínimo operacional |
 | $L_{max}$ | R$ 25.000 | limite máximo operacional |
 | $B_{fin}$ | 5,53% | baseline de inadimplência financeira |
@@ -154,15 +154,15 @@ $$U_i \approx 70\% \text{ a } 80\%$$
 
 **LGD ($LGD$)**
 
-LGD significa Loss Given Default, isto é, o percentual efetivamente perdido quando ocorre inadimplência. Foi adotado o valor de 60% por representar uma premissa conservadora e coerente com operações de cartão de crédito sem garantia forte.
+LGD significa Loss Given Default, isto é, o percentual efetivamente perdido quando ocorre inadimplência. Foi adotado o valor de 80% por representar uma premissa conservadora e coerente com operações de cartão de crédito sem garantia forte.
 
-$$LGD = 60\%$$
+$$LGD = 80\%$$
 
-Foi adotado LGD de 60% para o cálculo da perda esperada, considerando que o produto analisado (cartão de crédito para pessoa física) possui baixa garantia real, porém permite recuperação parcial via renegociação, cobrança e acordos posteriores.
+Foi adotado LGD de 80% para o cálculo da perda esperada, considerando que o produto analisado (cartão de crédito para pessoa física) possui baixa garantia real, porém permite recuperação parcial via renegociação, cobrança e acordos posteriores.
 
 Relatórios públicos do Banco PAN indicam que as garantias são acessórias e não o principal fator de concessão, além da utilização da metodologia IFRS 9 para cálculo de perdas esperadas, baseada em PD, EAD e LGD.
 
-Dessa forma, foi considerada uma faixa defensável entre 50% e 70%, sendo 60% uma premissa conservadora e tecnicamente justificável para o modelo proposto.
+Dessa forma, foi considerada uma faixa defensável entre 70% e 90%, sendo 80% uma premissa conservadora e tecnicamente justificável para o modelo proposto.
 
 **EAD ($EAD_i$)**
 
@@ -229,7 +229,7 @@ $$\max Z = \sum_{i \in C} (\text{Renda Esperada}_i - \text{Perda Esperada}_i)$$
 
 Ou, substituindo pelas variáveis formais:
 
-$$\max Z = \sum_{i \in C} (P_i \cdot L_i \cdot U_i \cdot INT) - (LGD \cdot PD_i \cdot EAD_i)$$
+$$\max Z = \sum_{i \in C} (P_i \cdot L_i \cdot U_i \cdot INT) - (LGD \cdot PD_i \cdot EAD_i \cdot P_i)$$
 
 onde:
 
@@ -302,17 +302,28 @@ O banco parceiro validou durante workshop com a turma que:
 
 A tabela adotada pela equipe utiliza algumas faixas de PD, priorizando facilidade e interpretabilidade para validação com stakeholders:
 
-| Faixa de PD | Multiplicador ($M_i$) | Interpretação |
+| Faixa de PD | Multiplicador ($M_{g(i)}$) | Interpretação |
 | --- | ---: | --- |
-| $PD_i \leq 0,10$ | 1,70 | Risco mínimo |
-| $0,10 < PD_i \leq 0,15$ | 1,40 | Risco baixo  |
-| $0,15 < PD_i \leq 0,20$ | 1,00 | Risco moderado |
-| $0,20 < PD_i \leq 0,30$ | 0,60 | Risco alto |
-| $PD_i > 0,30$ | 0,30 | Risco muito alto |
+| $PD_i \leq 0,005$ | 1,70 | Risco excepcionalmente baixo |
+| $0,005 < PD_i \leq 0,010$ | 1,65 | Risco extremamente baixo |
+| $0,010 < PD_i \leq 0,025$ | 1,60 | Risco muito baixo |
+| $0,025 < PD_i \leq 0,050$ | 1,50 | Risco baixo superior |
+| $0,050 < PD_i \leq 0,100$ | 1,40 | Risco baixo |
+| $0,100 < PD_i \leq 0,150$ | 1,10 | Risco moderado-baixo |
+| $0,150 < PD_i \leq 0,200$ | 0,85 | Risco moderado |
+| $0,200 < PD_i \leq 0,300$ | 0,55 | Risco moderado-alto |
+| $0,300 < PD_i \leq 0,400$ | 0,35 | Risco alto |
+| $PD_i > 0,400$ | 0,20 | Risco muito alto |
 
 **Justificativa**
 
-&emsp; Os limites foram definidos com mais detalhe nas faixas de menor risco, onde há mais clientes e maior potencial de retorno. Os cortes em 0,10, 0,15 e 0,20 ajudam a separar melhor os perfis de maior qualidade e mais confiaveis. Já entre 0,20 e 0,30, os clientes são agrupados como risco alto, com menor alavancagem, e acima de 0,30 ficam os de risco muito alto, com o menor multiplicador. A estrutura também segue as regras de monotonicidade de risco da seção 2.6.3 e pode ser ajustada no futuro conforme os resultados do modelo.
+&emsp; A nova definição dos multiplicadores foi refinada para tornar a relação entre risco de inadimplência e alavancagem mais precisa, gradual e economicamente coerente. Na formulação anterior, o multiplicador máximo de 1,70 era aplicado a uma faixa ampla de clientes com $PD_i \leq 0,10$, o que poderia permitir alavancagem elevada para perfis que, embora relativamente melhores que a média da carteira, ainda apresentam risco relevante. Na versão revisada, o multiplicador de 1,70 é preservado, mas passa a ser restrito a clientes com probabilidade de inadimplência excepcionalmente baixa, como $PD_i \leq 0,005$.
+
+&emsp; A criação de mais intervalos nas faixas de menor PD permite diferenciar melhor clientes de risco excepcionalmente baixo, muito baixo e baixo, evitando que perfis com probabilidades de inadimplência distintas recebam o mesmo nível de alavancagem. Assim, a redução dos multiplicadores ocorre de forma progressiva conforme o risco aumenta, preservando a lógica de que clientes menos arriscados podem receber maior limite relativo à capacidade de pagamento, enquanto clientes mais arriscados devem ter alavancagem proporcionalmente menor.
+
+&emsp; Essa estrutura também fortalece a consistência matemática do modelo, pois o multiplicador $M_i$ passa a ser definido por uma função por partes $f(PD_i)$, calculada previamente a partir da faixa de risco de cada cliente. Como o $PD_i$ é um parâmetro conhecido antes da otimização, o multiplicador também entra no modelo como parâmetro, mantendo a linearidade da formulação. Além disso, a tabela foi construída respeitando a monotonicidade de risco, garantindo que, se um cliente possui maior probabilidade de inadimplência que outro, ele não poderá receber multiplicador de alavancagem superior.
+
+&emsp; Portanto, o refinamento proposto representa uma evolução em relação à Sprint 1, pois mantém a possibilidade de alavancagem máxima para perfis de risco extremamente favoráveis, mas reduz o risco de concessões excessivamente agressivas em faixas intermediárias de PD. A nova estrutura torna a política de alavancagem mais interpretável, prudente e aderente à lógica de capacidade de pagamento, podendo ser recalibrada futuramente conforme novos dados, feedbacks do parceiro e resultados observados nas simulações do modelo.
 
 ### 2.8 Síntese da Formulação
 
@@ -325,6 +336,7 @@ Sujeito a:
 1. **Faixa Operacional:** $L_i \in \{0\} \cup [L_{min}, L_{max}]$
 2. **Capacidade de Pagamento e Risco:** $L_i \leq M_{g(i)} \cdot CP_i, \quad \forall i \in C$
 3. **Equilíbrio de Risco da Carteira:** $\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$
+
 
 ---
 
