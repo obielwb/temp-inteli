@@ -154,15 +154,15 @@ $$U_i \approx 70\% \text{ a } 80\%$$
 
 **LGD ($LGD$)**
 
-LGD significa Loss Given Default, isto é, o percentual efetivamente perdido quando ocorre inadimplência. Foi adotado o valor de 60% por representar uma premissa conservadora e coerente com operações de cartão de crédito sem garantia forte.
+LGD significa Loss Given Default, isto é, o percentual efetivamente perdido quando ocorre inadimplência. Foi adotado o valor de 80% por representar uma premissa conservadora e coerente com operações de cartão de crédito sem garantia forte.
 
-$$LGD = 60\%$$
+$$LGD = 80\%$$
 
-Foi adotado LGD de 60% para o cálculo da perda esperada, considerando que o produto analisado (cartão de crédito para pessoa física) possui baixa garantia real, porém permite recuperação parcial via renegociação, cobrança e acordos posteriores.
+Foi adotado LGD de 80% para o cálculo da perda esperada, considerando que o produto analisado (cartão de crédito para pessoa física) possui baixa garantia real, porém permite recuperação parcial via renegociação, cobrança e acordos posteriores.
 
 Relatórios públicos do Banco PAN indicam que as garantias são acessórias e não o principal fator de concessão, além da utilização da metodologia IFRS 9 para cálculo de perdas esperadas, baseada em PD, EAD e LGD.
 
-Dessa forma, foi considerada uma faixa defensável entre 50% e 70%, sendo 60% uma premissa conservadora e tecnicamente justificável para o modelo proposto.
+Dessa forma, foi considerada uma faixa defensável entre 70% e 90%, sendo 80% uma premissa conservadora e tecnicamente justificável para o modelo proposto.
 
 **EAD ($EAD_i$)**
 
