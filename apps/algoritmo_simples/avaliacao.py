@@ -46,11 +46,10 @@ def calcular_metricas(
     ead = limite * parametros.taxa_uso
     renda = (
         cliente.score_propensao_contrato
-        * limite
-        * parametros.taxa_uso
+        * ead
         * parametros.interchange
-    ) 
-    perda = parametros.lgd * cliente.pd_produto * ead
+    )
+    perda = parametros.lgd * cliente.pd_produto * ead * cliente.score_propensao_contrato
 
     return AvaliacaoCliente(
         cliente=cliente,
