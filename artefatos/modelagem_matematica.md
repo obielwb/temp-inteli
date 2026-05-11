@@ -337,6 +337,7 @@ Sujeito a:
 2. **Capacidade de Pagamento e Risco:** $L_i \leq M_{g(i)} \cdot CP_i, \quad \forall i \in C$
 3. **Equilíbrio de Risco da Carteira:** $\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$
 
+
 ---
 
 ## 3. Limitações da modelagem e análise dos efeitos de variações em parâmetros
