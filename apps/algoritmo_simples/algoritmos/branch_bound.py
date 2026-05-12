@@ -16,10 +16,10 @@ def resolver_relaxacao_lp(clientes: list[Cliente], parametros: ParametrosModelo,
     c = []
     w = []
     for cliente in clientes:
-        # Usa limite 1.0 para pegar o retorno unitário e o peso do risco
-        retorno_unitario = calcular_metricas(1.0, cliente, parametros).retorno_esperado
-        peso_risco = cliente.pd_produto - parametros.baseline_inadimplencia_financeira
-        c.append(retorno_unitario)
+        # Usa limite 1.0 para obter retorno e perda financeira por real concedido.
+        metricas_unitarias = calcular_metricas(1.0, cliente, parametros)
+        peso_risco = metricas_unitarias.perda_esperada - parametros.baseline_inadimplencia_financeira
+        c.append(metricas_unitarias.retorno_esperado)
         w.append(peso_risco)
 
     for i in range(n):
