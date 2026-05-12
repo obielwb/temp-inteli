@@ -9,9 +9,9 @@ from modelos import Cliente, ResultadoCarteira
 
 COLUNAS_OBRIGATORIAS = {
     "token",
-    "pd_produto",
+    "probabilidade_inadimplencia",
     "capacidade_pagamento",
-    "score_propensao_contrato",
+    "propensao_contratacao",
 }
 
 
@@ -72,7 +72,7 @@ def pre_processar(linhas: Iterable[Mapping[str, Any]]) -> list[Cliente]:
     ]
 
     propensoes = [
-        float_decimal(linha["score_propensao_contrato"])
+        float_decimal(linha["propensao_contratacao"])
         for linha in registros
     ]
     propensoes_normalizadas = _normalizar_minmax(propensoes)
@@ -82,7 +82,7 @@ def pre_processar(linhas: Iterable[Mapping[str, Any]]) -> list[Cliente]:
         clientes.append(
             Cliente(
                 token=str(linha["token"]),
-                pd_produto=float_decimal(linha["pd_produto"]),
+                pd_produto=float_decimal(linha["probabilidade_inadimplencia"]),
                 capacidade_pagamento=float_decimal(linha["capacidade_pagamento"]),
                 score_propensao_contrato=propensao,
             )

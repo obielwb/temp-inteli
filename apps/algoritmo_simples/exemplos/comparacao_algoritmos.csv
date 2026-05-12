@@ -1,3 +1,0 @@
-algoritmo,limite_total,renda_total,perda_total,retorno_total,inadimplencia_financeira,baseline_inadimplencia_financeira,clientes_com_limite
-guloso,15600.0,193.3545,101.1096,92.2449,0.014730769230769231,0.0553,2
-sequencial,15600.0,193.3545,101.1096,92.2449,0.014730769230769231,0.0553,2

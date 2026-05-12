@@ -4,14 +4,14 @@ from collections.abc import Callable
 
 from modelos import Cliente, ParametrosModelo
 
-from .mock import otimizar_mock
 from .simplex import otimizar_simplex
+from .branch_bound import otimizar_branch_and_bound
 
 AlgoritmoOtimizacao = Callable[[list[Cliente], ParametrosModelo], list[float]]
 
 ALGORITMOS: dict[str, AlgoritmoOtimizacao] = {
-    "mock": otimizar_mock,
     "simplex": otimizar_simplex,
+    "branch_bound": otimizar_branch_and_bound,
 }
 
 
