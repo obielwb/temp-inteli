@@ -850,3 +850,44 @@ Acesso em: 29 abr. 2026.
 
 [4] Relatório de informações financeiras / risco de crédito. Banco Pan. Disponível em: [https://ri.bancopan.com.br/Download.aspx?Arquivo=ObJrtV3+czgG8/hi5FRZxg==&linguagem=pt](https://ri.bancopan.com.br/Download.aspx?Arquivo=ObJrtV3+czgG8/hi5FRZxg==&linguagem=pt).
 Acesso em: 29 abr. 2026.
+
+[5] BERTSIMAS, D.; TSITSIKLIS, J. N. Introduction to Linear Optimization. Belmont: Athena Scientific, 1997.
+- Referência fundamental para teoria de otimização linear, análise de sensibilidade, preços sombra (multiplicadores duais) e intervalos de validade de soluções ótimas.
+
+[6] BASEL COMMITTEE ON BANKING SUPERVISION. Principles for the Sound Management of Operational Risk. Basel: Bank for International Settlements, 2011. Disponível em: [https://www.bis.org/publ/bcbs195.pdf](https://www.bis.org/publ/bcbs195.pdf).
+Acesso em: 29 abr. 2026.
+- Referência para stress testing, cenários adversos e avaliação de robustez de políticas de risco em instituições financeiras.
+
+[7] EUROPEAN BANKING AUTHORITY (EBA). Guidelines on Credit Risk Management and Loan Origination. EBA/GL/2020/06, 2020. Disponível em: [https://www.eba.europa.eu/regulation-and-policy/credit-policies-and-practices](https://www.eba.europa.eu/regulation-and-policy/credit-policies-and-practices).
+Acesso em: 29 abr. 2026.
+- Normatização de boas práticas em originação de crédito, aprovação de limites e análise de sensibilidade em decisões de concessão.
+
+[8] INTERNATIONAL FINANCIAL REPORTING STANDARDS (IFRS). IFRS 9 - Financial Instruments: Recognition and Measurement. Edição 2021. Londres: IFRS Foundation, 2021.
+- Base conceitual para cálculo de perdas esperadas (Expected Credit Loss), integração de PD, EAD e LGD em modelos de provisão, alinhamento com análises de stress.
+
+[9] BANK FOR INTERNATIONAL SETTLEMENTS (BIS). Regulatory treatment of ECLs: The next steps after IFRS 9. Disponível em: [https://www.bis.org/fsi/fsibriefs/brief13.htm](https://www.bis.org/fsi/fsibriefs/brief13.htm).
+Acesso em: 29 abr. 2026.
+- Discussão sobre implementação de modelos dinâmicos de perda esperada e sensibilidade a cenários macroeconômicos em carteiras de crédito.
+
+[10] RESTI, A.; SIRONI, A. Risk Management and Shareholders' Value in Banking: From Risk Measurement Models to Capital Allocation Policies. Chichester: Wiley Finance, 2007.
+- Referência para metodologias de apreçamento de risco, alavancagem de capital por segmento de cliente e análise de trade-offs entre rentabilidade e risco agregado.
+
+[11] GORDON, M. J. The Investment, Financing and Valuation of the Corporation. Homewood: Irwin, 1962.
+- Fundamentação teórica para a análise de coeficientes de rentabilidade e decisões de alocação de recursos sob restrições de capital.
+
+[12] BANCO PAN. Política de Gestão de Risco de Crédito. Disponível em: [https://ri.bancopan.com.br](https://ri.bancopan.com.br).
+Acesso em: 29 abr. 2026.
+- Diretrizes internas do Banco Pan para estruturação de políticas de concessão, limites por segmento de risco e monitoramento de carteira.
+
+[13] BANCO CENTRAL DO BRASIL. Circular nº 3.644/13: Disciplina a constituição e manutenção de provisão para créditos de liquidação duvidosa. Brasília: BCB, 2013. Disponível em: [https://www.bcb.gov.br/nor/circular-3644-2013](https://www.bcb.gov.br/nor/circular-3644-2013).
+Acesso em: 29 abr. 2026.
+- Regulação brasileira sobre provisão de crédito e metodologias de cálculo de perdas esperadas, alinhadas a IFRS 9.
+
+[14] BANCO CENTRAL DO BRASIL. Avaliação de riscos e testes de sensibilidade em portfólios de crédito. Disponível em: [https://www.bcb.gov.br/content/publicacoes](https://www.bcb.gov.br/content/publicacoes).
+Acesso em: 29 abr. 2026.
+- Orientações do regulador para execução de análises de sensibilidade em carteiras, identificação de parâmetros críticos e definição de triggers de recalibração.
+
+[15] THOMAS, L. C. A survey of credit and behavioural scoring: Forecasting financial risk of lending to consumers. International Journal of Forecasting, v. 16, n. 2, p. 149-172, 2000.
+- Fundamentação para modelos de scoring de probabilidade de inadimplência e uso de propensão em decisões de concessão.
+
+
