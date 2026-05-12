@@ -165,8 +165,6 @@ Os testes verificam:
 
 ## Execuções documentadas
 
-### Execução 5: análise aprofundada do Simplex com lote de clientes analisados
-
 Comando:
 
 ```bash
