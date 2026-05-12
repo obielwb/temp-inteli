@@ -48,7 +48,7 @@ def calcular_metricas(
         cliente.score_propensao_contrato
         * ead
         * parametros.interchange
-    )
+    ) * 12
     perda = parametros.lgd * cliente.pd_produto * ead * cliente.score_propensao_contrato
 
     return AvaliacaoCliente(
