@@ -80,10 +80,10 @@ def montar_resultados(
                 pd_produto=cliente.pd_produto,
                 capacidade_pagamento=cliente.capacidade_pagamento,
                 score_propensao_normalizado=cliente.score_propensao_contrato,
-                limite_sugerido=round(limite, 2),
-                renda_esperada=round(avaliacao.renda_esperada, 2),
-                perda_esperada=round(avaliacao.perda_esperada, 2),
-                retorno_esperado=round(avaliacao.retorno_esperado, 2),
+                limite_sugerido=float(round(limite, 2)),
+                renda_esperada=float(round(avaliacao.renda_esperada, 2)),
+                perda_esperada=float(round(avaliacao.perda_esperada, 2)),
+                retorno_esperado=float(round(avaliacao.retorno_esperado, 2)),
             )
         )
 
@@ -91,19 +91,17 @@ def montar_resultados(
     renda_total = sum(resultado.renda_esperada for resultado in resultados)
     perda_total = sum(resultado.perda_esperada for resultado in resultados)
     retorno_total = sum(resultado.retorno_esperado for resultado in resultados)
-    risco_ponderado = sum(
-        resultado.pd_produto * resultado.limite_sugerido
-        for resultado in resultados
-    )
-    inadimplencia = risco_ponderado / limite_total if limite_total > 0 else 0.0
+    # Mesma metrica financeira usada nas restricoes dos otimizadores:
+    # perda esperada por real de limite concedido.
+    inadimplencia = perda_total / limite_total if limite_total > 0 else 0.0
 
     return ResultadoCarteira(
         clientes=resultados,
-        limite_total=round(limite_total, 2),
-        renda_total=round(renda_total, 2),
-        perda_total=round(perda_total, 2),
-        retorno_total=round(retorno_total, 2),
-        inadimplencia_financeira=round(inadimplencia, 6),
+        limite_total=float(round(limite_total, 2)),
+        renda_total=float(round(renda_total, 2)),
+        perda_total=float(round(perda_total, 2)),
+        retorno_total=float(round(retorno_total, 2)),
+        inadimplencia_financeira=float(round(inadimplencia, 6)),
         baseline_inadimplencia_financeira=parametros.baseline_inadimplencia_financeira,
         algoritmo=algoritmo,
     )

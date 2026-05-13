@@ -254,128 +254,128 @@ Os testes verificam:
 
 ## Execuções documentadas
 
-### Execução 1: cenário base
-
 Comando:
 
 ```bash
 python apps/algoritmo_simples/main.py \
   --entrada apps/algoritmo_simples/exemplos/clientes_analisados.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_base.csv \
-  --baseline-financeiro 0.0553
+  --algoritmo simplex
 ```
 
 Resultado obtido:
 
 | Métrica | Valor |
 | --- | ---: |
-| Limite total sugerido | R$ 15.600,00 |
-| Renda esperada total | R$ 193,35 |
-| Perda esperada total | R$ 101,11 |
-| Retorno esperado total | R$ 92,24 |
-| Inadimplência financeira estimada | 1,47% |
+| Total de clientes avaliados | 15 |
+| Clientes com limite aprovado | 4 |
+| Limite total sugerido | R$ 11.650,00 |
+| Renda esperada total | R$ 715,06 |
+| Perda esperada total | R$ 636,86 |
+| Retorno esperado total | R$ 78,20 |
+| Inadimplência financeira estimada | 5,4666% |
 | Baseline financeiro permitido | 5,53% |
+| Margem remanescente até o baseline | 0,0634 p.p. |
 
-Clientes selecionados:
+O resultado consolidado mostra uma carteira viável dentro do limite de risco configurado. A inadimplência financeira estimada foi calculada como a razão entre a perda esperada total e o limite total sugerido:
 
-| Cliente | Limite sugerido | PD | Motivo |
-| --- | ---: | ---: | --- |
-| C001 | R$ 8.500,00 | 1,20% | selecionado |
-| C002 | R$ 7.100,00 | 1,80% | selecionado |
+$$\text{Inadimplência financeira estimada} = \frac{636,86}{11.650,00} = 5,4666\%$$
 
-Observação: os demais clientes foram rejeitados por retorno esperado não positivo ou por inelegibilidade.
+Como o valor obtido ficou abaixo do baseline de 5,53%, a solução respeita a restrição global de risco e ainda preserva uma margem de 0,0634 ponto percentual. Na prática, isso significa que o Simplex não apenas maximizou o retorno esperado, mas também manteve o risco financeiro agregado dentro do apetite definido para a carteira.
 
-### Execução 2: cenário conservador
+#### Lógica de decisão aplicada pelo Simplex
 
-Comando:
+O Simplex resolve a alocação contínua dos limites buscando maximizar o retorno esperado da carteira. Para cada cliente, o algoritmo avalia o retorno marginal de conceder R$ 1,00 adicional de limite e respeita simultaneamente três grupos de restrições:
 
-```bash
-python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_conservador.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_conservador.csv \
-  --baseline-financeiro 0.0600
-```
+1. **Teto individual de crédito:** cada cliente só pode receber até o menor valor entre o limite máximo operacional e o limite calculado pela combinação de PD e capacidade de pagamento.
+2. **Rentabilidade individual:** clientes com retorno esperado negativo são travados em limite zero, pois aumentariam a exposição da carteira sem compensação econômica.
+3. **Risco financeiro agregado:** a carteira precisa manter a perda esperada por real concedido abaixo do baseline financeiro de 5,53%.
 
-Resultado obtido:
+A restrição global usada na execução pode ser interpretada como:
 
-| Métrica | Valor |
+$$\sum_i(\text{perda esperada unitária}_i - B_{fin}) \cdot L_i \leq 0$$
+
+Assim, clientes cuja perda esperada unitária fica abaixo do baseline ajudam a criar margem de risco, enquanto clientes acima do baseline só são aceitos quando seu retorno compensa e quando a carteira ainda permanece dentro do limite agregado.
+
+Clientes aprovados pelo Simplex nesta execução:
+
+| Cliente | Tipo de decisão | Limite sugerido | PD | Propensão normalizada | Renda esperada | Perda esperada | Retorno esperado |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10197088 | Âncora de risco e retorno líquido | R$ 4.050,00 | 12,70% | 12,43% | R$ 74,01 | R$ 35,81 | R$ 38,20 |
+| 1277668 | Aprovado com maior consumo de risco | R$ 4.400,00 | 24,40% | 66,54% | R$ 430,41 | R$ 400,08 | R$ 30,33 |
+| 10198375 | Aprovado com retorno incremental | R$ 1.400,00 | 25,10% | 45,70% | R$ 94,06 | R$ 89,94 | R$ 4,12 |
+| 10194633 | Aprovado com retorno incremental | R$ 1.800,00 | 25,00% | 44,06% | R$ 116,58 | R$ 111,03 | R$ 5,55 |
+
+#### Análise por três tipos representativos de cliente
+
+##### Tipo 1: cliente âncora de risco e retorno líquido - token 10197088
+
+Este cliente possui PD de 12,70%, capacidade de pagamento de R$ 2.900,00 e propensão original de 0,164, normalizada para 12,43% dentro do lote. O teto calculado para ele foi de R$ 4.050,00, valor integralmente utilizado pelo Simplex.
+
+Mesmo com uma propensão comercial menor que a de outros clientes, este perfil apresenta uma perda esperada unitária de apenas 0,8841% por real de limite concedido, muito abaixo do baseline financeiro de 5,53%. Por isso, além de gerar retorno positivo, ele melhora o equilíbrio de risco da carteira. No limite aprovado de R$ 4.050,00, os valores obtidos foram:
+
+| Indicador | Valor |
 | --- | ---: |
-| Limite total sugerido | R$ 25.500,00 |
-| Renda esperada total | R$ 288,02 |
-| Perda esperada total | R$ 161,67 |
-| Retorno esperado total | R$ 126,35 |
-| Inadimplência financeira estimada | 1,40% |
-| Baseline financeiro permitido | 6,00% |
+| Limite sugerido | R$ 4.050,00 |
+| Renda esperada | R$ 74,01 |
+| Perda esperada | R$ 35,81 |
+| Retorno esperado | R$ 38,20 |
+| Perda esperada / limite | 0,8841% |
+| Diferença frente ao baseline | -4,6459 p.p. |
 
-Clientes selecionados:
+A lógica da decisão é que esse cliente funciona como uma âncora de risco: ele contribui com o maior retorno líquido individual da execução e, ao mesmo tempo, consome pouco risco financeiro relativo. Esse perfil ajuda a viabilizar a aprovação de clientes mais rentáveis em receita bruta, mas com perda esperada unitária maior.
 
-| Cliente | Limite sugerido | PD | Motivo |
-| --- | ---: | ---: | --- |
-| K001 | R$ 10.200,00 | 1,00% | selecionado |
-| K002 | R$ 8.500,00 | 1,40% | selecionado |
-| K003 | R$ 6.800,00 | 2,00% | selecionado |
+##### Tipo 2: cliente aprovado com maior consumo de risco - token 1277668
 
-Observação: este cenário mostra uma carteira com mais clientes de baixo risco e maior limite total concedido.
+Este cliente possui PD de 24,40%, capacidade de pagamento de R$ 7.350,00 e propensão original de 0,460, normalizada para 66,54%. O teto de crédito calculado foi de R$ 4.400,00, também aprovado integralmente pelo Simplex.
 
-### Execução 3: cenário restritivo
+O caso é relevante porque sua perda esperada unitária é de 9,0927%, acima do baseline de 5,53%. Isoladamente, portanto, ele pressiona a restrição de inadimplência financeira. Ainda assim, o cliente foi aprovado porque sua alta propensão gera renda esperada suficiente para manter retorno positivo e porque a composição da carteira, especialmente com o cliente 10197088, mantém o risco agregado abaixo do limite permitido.
 
-Comando:
-
-```bash
-python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_restritivo.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_restritivo.csv \
-  --baseline-financeiro 0.0400
-```
-
-Resultado obtido:
-
-| Métrica | Valor |
+| Indicador | Valor |
 | --- | ---: |
-| Limite total sugerido | R$ 0,00 |
-| Renda esperada total | R$ 0,00 |
-| Perda esperada total | R$ 0,00 |
-| Retorno esperado total | R$ 0,00 |
-| Inadimplência financeira estimada | 0,00% |
-| Baseline financeiro permitido | 4,00% |
+| Limite sugerido | R$ 4.400,00 |
+| Renda esperada | R$ 430,41 |
+| Perda esperada | R$ 400,08 |
+| Retorno esperado | R$ 30,33 |
+| Perda esperada / limite | 9,0927% |
+| Diferença frente ao baseline | +3,5627 p.p. |
 
-Observação: nenhum cliente foi selecionado, pois os perfis elegíveis apresentaram retorno esperado não positivo na formulação simplificada.
+A lógica da decisão é de otimização de portfólio: o cliente não é escolhido por ser o menos arriscado, mas por gerar retorno líquido positivo relevante. O Simplex aceita esse consumo adicional de risco porque a carteira como um todo permanece aderente ao baseline financeiro.
 
-### Execução 4: baseline financeiro apertado
+##### Tipo 3: cliente rejeitado por retorno esperado negativo - token 11893136
 
-Comando:
+Este cliente possui PD de 34,70%, capacidade de pagamento de R$ 3.875,00 e a maior propensão original do lote, 0,643, normalizada para 100,00%. Apesar do forte sinal comercial, o risco de crédito domina a avaliação econômica. O teto calculado seria de R$ 1.150,00, mas o limite final foi R$ 0,00.
 
-```bash
-python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_analisados.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_baseline_apertado.csv \
-  --baseline-financeiro 0.0130
-```
+Se o teto fosse concedido, o cliente geraria renda esperada de R$ 169,05 e perda esperada de R$ 223,47, resultando em retorno esperado negativo de R$ -54,42. Além disso, a perda esperada unitária seria de 19,4320%, muito acima do baseline de 5,53%.
 
-Resultado obtido:
-
-| Métrica | Valor |
+| Indicador | Valor |
 | --- | ---: |
-| Limite total sugerido | R$ 8.500,00 |
-| Renda esperada total | R$ 111,56 |
-| Perda esperada total | R$ 45,90 |
-| Retorno esperado total | R$ 65,66 |
-| Inadimplência financeira estimada | 1,20% |
-| Baseline financeiro permitido | 1,30% |
+| Teto operacional calculado | R$ 1.150,00 |
+| Limite sugerido | R$ 0,00 |
+| Renda esperada no teto | R$ 169,05 |
+| Perda esperada no teto | R$ 223,47 |
+| Retorno esperado no teto | R$ -54,42 |
+| Perda esperada / limite no teto | 19,4320% |
+| Diferença frente ao baseline | +13,9020 p.p. |
 
-Clientes selecionados:
+A lógica da decisão é direta: alta propensão de contratação não é suficiente para justificar a concessão quando a perda esperada supera a renda esperada. Nesse caso, o Simplex preserva a rentabilidade e o controle de risco ao impor limite zero.
 
-| Cliente | Limite sugerido | PD | Motivo |
-| --- | ---: | ---: | --- |
-| C001 | R$ 8.500,00 | 1,20% | selecionado |
+#### Interpretação executiva da execução
 
-Observação: o cliente C002 tinha retorno esperado positivo no cenário base, mas foi rejeitado nesta execução porque sua inclusão ultrapassaria o baseline financeiro de 1,30%.
+A execução evidencia que o Simplex não toma decisões apenas pelo PD, pela propensão ou pela capacidade de pagamento de forma isolada. A decisão final depende da combinação entre retorno marginal, teto operacional e efeito do cliente sobre a restrição financeira da carteira. O resultado aprovado concentra limite em quatro clientes com retorno esperado positivo e exclui perfis que deteriorariam o objetivo econômico ou consumiriam risco sem ganho financeiro proporcional.
+
+Em termos de negócio, a recomendação final é defensável porque:
+
+- maximiza retorno esperado positivo de R$ 78,20 no lote analisado;
+- mantém a inadimplência financeira estimada em 5,4666%, abaixo do baseline de 5,53%;
+- aprova clientes que contribuem economicamente para a carteira;
+- rejeita clientes de retorno negativo, mesmo quando há alta propensão comercial;
+- demonstra rastreabilidade por cliente, permitindo explicar cada limite sugerido.
 
 ## Resultados obtidos
 
 O algoritmo conseguiu gerar soluções diferentes para diferentes parâmetros de entrada. Nos cenários com clientes de menor risco, a aplicação sugeriu limites positivos e manteve a inadimplência financeira abaixo do baseline configurado. Em cenários mais restritivos, a aplicação retornou limite zero para clientes que não atendiam aos critérios de retorno esperado ou risco.
 
-Mesmo sem garantir otimalidade global, a implementação atende à versão simplificada do problema porque:
+Mesmo sendo uma versão simplificada do problema real de concessão de crédito, a implementação atende aos objetivos definidos para este artefato porque:
 
 - lê os parâmetros necessários da carteira e do modelo;
 - apresenta saída completa no console e em arquivo CSV;
