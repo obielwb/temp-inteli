@@ -123,6 +123,10 @@ O fluxo executado por `executar_pipeline` tem quatro etapas principais:
 
 O `main.py` apenas conecta esse fluxo à linha de comando, imprime os resultados e grava o CSV de saída quando solicitado.
 
+### Diagrama da pipeline
+
+![Diagrama da pipeline do algoritmo simples](../assets/pipeline_algoritmo_simples.svg)
+
 ### Partes que compõem a pipeline
 
 A pipeline foi separada em partes pequenas para facilitar auditoria, troca de algoritmo e rastreabilidade do resultado.
@@ -396,6 +400,14 @@ Resultado consolidado:
 | Baseline financeiro permitido | 5,5300% |
 
 Nesta base, `simplex` e `branch_bound` chegaram ao mesmo resultado porque a solução contínua do Simplex já não manteve nenhum cliente aprovado abaixo do limite mínimo operacional. A diferença entre eles fica mais relevante em cenários nos quais a relaxação linear sugere limites positivos menores que `limite_minimo`.
+
+## Visualização risco-retorno
+
+O scatter abaixo mostra, para cada cliente, o risco financeiro e o retorno esperado caso fosse usado o teto operacional calculado. A cor indica a decisão final do algoritmo na execução documentada: pontos verdes foram aprovados e pontos cinza foram rejeitados. A linha vermelha marca o baseline financeiro de 5,5300%.
+
+![Scatter risco-retorno dos clientes analisados](../assets/scatter_risco_retorno.svg)
+
+Essa visualização ajuda a explicar a decisão da carteira: clientes aprovados aparecem em regiões de retorno positivo, enquanto perfis com perda esperada alta ou retorno negativo ficam fora da seleção. O cliente `10197088`, por exemplo, combina baixo risco financeiro e alto retorno líquido; já o cliente `11893136` tem alta propensão, mas aparece com risco e retorno desfavoráveis.
 
 ## Interpretação dos resultados
 

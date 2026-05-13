@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama da pipeline do algoritmo simples</title>
+  <desc id="desc">Fluxo da pipeline: arquivo de entrada, ingestao, pre-processamento, selecao do algoritmo, calculo de metricas, resumo da carteira e saidas em console ou CSV.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-8%" y="-16%" width="116%" height="136%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1040" height="420" fill="#ffffff"/>
+  <text x="52" y="42" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Pipeline do algoritmo simples</text>
+  <text x="52" y="66" font-family="Arial, sans-serif" font-size="13" fill="#475569">Fluxo modular da entrada dos dados ate a geracao dos limites e metricas da carteira.</text>
+
+  <g stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+    <path d="M 178 154 L 228 154"/>
+    <path d="M 368 154 L 418 154"/>
+    <path d="M 558 154 L 608 154"/>
+    <path d="M 748 154 L 798 154"/>
+    <path d="M 488 198 L 488 232"/>
+    <path d="M 488 312 L 488 345"/>
+    <path d="M 870 198 L 870 232"/>
+    <path d="M 870 312 L 870 345"/>
+  </g>
+
+  <g font-family="Arial, sans-serif" filter="url(#shadow)">
+    <rect x="52" y="106" width="126" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="115" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Entrada</text>
+    <text x="115" y="160" text-anchor="middle" font-size="12" fill="#334155">CSV ou Parquet</text>
+    <text x="115" y="180" text-anchor="middle" font-size="12" fill="#334155">clientes</text>
+
+    <rect x="228" y="106" width="140" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="298" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a">Ingestao</text>
+    <text x="298" y="160" text-anchor="middle" font-size="12" fill="#334155">validacao de</text>
+    <text x="298" y="180" text-anchor="middle" font-size="12" fill="#334155">colunas</text>
+
+    <rect x="418" y="106" width="140" height="96" rx="8" fill="#f7fee7" stroke="#65a30d" stroke-width="1.5"/>
+    <text x="488" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#365314">Pre-processamento</text>
+    <text x="488" y="160" text-anchor="middle" font-size="12" fill="#334155">limpeza e</text>
+    <text x="488" y="180" text-anchor="middle" font-size="12" fill="#334155">MinMax</text>
+
+    <rect x="608" y="106" width="140" height="96" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="678" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">Otimizacao</text>
+    <text x="678" y="160" text-anchor="middle" font-size="12" fill="#334155">Simplex ou</text>
+    <text x="678" y="180" text-anchor="middle" font-size="12" fill="#334155">Branch and Bound</text>
+
+    <rect x="798" y="106" width="144" height="96" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+    <text x="870" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">Limites</text>
+    <text x="870" y="160" text-anchor="middle" font-size="12" fill="#334155">um valor por</text>
+    <text x="870" y="180" text-anchor="middle" font-size="12" fill="#334155">cliente</text>
+
+    <rect x="396" y="232" width="184" height="80" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <text x="488" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Regras financeiras</text>
+    <text x="488" y="286" text-anchor="middle" font-size="12" fill="#334155">teto, renda, perda</text>
+
+    <rect x="778" y="232" width="184" height="80" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <text x="870" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Metricas da carteira</text>
+    <text x="870" y="286" text-anchor="middle" font-size="12" fill="#334155">retorno e baseline</text>
+
+    <rect x="382" y="345" width="212" height="54" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="488" y="378" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Resultado por cliente</text>
+
+    <rect x="758" y="345" width="102" height="54" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="809" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#164e63">Console</text>
+    <text x="809" y="385" text-anchor="middle" font-size="11" fill="#334155">resumo</text>
+
+    <rect x="880" y="345" width="102" height="54" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="931" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#164e63">CSV</text>
+    <text x="931" y="385" text-anchor="middle" font-size="11" fill="#334155">opcional</text>
+  </g>
+
+  <g stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+    <path d="M 580 272 C 640 272, 710 272, 778 272"/>
+    <path d="M 870 312 C 850 328, 828 338, 809 345"/>
+    <path d="M 870 312 C 894 330, 914 338, 931 345"/>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#475569">
+  </g>
+</svg>

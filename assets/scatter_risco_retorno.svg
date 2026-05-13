@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" role="img" aria-labelledby="title desc">
+  <title id="title">Scatter risco-retorno dos clientes analisados</title>
+  <desc id="desc">Grafico de dispersao com risco financeiro no teto operacional no eixo X e retorno esperado no teto operacional no eixo Y. Pontos verdes indicam clientes aprovados e pontos cinza indicam clientes rejeitados.</desc>
+  <rect width="920" height="560" fill="#ffffff"/>
+
+  <text x="90" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Risco financeiro vs. retorno esperado por cliente</text>
+  <text x="90" y="58" font-family="Arial, sans-serif" font-size="13" fill="#475569">Risco e retorno calculados no teto operacional; cor indica a decisao final do algoritmo.</text>
+
+  <rect x="90" y="70" width="700" height="360" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="90" y1="430" x2="790" y2="430"/>
+    <line x1="90" y1="358" x2="790" y2="358"/>
+    <line x1="90" y1="286" x2="790" y2="286"/>
+    <line x1="90" y1="214" x2="790" y2="214"/>
+    <line x1="90" y1="142" x2="790" y2="142"/>
+    <line x1="90" y1="70" x2="790" y2="70"/>
+    <line x1="90" y1="70" x2="90" y2="430"/>
+    <line x1="265" y1="70" x2="265" y2="430"/>
+    <line x1="440" y1="70" x2="440" y2="430"/>
+    <line x1="615" y1="70" x2="615" y2="430"/>
+    <line x1="790" y1="70" x2="790" y2="430"/>
+  </g>
+
+  <line x1="90" y1="214" x2="790" y2="214" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <text x="794" y="218" font-family="Arial, sans-serif" font-size="12" fill="#475569">retorno zero</text>
+
+  <line x1="283.6" y1="70" x2="283.6" y2="430" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="292" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">baseline 5,53%</text>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#475569">
+    <text x="70" y="434" text-anchor="end">-60</text>
+    <text x="70" y="362" text-anchor="end">-40</text>
+    <text x="70" y="290" text-anchor="end">-20</text>
+    <text x="70" y="218" text-anchor="end">0</text>
+    <text x="70" y="146" text-anchor="end">20</text>
+    <text x="70" y="74" text-anchor="end">40</text>
+
+    <text x="90" y="454" text-anchor="middle">0%</text>
+    <text x="265" y="454" text-anchor="middle">5%</text>
+    <text x="440" y="454" text-anchor="middle">10%</text>
+    <text x="615" y="454" text-anchor="middle">15%</text>
+    <text x="790" y="454" text-anchor="middle">20%</text>
+  </g>
+
+  <text x="440" y="492" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Risco financeiro no teto operacional (perda esperada / limite)</text>
+  <text x="24" y="250" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 24 250)">Retorno esperado no teto operacional (R$)</text>
+
+  <g id="rejeitados" fill="#64748b" fill-opacity="0.52" stroke="#334155" stroke-width="1.2">
+    <circle cx="598.4" cy="315.8" r="6"><title>3648745: risco 14,53%, retorno R$ -28,28, rejeitado</title></circle>
+    <circle cx="210.9" cy="255.0" r="6"><title>1312758: risco 3,46%, retorno R$ -11,40, rejeitado</title></circle>
+    <circle cx="163.0" cy="217.3" r="6"><title>7107241: risco 2,09%, retorno R$ -0,92, rejeitado</title></circle>
+    <circle cx="362.8" cy="333.1" r="6"><title>6675801: risco 7,79%, retorno R$ -33,07, rejeitado</title></circle>
+    <circle cx="111.8" cy="218.9" r="6"><title>7598460: risco 0,62%, retorno R$ -1,36, rejeitado</title></circle>
+    <circle cx="90.0" cy="214.0" r="6"><title>7289873: risco 0,00%, retorno R$ 0,00, rejeitado</title></circle>
+    <circle cx="770.1" cy="409.9" r="6"><title>11893136: risco 19,43%, retorno R$ -54,42, rejeitado</title></circle>
+    <circle cx="429.9" cy="232.6" r="6"><title>2133410: risco 9,71%, retorno R$ -5,18, rejeitado</title></circle>
+    <circle cx="516.3" cy="417.5" r="6"><title>11303764: risco 12,18%, retorno R$ -56,52, rejeitado</title></circle>
+    <circle cx="245.4" cy="304.3" r="6"><title>508608: risco 4,44%, retorno R$ -25,07, rejeitado</title></circle>
+    <circle cx="662.7" cy="308.8" r="6"><title>1037587: risco 16,36%, retorno R$ -26,32, rejeitado</title></circle>
+  </g>
+
+  <g id="aprovados" fill="#0f766e" fill-opacity="0.82" stroke="#0f172a" stroke-width="1.4">
+    <circle cx="408.2" cy="104.8" r="14"><title>1277668: risco 9,09%, retorno R$ 30,33, limite R$ 4.400, aprovado</title></circle>
+    <circle cx="314.8" cy="199.2" r="9"><title>10198375: risco 6,42%, retorno R$ 4,12, limite R$ 1.400, aprovado</title></circle>
+    <circle cx="120.9" cy="76.5" r="14"><title>10197088: risco 0,88%, retorno R$ 38,20, limite R$ 4.050, aprovado</title></circle>
+    <circle cx="305.9" cy="194.0" r="10"><title>10194633: risco 6,17%, retorno R$ 5,55, limite R$ 1.800, aprovado</title></circle>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#0f172a">
+    <text x="139" y="80">10197088</text>
+    <text x="424" y="105">1277668</text>
+    <text x="323" y="189">10194633</text>
+    <text x="327" y="211">10198375</text>
+    <text x="646" y="421" fill="#334155">rejeitados de alto risco</text>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="13" fill="#0f172a">
+    <circle cx="90" cy="520" r="7" fill="#0f766e" fill-opacity="0.82" stroke="#0f172a"/>
+    <text x="104" y="524">Aprovado</text>
+    <circle cx="190" cy="520" r="6" fill="#64748b" fill-opacity="0.52" stroke="#334155"/>
+    <text x="204" y="524">Rejeitado</text>
+    <line x1="305" y1="520" x2="345" y2="520" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="355" y="524">Baseline financeiro</text>
+    <line x1="500" y1="520" x2="540" y2="520" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <text x="550" y="524">Retorno zero</text>
+  </g>
+</svg>
