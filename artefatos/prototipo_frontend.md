@@ -24,7 +24,18 @@
 
 ### 2.2 Wireframe — Tela de Lista de Solicitações
 
-<!-- Imagem do wireframe + descrição dos elementos: sidebar, filtros, lista de cards, botão de rodar algoritmo. -->
+O wireframe da Tela de Lista de Solicitações foi construído em baixa fidelidade com o objetivo de validar a arquitetura de informação e a hierarquia visual antes da aplicação da identidade visual do Banco Pan. Nessa etapa, optou-se por representações genéricas — retângulos com X no lugar de imagens e traços no lugar de textos dinâmicos — de modo a manter o foco da discussão na estrutura da tela e no fluxo do analista, e não em decisões estéticas.
+
+A tela foi dimensionada em **1440×1024 px**, com **sidebar de 351×1024 px** (replicando o componente já definido no wireframe de navegação), e área de conteúdo destinada à exibição da lista propriamente dita.
+
+Os elementos estruturais previstos no wireframe foram:
+
+- **Sidebar** com logo placeholder, item ativo "Solicitantes" em destaque e os demais itens de menu (Homepage e Configurações).
+- **Header** com o título da tela ("Solicitações de Crédito") à esquerda e o botão **"Rodar Algoritmo"** à direita, posicionado para reforçar sua importância como ação principal.
+- **Card de filtros** contendo campos para busca por nome/CPF, status, faixa de valor e data de envio, além de um botão "Aplicar".
+- **Lista de cards de solicitação**, cada um composto por avatar circular (placeholder com X), traços representando o nome e dados do solicitante, valor solicitado, status (ainda como elemento genérico nesta fase), score e botão "Ver detalhes".
+
+A estrutura desse wireframe serviu de base direta para o protótipo de alta fidelidade descrito na seção 4.2.
 
 ### 2.3 Wireframe — Tela de Dashboard de Indicadores
 
@@ -70,19 +81,48 @@
 
 #### 4.2.1 Descrição geral
 
-<!-- Função da tela no fluxo geral da aplicação. -->
+A Tela de Lista de Solicitações de Crédito é a tela central do fluxo do analista de Políticas de Crédito. É a partir dela que o analista visualiza todas as solicitações pré-aprovadas que ainda não passaram pela análise de limite, aciona o algoritmo de otimização e acompanha os resultados da simulação. A tela foi pensada para atender principalmente à **US02** (simulação de cenários de política de crédito), funcionando como ponto de partida e de retorno da jornada.
+
+Para refletir a natureza dinâmica do uso, a tela foi prototipada em **dois estados distintos**: antes e depois da execução do algoritmo. A diferença entre eles não é apenas o preenchimento de dados, mas também o destaque de elementos diferentes — refletindo as prioridades do analista em cada momento. Antes da execução, o foco visual está no botão de ação principal; depois, no resultado retornado pelo algoritmo.
 
 #### 4.2.2 Estado antes da execução do algoritmo
 
-<!-- Imagem + descrição: KPIs de pendência, botão CTA laranja "Rodar Algoritmo", coluna "Limite sugerido" com placeholder "Aguardando análise". -->
+Neste estado, o analista acabou de acessar a tela e o algoritmo de otimização ainda não foi executado para o conjunto atual de solicitações. A tela comunica claramente esse contexto por meio de quatro decisões de design:
+
+- **Etiqueta superior "ANTES DO ALGORITMO"** em cinza, posicionada acima do título, sinalizando inequivocamente em qual estado da jornada o usuário se encontra (atende à Heurística 1 de Nielsen — Visibilidade do status do sistema).
+- **Botão "Rodar Algoritmo"** em destaque, na cor laranja vibrante da identidade do Banco Pan, com sombra colorida e ícone de play. É o elemento mais chamativo da tela, indicando ao analista qual é a próxima ação esperada.
+- **Faixa de KPIs voltada para pendência**: Total de Solicitações, Aguardando Análise, Volume Solicitado e Score Médio. Os indicadores comunicam a fila de trabalho do analista, não resultados de análise.
+- **Coluna "Limite sugerido"** em cada card de solicitação exibindo o placeholder **"Aguardando análise"** acompanhado de um ícone de cadeado, indicando que essa informação será preenchida após a execução do algoritmo.
+
+Os campos de filtro, ordenação e os demais dados de cada solicitante (nome, CPF mascarado, propósito do crédito, valor solicitado e score) já estão disponíveis nesse estado, pois são informações que existem independentemente da execução do algoritmo. A ordenação padrão neste estado é por **Score (maior)**, refletindo o critério mais útil ao analista antes de ter uma sugestão de limite.
 
 #### 4.2.3 Estado depois da execução do algoritmo
 
-<!-- Imagem + descrição: KPIs de resultado, botão "Reanalisar" discreto, coluna "Limite sugerido" preenchida com badge semântico (Integral / X% do pedido / Acima / Negado). -->
+Após o analista clicar em "Rodar Algoritmo" e a simulação ser processada, a mesma tela é re-renderizada apresentando os resultados. As mudanças entre os dois estados foram cuidadosamente planejadas para que o analista perceba imediatamente que algo mudou:
+
+- **Etiqueta superior "DEPOIS DO ALGORITMO"** muda de fundo cinza para fundo azul-marinho com bolinha laranja, oferecendo um contraste visual claro entre os dois estados.
+- **Botão CTA principal é rebaixado**: deixa de ser o laranja vibrante e passa a ser um botão **"Reanalisar"** em estilo secundário (fundo branco, borda fina, texto em azul-marinho). Essa hierarquia rebaixada comunica que a ação principal já foi executada e que rodar novamente é uma ação secundária, não mais o foco da tela.
+- **KPIs trocam de foco**: passam a exibir métricas de **resultado** — Total Analisadas, Limite Total Sugerido, Taxa de Aprovação e Score Médio. Essas métricas dão ao analista uma visão consolidada do que o algoritmo decidiu para toda a carteira simulada.
+- **Coluna "Limite sugerido"** é preenchida com o valor recomendado pelo algoritmo, seguido de um **badge semântico** que classifica visualmente a decisão:
+  - **Integral** (verde) — algoritmo aprovou exatamente o valor solicitado.
+  - **Acima do solicitado** (verde) — algoritmo aprovou valor maior que o pedido.
+  - **X% do pedido** (amarelo) — aprovação parcial, com o percentual calculado dinamicamente.
+  - **Negado** (vermelho) — algoritmo recusou a concessão de limite.
+- **Ordenação padrão muda para "Limite sugerido"**, refletindo a nova prioridade analítica.
+
+A consistência da estrutura geral (sidebar, header, filtros, cards) é mantida entre os dois estados — apenas os elementos diretamente afetados pelo algoritmo mudam. Isso reduz a carga cognitiva do analista e facilita a comparação mental entre os dois momentos.
 
 #### 4.2.4 Elementos principais da tela
 
-<!-- Sidebar, header com breadcrumb, faixa de KPIs, card de filtros, lista de cards de solicitação, ordenação. -->
+Os elementos visuais e funcionais que compõem a tela, em ambos os estados, são:
+
+- **Sidebar (351×1024 px)** — Navegação fixa à esquerda, com logo "PAN" e o ponto laranja característico da marca, seguida pelo subtítulo "Crédito Inteligente". Apresenta o menu principal (Homepage, Solicitantes, Configurações), destacando o item ativo com fundo mais claro e barra lateral laranja. No rodapé, exibe um card com identificação do usuário logado (nome, cargo e avatar com iniciais), reforçando a visibilidade do contexto.
+- **Header com breadcrumb e título** — Mostra o caminho hierárquico ("Solicitantes › Solicitações de crédito") acima do título da tela. O breadcrumb ajuda o analista a localizar-se dentro do sistema (Heurística 6 — Reconhecimento em vez de memorização).
+- **Etiqueta de estado** — Pequena pílula no topo da área de conteúdo identificando se a tela está antes ou depois da execução do algoritmo. Trata-se de um recurso de comunicação direta e visualmente discreto.
+- **Faixa de 4 KPIs** — Cartões com ícone, label e valor numérico, fornecendo uma síntese rápida do estado da carteira. O conteúdo é adaptado ao estado da tela (pendência vs. resultado).
+- **Card de filtros** — Permite ao analista refinar a lista por busca textual (nome ou CPF), faixa de score, faixa de valor e período. O botão "Aplicar", em azul-marinho, é secundário em relação ao CTA principal da tela.
+- **Header da lista** — Linha com a contagem total de solicitações encontradas à esquerda e o controle de ordenação à direita.
+- **Cards de solicitação** — Cada linha da lista é um card horizontal com: avatar com iniciais, nome do solicitante, CPF mascarado, propósito do crédito (capital de giro, consignado INSS, etc.), valor solicitado, score numérico com label qualitativo (Excelente, Bom, Regular), coluna de limite sugerido (variável conforme o estado) e botão "Ver detalhes" com seta indicando navegação.
 
 ### 4.3 Tela 2 — Dashboard de Indicadores
 
