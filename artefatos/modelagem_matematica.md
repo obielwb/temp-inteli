@@ -246,11 +246,15 @@ onde:
 
 #### 2.6.1 Restrição operacional de limite
 
-&emsp; O limite concedido deve respeitar tanto o teto máximo de R$ 25.000 quanto o mínimo operacional de R$ 200. Caso o modelo sugira um valor abaixo do mínimo, este deve ser igualado a zero (não concessão):
+Durante a otimização, o limite concedido é tratado como uma variável contínua limitada superiormente:
 
-$$L_i \in \{0\} \cup [L_{min}, L_{max}]$$
+$$
+0 \leq L_i \leq L_{max}
+$$
 
-Essa restrição garante que não sejam emitidos cartões com limites irrisórios, mantendo a viabilidade operacional e comercial do produto.
+O limite mínimo operacional de R$ 200 não é imposto diretamente como restrição ativa do modelo linear, pois a regra $L_i \in \{0\} \cup [L_{min}, L_{max}]$ tornaria o conjunto viável não convexo e exigiria uma formulação inteira mista com variável binária auxiliar.
+
+Assim, para preservar a formulação linear contínua, valores positivos inferiores a $L_{min}$ são tratados em etapa posterior de pós-processamento. Nessa etapa, se o limite sugerido for inferior a R$ 200, a recomendação é convertida para não concessão ou ajustada conforme regra operacional definida pelo negócio.
 
 #### 2.6.2 Restrição de capacidade de pagamento
 
@@ -260,11 +264,15 @@ onde $M_{g(i)}$ é o multiplicador da faixa de risco do cliente $i$.
 
 #### 2.6.3 Restrição de monotonicidade de risco
 
-Se um cliente possui PD maior, não pode receber alavancagem maior do que um cliente menos arriscado:
+A monotonicidade de risco não é tratada como uma restrição ativa do modelo de otimização, mas como uma regra de construção da tabela de multiplicadores. Dessa forma, os valores de $M_{g(i)}$ são definidos previamente de modo que faixas de maior PD nunca recebam multiplicadores superiores aos de faixas de menor PD.
 
-$$PD_a > PD_b \Rightarrow M_{g(a)} \leq M_{g(b)}$$
+Formalmente, a tabela é construída para respeitar:
 
-Essa regra formaliza a política de crédito por risco.
+$$
+PD_a > PD_b \Rightarrow M_{g(a)} \leq M_{g(b)}
+$$
+
+Como os multiplicadores são parâmetros pré-calculados antes da otimização, essa regra não adiciona complexidade ao modelo e preserva a linearidade da formulação.
 
 #### 2.6.4 Restrição de inadimplência financeira linearizada
 
