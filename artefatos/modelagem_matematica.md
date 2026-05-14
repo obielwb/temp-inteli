@@ -367,29 +367,29 @@ Sujeito a:
 
 &emsp; Simultaneamente, as probabilidades de inadimplência ($PD_i$) podem aumentar de forma geral. Esse efeito duplo amplifica a perda esperada: um cliente com $PD_i = 0,10$ em condições normais pode passar a $PD_i = 0,15$ em recessão, enquanto o $LGD$ sobe de 80% para 90%.
 
-&emsp; A perda esperada daquele cliente, para um limite de 5.000 reais e taxa de uso de 75%, subiria de 300 reais para R$ 506,25, um aumento de 68,75%.
+&emsp; A perda esperada daquele cliente, para um limite de R\$ 5.000, taxa de uso de 75% e propensão normalizada $P_i = 0,65$, subiria de R\$ 195,00 para R\$ 329,06, um aumento de 68,8%.
 
-$$\text{Perda}_{\text{base}} = 0{,}80 \times 0{,}10 \times (5{.}000 \times 0{,}75) = 300$$
+$$\text{Perda}_{\text{base}} = 0{,}80 \times 0{,}10 \times 0{,}75 \times 0{,}65 \times 5{.}000 = 195{,}00$$
 
-$$\text{Perda}_{\text{recessão}} = 0{,}90 \times 0{,}15 \times (5{.}000 \times 0{,}75) = 506{,}25$$
+$$\text{Perda}_{\text{recessão}} = 0{,}90 \times 0{,}15 \times 0{,}75 \times 0{,}65 \times 5{.}000 = 329{,}06$$
 
 **Taxa de uso (comportamento de consumo)**
 
-&emsp; A premissa adotada (70% - 80% de utilização, mas na prática 75% como média) reflete padrões observados historicamente. Contudo, a taxa de uso é comportamental e responde a:
+&emsp; A premissa adotada (70% a 80% de utilização, sendo 75% a média adotada) reflete padrões observados historicamente. Contudo, a taxa de uso é comportamental e responde a:
 
 * *Mudanças no ciclo econômico:* em períodos de retração, consumo cai, reduzindo $U_i$ e, consequentemente, a receita esperada
 * *Saturação do crédito:* se o cliente já possui múltiplos cartões, a taxa marginal de uso pode ser inferior
 * *Efeitos de oferecimento:* limites maiores não garantem uso proporcional; o efeito "disponibilidade" pode levar a uso subadditivo
 
-&emsp; Uma redução de 75% para 60% na taxa de uso reduz a receita em 20% e reduz a perda esperada em 20% também, mantendo a proporção risco/retorno, embora com menores valores absolutos em ambos os lados.
+&emsp; Uma redução de 75% para 60% na taxa de uso reduz tanto a receita quanto a perda esperada proporcionalmente, mantendo a razão risco/retorno, embora com menores valores absolutos em ambos os lados.
 
 **Baseline de inadimplência (restrição de portfólio)**
 
-&emsp; O baseline de inadimplência financeira ($B_{fin} = 5,53\%$) é usado na restrição de risco agregado:
+&emsp; O baseline de inadimplência financeira ($B_{fin}$) é usado na restrição de risco agregado:
 
 $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
-&emsp; Este parâmetro reflete a tolerância institucional de risco. Se o banco tiver uma mudança estratégica e desejar tomar mais risco (por exemplo, aumentando $B_{fin}$ para 6,5%), conseguirá ofertar limites maiores, especialmente aos clientes de baixo risco, aumentando receita mas também risco agregado. Inversamente, um choque de crédito poderia forçar o banco a reduzir $B_{fin}$ para 4,5%, contraindo a oferta de limite.
+&emsp; Este parâmetro reflete a tolerância institucional de risco. Se o banco tiver uma mudança estratégica e desejar tomar mais risco, conseguirá ofertar limites maiores, especialmente aos clientes de baixo risco, aumentando receita mas também risco agregado. Inversamente, um choque de crédito poderia forçar uma redução no $B_{fin}$, contraindo a oferta de limite.
 
 #### 4.1.2 Impactos concretos na tomada de decisão
 
@@ -399,16 +399,13 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
 &emsp; Executa-se o modelo sob diferentes cenários (pessimista, base, otimista) para os parâmetros mais incertos: $INT$, $LGD$, $PD_{agregado}$, $U_i$. Para cada cenário, replica-se a otimização e compara-se a solução. Se a política ótima permanece praticamente idêntica entre cenários, ela é robusta. Se muda radicalmente (ex: multiplicadores mudam significativamente entre segmentos, ou a carteira ótima exclui grupos inteiros), a política é frágil e exige revisão mais frequente ou margem de segurança embutida.
 
-&emsp; *Ex:* Se a simulação base sugere oferecer limite máximo a clientes com $PD \leq 0,005$, mas o cenário pessimista (INT 1,5%, LGD 90%, PD global +100 bps, o que indica um aumento de 1 ponto percentual) sugere reduzir esse limite em 40%, o gerente de risco deve decidir se:
-- Reduz a oferta logo (sendo conservador);
-- Oferece limite intermediário (50% da simulação base);
-- Implementa uma recalibração.
+&emsp; *Ex:* Se a simulação base sugere oferecer limite máximo a clientes com $PD \leq 0,005$, mas o cenário pessimista (INT 1,5%, LGD 90%, PD global +100 bps) sugere reduzir esse limite em 40%, o gerente de risco deve decidir se reduz a oferta logo (sendo conservador), oferece limite intermediário (50% da simulação base) ou implementa uma recalibração.
 
 **Pergunta 2: Qual parâmetro mais afeta a rentabilidade?**
 
 &emsp; Varia-se um parâmetro de cada vez mantendo os demais fixos, e mede-se a mudança na rentabilidade agregada ($Z$) e no limite médio concedido. Se a rentabilidade é muito sensível a interchange (ex: subir ou descer 0,1% muda $Z$ em > 5%), o banco deve assegurar estabilidade nesse termo contratual. Se é insensível a LGD (ex: mesmo aumentando LGD em 10 pontos percentuais, $Z$ cai < 3%), a incerteza em recuperação é menos crítica.
 
-&emsp; *Ex:* Testes de sensibilidade podem revelar que a rentabilidade é mais sensível a mudanças em $U_i$ (taxa de uso) do que em INT (interchange). Isso indicaria que o banco deve investir mais em compreender e estimular a utilização do cartão do que em renegociar interfaces com bandeiras.
+&emsp; *Ex:* Testes de sensibilidade podem revelar que a rentabilidade é mais sensível a mudanças em $U_i$ (taxa de uso) do que em INT (interchange). Isso indicaria que o banco deve investir mais em compreender e estimular a utilização do cartão do que em renegociar taxas com as bandeiras.
 
 **Pergunta 3: Como mudar a política se um parâmetro se move?**
 
@@ -421,9 +418,9 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
 **Pergunta 4: Qual é o pior cenário viável?**
 
-&emsp; A análise de sensibilidade também serve como teste de stress. Coloca-se os parâmetros em seus piores valores plausíveis e verifica-se se a carteira resultante ainda é viável (lucro positivo, risco dentro dos limites). Se mesmo em stress extremo a carteira é lucrativa, há confiança elevada no modelo. Se não, identifica-se quais parâmetros são críticos para "quebra" da viabilidade, informando onde o banco deve focar monitoramento.
+&emsp; A análise de sensibilidade também serve como teste de stress. Coloca-se os parâmetros em seus piores valores plausíveis e verifica-se se a carteira resultante ainda é viável (lucro positivo, risco dentro dos limites). Se mesmo em stress extremo a carteira é lucrativa, há confiança elevada no modelo. Se não, identifica-se quais parâmetros são críticos para a "quebra" da viabilidade, informando onde o banco deve focar monitoramento.
 
-&emsp; *Ex:* Um teste de stress onde INT = 1,2%, LGD = 90%, PD agregado sobe 150 bps, e taxa de uso cai para 65% pode revelar que o lucro agregado passa de positivo para breakeven ou pequena perda. Isso sinaliza que em cenários muito adversos, a política precisa ser suspensa ou radicalmente alterada.
+&emsp; *Ex:* Um teste de stress onde INT = 1,2%, LGD = 90%, PD agregado sobe 150 bps e taxa de uso cai para 65% pode revelar que o lucro agregado passa de positivo para breakeven ou pequena perda. Isso sinaliza que em cenários muito adversos, a política precisa ser suspensa ou radicalmente alterada.
 
 #### 4.1.3 Parâmetros prioritários para análise de sensibilidade
 
@@ -458,7 +455,7 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
 * **Documentação:** Toda simulação de sensibilidade, incluindo hipóteses e resultados, é documentada e rastreável para auditoria.
 
-* **Validação periódica:** A cada trimestre (ou quando parâmetros-chave se movem significativamente), a análise é realizada e comparada com a realidade observada. Se os "worst-case scenarios" ocorrem com frequência, o modelo é recalibrado.
+* **Validação periódica:** A cada trimestre (ou quando parâmetros-chave se movem significativamente), a análise é realizada e comparada com a realidade observada. Se os cenários de pior caso ocorrem com frequência, o modelo é recalibrado.
 
 * **Comunicação:** Os resultados de sensibilidade informam atas de comitês de risco e recomendações ao business, conectando análise técnica com decisão estratégica.
 
@@ -470,7 +467,7 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
 #### 4.2.1 Diagnóstico: inconsistência temporal entre receita e perda esperada
 
-&emsp; Durante a implementação computacional do modelo e a análise da planilha simuladora, presente na seção `4.3.` dessa documentação, observou-se que a rentabilidade calculada para clientes muito variados resultava sistematicamente negativa, inclusive para perfis de baixíssimo risco que, intuitivamente, deveriam ser aprovados com folga. A investigação das causas revelou uma **inconsistência de base temporal** entre os componentes da função objetivo.
+&emsp; Durante a implementação computacional do modelo e a análise da planilha simuladora, presente na seção 4.3 desta documentação, observou-se que a rentabilidade calculada para clientes muito variados resultava sistematicamente negativa, inclusive para perfis de baixíssimo risco que, intuitivamente, deveriam ser aprovados com folga. A investigação das causas revelou uma **inconsistência de base temporal** entre os componentes da função objetivo.
 
 &emsp; A variável `pd_produto` disponibilizada nos dados, como é padrão em modelos de *credit scoring* baseados em IFRS 9 e nas diretrizes de Basileia, representa a **probabilidade de inadimplência em horizonte de 12 meses** (PD anual). Esse é o horizonte convencional para modelos de risco de crédito, pois captura o ciclo completo de comportamento do cliente ao longo de um ano.
 
@@ -483,30 +480,30 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 | Componente | Formulação anterior | Valor | Base temporal |
 | --- | --- | --- | --- |
 | Receita esperada | $P_i \cdot U_i \cdot INT \cdot L_i$ | R\$ 42,66 | **1 mês** |
-| Perda esperada | $LGD \cdot PD_i \cdot U_i \cdot L_i$ | R\$ 360,00 | **12 meses (anual)** |
-| Rentabilidade ($c_i \cdot L_i$) | receita − perda | **−R\$ 317,34** | Incomparável |
+| Perda esperada | $LGD \cdot PD_i \cdot U_i \cdot P_i \cdot L_i$ | R\$ 234,00 | **12 meses (anual)** |
+| Rentabilidade ($c_i \cdot L_i$) | receita − perda | **−R\$ 191,34** | Incomparável |
 
-&emsp; A receita de R\$ 42,66 representa o retorno de interchange de um único mês, enquanto a perda de R\$ 360,00 representa o custo esperado de inadimplência ao longo de um ano inteiro. Comparar esses dois valores diretamente é matematicamente inválido, é como comparar o lucro de um dia com o custo de um ano.
+&emsp; A receita de R\$ 42,66 representa o retorno de interchange de um único mês, enquanto a perda de R\$ 234,00 representa o custo esperado de inadimplência ao longo de um ano inteiro. Comparar esses dois valores diretamente é matematicamente inválido, é como comparar o lucro de um dia com o custo de um ano.
 
 #### 4.2.2 Correção aplicada: anualização da receita
 
 &emsp; A solução adotada foi **anualizar a receita de interchange**, multiplicando-a por 12, de modo que ambos os componentes da função objetivo passem a estar expressos na mesma base temporal (anual). A função objetivo corrigida é:
 
-$$\max Z = \sum_{i \in C} L_i \cdot \left[ 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i \right]$$
+$$\max Z = \sum_{i \in C} L_i \cdot \left[ 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i \cdot P_i \right]$$
 
 &emsp; O coeficiente de rentabilidade por cliente passa a ser:
 
-$$c_i = 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i$$
+$$c_i = 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i \cdot P_i$$
 
 &emsp; Aplicando a correção ao mesmo cliente do exemplo anterior:
 
 | Componente | Formulação corrigida | Valor | Base temporal |
 | --- | --- | --- | --- |
 | Receita esperada anual | $12 \cdot P_i \cdot U_i \cdot INT \cdot L_i$ | R\$ 511,88 | **12 meses** |
-| Perda esperada anual | $LGD \cdot PD_i \cdot U_i \cdot L_i$ | R\$ 360,00 | **12 meses** |
-| Rentabilidade ($c_i \cdot L_i$) | receita − perda | **+R\$ 151,88** | Comparável |
+| Perda esperada anual | $LGD \cdot PD_i \cdot U_i \cdot P_i \cdot L_i$ | R\$ 234,00 | **12 meses** |
+| Rentabilidade ($c_i \cdot L_i$) | receita − perda | **+R\$ 277,88** | Comparável |
 
-&emsp; O cliente passa de uma aparente perda de R\$ 317,34 para um lucro real de R\$ 151,88 ao ano, uma diferença de quase R\$ 470 causada exclusivamente pela inconsistência de base temporal, não por qualquer mudança nos dados ou nas premissas de risco.
+&emsp; O cliente passa de uma aparente perda de R\$ 191,34 para um lucro real de R\$ 277,88 ao ano, uma diferença de quase R\$ 470 causada exclusivamente pela inconsistência de base temporal, não por qualquer mudança nos dados ou nas premissas de risco.
 
 #### 4.2.3 Impacto na função objetivo e nas restrições
 
@@ -518,7 +515,7 @@ $$c_i = 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i$$
 
 &emsp; A síntese da formulação corrigida (seção 2.8) passa a ser:
 
-$$\max Z = \sum_{i \in C} L_i \cdot \left[ 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i \right]$$
+$$\max Z = \sum_{i \in C} L_i \cdot \left[ 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i \cdot P_i \right]$$
 
 Sujeito a:
 
@@ -528,29 +525,31 @@ Sujeito a:
 
 #### 4.2.4 Impacto na viabilidade da carteira
 
-&emsp; A correção transforma qualitativamente os resultados do modelo. Com a formulação anterior, a condição de viabilidade para aprovação de um cliente (coeficiente positivo) exigia:
+&emsp; A correção transforma qualitativamente os resultados do modelo. Com a formulação anterior, a condição de viabilidade para aprovação de um cliente (coeficiente positivo) exigia que a receita mensal superasse a perda esperada anual, um critério impossível de cumprir na prática. Com a formulação corrigida, ambos os lados são anuais e o $P_i$ aparece em ambos os termos, cancelando-se algebricamente na condição de break-even:
 
-$$INT > \frac{LGD \times PD_i}{P_i}$$
+$$12 \cdot P_i \cdot U_i \cdot INT = LGD \cdot PD_i \cdot U_i \cdot P_i$$
 
-&emsp; Com a formulação corrigida, a condição passa a ser:
+$$INT_{BE} = \frac{LGD \times PD_i}{12}$$
 
-$$INT > \frac{LGD \times PD_i}{12 \times P_i}$$
+&emsp; Importante notar que, com $P_i$ presente em ambos os termos, ele se cancela na condição de break-even. O limiar de viabilidade passa a depender apenas de $LGD$, $PD_i$ e do fator 12, tornando a análise mais direta e a viabilidade do cliente determinada exclusivamente pelo seu risco de inadimplência em relação ao interchange disponível.
 
-&emsp; O limiar de interchange necessário cai por um fator de 12. Para o cliente com $PD_i = 0,12$ e $P_i = 0,65$, o break-even de interchange cai de **14,77% para 1,23%**, passando de inviável para viável dentro dos parâmetros reais do mercado. A tabela abaixo mostra o impacto por faixa de risco:
+&emsp; Para o cliente com $PD_i = 0,12$ e $LGD = 80\%$:
 
-| Faixa de PD | $INT_{BE}$ sem correção | $INT_{BE}$ com correção (÷12) | Mudança de status |
+$$INT_{BE} = \frac{0{,}80 \times 0{,}12}{12} = \frac{0{,}096}{12} = 0{,}008 = 0{,}80\%$$
+
+&emsp; O cliente é rentável com qualquer interchange acima de 0,80%, muito abaixo dos 1,75% praticados. A tabela abaixo resume os break-evens por faixa de risco:
+
+| Faixa de PD | $PD_i$ ref. | $INT_{BE} = LGD \times PD / 12$ | Viável com INT = 1,75%? |
 | --- | --- | --- | --- |
-| $PD \leq 0,005$ | 0,44% | 0,04% | Viável (ambas) |
-| $0,010 < PD \leq 0,025$ | 1,69% | 0,14% | Viável (ambas, mas antes era marginal) |
-| $0,050 < PD \leq 0,100$ | 8,00% | 0,67% | Inviável para **Viável** |
-| $0,100 < PD \leq 0,150$ | 14,77% | 1,23% | Inviável para **Viável** |
-| $0,150 < PD \leq 0,200$ | 25,45% | 2,12% | Inviável para Inviável (mas por razão correta) |
-| $0,200 < PD \leq 0,300$ | 40,00% | 3,33% | Inviável (ambas) |
-| $PD > 0,400$ | 90,00% | 7,50% | Inviável (ambas) |
+| $PD \leq 0,005$ | 0,003 | 0,02% | Sim, ampla margem |
+| $0,010 < PD \leq 0,025$ | 0,018 | 0,12% | Sim |
+| $0,050 < PD \leq 0,100$ | 0,075 | 0,50% | Sim |
+| $0,100 < PD \leq 0,150$ | 0,125 | 0,83% | Sim |
+| $0,150 < PD \leq 0,200$ | 0,175 | 1,17% | Sim, margem estreita |
+| $0,200 < PD \leq 0,300$ | 0,250 | 1,67% | Sim, margem muito estreita |
+| $PD > 0,400$ | 0,450 | 3,00% | Nao, acima dos 1,75% praticados |
 
-&emsp; *Nota: valores de $INT_{BE}$ calculados com $P_i$ e $LGD$ representativos de cada faixa, conforme tabela da seção 4.3.3.*
-
-&emsp; Os clientes das faixas de risco baixo a moderado-baixo ($PD \leq 0,15$) passam de sistematicamente inviáveis para aprovados no cenário base, o que é coerente com a prática do mercado de cartão de crédito, onde uma carteira bem gerida inclui clientes com PD anual dessa magnitude.
+&emsp; A tabela revela que a grande maioria dos clientes passa a ser viável após a correção temporal. Os clientes inviáveis são aqueles com PD muito alta ($PD \gtrsim 0,26$ dado $INT = 1,75\%$ e $LGD = 80\%$), o que é coerente com a prática do mercado de cartão de crédito.
 
 #### 4.2.5 Lições para governança e validação de modelos
 
@@ -560,7 +559,7 @@ $$INT > \frac{LGD \times PD_i}{12 \times P_i}$$
 
 * **Documentar explicitamente o horizonte temporal de cada parâmetro** na especificação do modelo, antes da implementação.
 * **Validar a sanidade dos resultados** com casos de referência conhecidos: se clientes de baixíssimo risco estão sendo rejeitados, algo está errado no modelo, não nos clientes.
-* **Realizar testes de dimensionalidade** , ou seja, verificar se todos os termos de uma expressão estão nas mesmas unidades antes de somá-los ou compará-los.
+* **Realizar testes de dimensionalidade**, verificando se todos os termos de uma expressão estão nas mesmas unidades antes de somá-los ou compará-los.
 * **Incorporar revisão de resultados extremos** como etapa formal do processo de modelagem: rentabilidade negativa generalizada é sinal de alerta, não conclusão.
 
 ### 4.3 Simulador de Sensibilidade e Estratégia de Concessão
@@ -569,13 +568,13 @@ $$INT > \frac{LGD \times PD_i}{12 \times P_i}$$
 
 &emsp; A planilha simuladora de sensibilidade foi desenvolvida como uma ferramenta de transposição entre a teoria estatística e a execução operacional. A sua criação justifica-se pela necessidade de testar a robustez da Função Objetivo ($Z$) e das Restrições de Portfólio sob condições dinâmicas de mercado.
 
-Diferente de uma calculadora comum, esta planilha funciona como um ambiente de stress testing, onde é possível alterar premissas globais, como o percentual de perda em caso de incumprimento (LGD) ou a receita de Interchange, e observar o impacto imediato na viabilidade financeira de cada faixa de risco (G1 a G10).
+&emsp; Diferente de uma calculadora comum, esta planilha funciona como um ambiente de stress testing, onde é possível alterar premissas globais, como o percentual de perda em caso de incumprimento (LGD) ou a receita de Interchange, e observar o impacto imediato na viabilidade financeira de cada faixa de risco (G1 a G10).
 
-[Clique aqui](https://docs.google.com/spreadsheets/d/1AB7zQWmLdkRs1wpAGvBasnTDOBi-l0lrIZjLOGkUJKU/edit?usp=sharing) para acessar a planilha na íntegra. Crie uma cópia para modificar seus parâmetros livremente.
+[Clique aqui](https://docs.google.com/spreadsheets/d/1fsBJQzx4EJV4qB-PSUlNBnQTlM8qMN6Q2dS7lqE9Cnw/edit?usp=sharing) para acessar a planilha na íntegra. Crie uma cópia para modificar seus parâmetros livremente.
 
 #### 4.3.2 Estrutura e Dinamismo
 
-A arquitetura da planilha foi desenhada para garantir a integridade dos dados através de três camadas interdependentes:
+&emsp; A arquitetura da planilha foi desenhada para garantir a integridade dos dados através de três camadas interdependentes:
 
 - **Centralização de Parâmetros:** Todas as fórmulas de rentabilidade e risco estão ligadas às abas "Resumo do Modelo" e "Política de multiplicadores". Isso permite que a estratégia de risco seja alterada de forma centralizada (ex: ajustando o baseline de inadimplência financeira $B_{fin}$ ou alterando os multiplicadores de alavancagem), sem a necessidade de editar fórmulas individuais.
 
@@ -622,11 +621,8 @@ A arquitetura da planilha foi desenhada para garantir a integridade dos dados at
 &emsp; Com essas mudanças, comparando com o cenário-base, é possível ver se a rentabilidade aumenta ou diminui, bem como também a variação da contribuição da inadimplência financeira e o Status.
 
 **Tabelas pós-alteração**
-&emsp; Após realizar algumas alterações na função objetivo (descritas mais detalhadamente na seção `4.2` dessa documentação), os valores das tabelas de análise de sensibilidade foram positivamente alterados.
 
-&emsp; As figuras 6 e 7 abaixo mostram as tabelas com os valores atualizados. É possível notar que a rentabilidade por cliente ficou bem mais positiva do que anteriormente.
-
-Também foram adicionados gráficos de barras e de dispersão, para melhor visualização dos dados da coluna `H10:H24`.
+&emsp; Após realizar as alterações na função objetivo descritas na seção 4.2, os valores das tabelas de análise de sensibilidade foram positivamente alterados. As figuras 6 e 7 abaixo mostram as tabelas com os valores atualizados. É possível notar que a rentabilidade por cliente ficou bem mais positiva do que anteriormente. Também foram adicionados gráficos de barras e de dispersão para melhor visualização dos dados.
 
 <div align="center">
   <sub>Figura 6: Análise de sensibilidade com clientes reais do Banco Pan (pós alteração)</sub><br>
@@ -636,10 +632,39 @@ Também foram adicionados gráficos de barras e de dispersão, para melhor visua
 
 <div align="center">
   <sub>Figura 7: Análise de sensibilidade com clientes fictícios do Banco Pan (pós alteração)</sub><br>
-  <img src="../assets/ficticios_pos_alteracao.png" alt="Análise de sensibilidade com clientes ficticios do Banco Pan (pós alteração)" style="max-width:100%; height:auto;">
+  <img src="../assets/ficticios_pos_alteracao.png" alt="Análise de sensibilidade com clientes fictícios do Banco Pan (pós alteração)" style="max-width:100%; height:auto;">
   <br><sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
+&emsp; Para operacionalizar a análise de sensibilidade com dados reais, foi construída uma aba de configuração do Solver (Figuras 8 e 9) contendo os 15 clientes selecionados da base do parceiro, com suas respectivas probabilidades de inadimplência, propensões normalizadas, capacidades de pagamento e multiplicadores de alavancagem. As células da coluna $L_i$​ são as variáveis de decisão otimizadas pelo Solver, e a função objetivo $Z$ e a restrição de risco da carteira são calculadas automaticamente a partir dos parâmetros centralizados na aba "Resumo do Modelo".
+
+<div align="center">
+  <sub>Figura 8: Aba de solver</sub><br>
+  <img src="../assets/solver.png" alt="Parâmetros no open solver" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 9: Tabela do solver</sub><br>
+  <img src="../assets/tabela_solver.png" alt="Tabela do solver" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+&emsp; Um ajuste necessário para viabilizar a solução foi a calibração do baseline de inadimplência financeira $B_{fin}$​. O valor original de 5,53%, extraído dos dados históricos do parceiro, tornava o modelo inviável com os 15 clientes selecionados, pois todos possuem PD acima desse patamar, o que saturava a restrição de risco independentemente dos limites concedidos. Após testes, identificou-se que $B_{fin} = 7,23\%$ é o menor valor que permite solução ótima com esse conjunto de clientes, sendo adotado como parâmetro do exercício. Essa calibração reflete uma tolerância de risco ligeiramente superior à histórica, justificável pelo perfil da amostra selecionada.
+
+&emsp; O modelo foi resolvido utilizando o algoritmo Simplex LP via solver CBC, gerando a solução ótima com $Z = R\$ 851{,}66$ e a restrição de risco da carteira ativa (folga zero). A partir dessa solução, foi gerado o Relatório de Sensibilidade (Figuras 10 e 11), que apresenta, para cada variável de decisão $L_i$​, o valor ótimo encontrado, o custo reduzido e os intervalos permissíveis do coeficiente objetivo, e para cada restrição, o preço sombra, o RHS e os intervalos de validade. A análise detalhada desses resultados é apresentada nas seções 4.4 e 4.5.
+
+<div align="center">
+  <sub>Figura 10: Relatório de sensibilidade</sub><br>
+  <img src="../assets/relatorio_1.png" alt="Relatório de sensibilidade" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 11: Relatório de sensibilidade (restrições)</sub><br>
+  <img src="../assets/relatorio_2.png" alt="Relatório de sensibilidade (restrições)" style="max-width:100%; height:auto;">
+  <br><sup>Fonte: Autoria própria (2026).</sup>
+</div>
 
 #### 4.3.3 Contribuições para a Análise de Risco
 
@@ -649,25 +674,25 @@ Também foram adicionados gráficos de barras e de dispersão, para melhor visua
 
 - **Ajuste de Alavancagem Conservadora:** A planilha demonstra matematicamente que a alavancagem de 1,70x (G1, para $PD_i \leq 0,005$) só é sustentável em níveis de risco excepcionalmente baixo. Para perfis de maior risco, o simulador valida a necessidade de multiplicadores progressivamente reduzidos (de 0,55x a 0,20x para faixas de maior PD) para evitar a destruição de valor, refletindo a tabela de 10 faixas definida na seção 2.7.
 
-- **Ponderação pela Propensão ($P_i$):** A propensão contratual como peso na função objetivo permite priorizar a alocação de capital para clientes que têm maior probabilidade de aceitar a oferta, otimizando o ROE (Return on Equity) da operação.
+- **Ponderação pela Propensão ($P_i$):** A propensão contratual como peso na função objetivo, tanto na receita quanto na perda esperada, permite que o modelo priorize clientes com maior probabilidade de aceitar a oferta e maior impacto econômico esperado, otimizando o ROE (Return on Equity) da operação.
 
 - **Visibilidade do Ponto de Equilíbrio (Break-even):** A análise permite visualizar com clareza o trade-off entre receita e risco, servindo como base técnica para futuras negociações de taxas de interchange ou políticas de recuperação de crédito.
 
 ### 4.4 Variações na Função Objetivo
 
-&emsp; A função objetivo do modelo de concessão de crédito é composta por múltiplos componentes (interchange, taxa de uso, probabilidade de inadimplência, LGD) que determinam a rentabilidade esperada. Uma análise de sensibilidade na função objetivo investiga como mudanças nestes coeficientes alteram a solução ótima, ou seja, quais limites são ofertados a cada cliente e qual é a rentabilidade total da carteira.
+&emsp; A função objetivo do modelo de concessão de crédito é composta por múltiplos componentes (interchange, taxa de uso, probabilidade de inadimplência, LGD, propensão) que determinam a rentabilidade esperada. Uma análise de sensibilidade na função objetivo investiga como mudanças nestes coeficientes alteram a solução ótima, ou seja, quais limites são ofertados a cada cliente e qual é a rentabilidade total da carteira.
 
 #### 4.4.1 Conceito e importância
 
 &emsp; Lembre-se da função objetivo, já com a correção de uniformização temporal descrita na seção 4.2:
 
-$$\max Z = \sum_{i \in C} L_i \cdot [ 12 \cdot P_i \cdot U_i \cdot INT - (LGD \cdot PD_i \cdot U_i) ]$$
+$$\max Z = \sum_{i \in C} L_i \cdot \left[ 12 \cdot P_i \cdot U_i \cdot INT - LGD \cdot PD_i \cdot U_i \cdot P_i \right]$$
 
-&emsp; O fator 12 anualiza a receita de interchange para que ela seja comparável à perda esperada, que já está expressa em base anual via $PD_i$. Os coeficientes do limite de cada cliente ($L_i$) são:
+&emsp; O fator 12 anualiza a receita de interchange para que ela seja comparável à perda esperada, que já está expressa em base anual via $PD_i$. Note que $P_i$ aparece em ambos os termos, tanto na receita quanto na perda, ponderando o retorno esperado pela propensão do cliente a contratar o produto. Os coeficientes do limite de cada cliente ($L_i$) são:
 
-$$c_i = 12 \cdot P_i \cdot U_i \cdot INT - (LGD \cdot PD_i \cdot U_i)$$
+$$c_i = P_i \cdot U_i \cdot \left( 12 \cdot INT - LGD \cdot PD_i \right)$$
 
-&emsp; Este "coeficiente de rentabilidade" reflete o retorno marginal de conceder um real adicional ao cliente $i$. Se este coeficiente variar (por mudança em INT, LGD, $U_i$ ou PD), a solução ótima pode mudar radicalmente:
+&emsp; Esta forma fatorada evidencia que o sinal de $c_i$ depende exclusivamente da comparação entre $12 \cdot INT$ (receita anualizada por unidade de uso) e $LGD \cdot PD_i$ (perda esperada por unidade de uso), a propensão $P_i$ apenas escala a magnitude, sem alterar a direção da decisão. Se este coeficiente variar (por mudança em INT, LGD ou PD), a solução ótima pode mudar radicalmente:
 
 - Se o coeficiente é alto e positivo, o cliente é altamente rentável; deve receber limite máximo
 - Se o coeficiente fica negativo, o cliente vira um "custo líquido"; deve ser rejeitado
@@ -684,83 +709,83 @@ $$c_i = 12 \cdot P_i \cdot U_i \cdot INT - (LGD \cdot PD_i \cdot U_i)$$
 | $PD_i$ | 0,12 | Probabilidade de inadimplência **anual** |
 | $INT$ | 1,75% | Taxa de interchange por ciclo mensal |
 | $LGD$ | 80% | Loss Given Default |
-| $CP_i$ | R$ 5.000 | Capacidade de pagamento |
+| $CP_i$ | R\$ 5.000 | Capacidade de pagamento |
 | $M_{g(i)}$ | 1,10 | Multiplicador (faixa $0,10 < PD \leq 0,15$) |
 
 **Cenário Base:**
 
-$$c_i^{base} = 12 \times 0{,}65 \times 0{,}75 \times 0{,}0175 - (0{,}80 \times 0{,}12 \times 0{,}75)$$
-$$c_i^{base} = 0{,}10238 - 0{,}072 = +0{,}030$$
+$$c_i^{base} = 0{,}65 \times 0{,}75 \times (12 \times 0{,}0175 - 0{,}80 \times 0{,}12)$$
+$$c_i^{base} = 0{,}4875 \times (0{,}210 - 0{,}096) = 0{,}4875 \times 0{,}114 = +0{,}05558$$
 
-&emsp; O coeficiente é *positivo*: cada real concedido a este cliente gera retorno líquido anual de aproximadamente 3 centavos. Com limite de $1{,}10 \times 5.000 = R\$ 5.500$, a rentabilidade esperada deste cliente seria de aproximadamente R\$ 165 ao ano. O cliente seria aprovado.
+&emsp; O coeficiente é *positivo*: cada real concedido a este cliente gera retorno líquido anual de aproximadamente 5,6 centavos. Com limite de $1{,}10 \times 5.000 = R\$ 5.500$, a rentabilidade esperada deste cliente seria de aproximadamente R\$ 305,66 ao ano. O cliente seria aprovado.
 
-**Cenário Pessimista (INT cai para 1,5%, PD sobe para 0,15):**
+**Cenário Pessimista (INT cai para 1,5%, PD sobe para 0,25):**
 
-$$c_i^{pessimista} = 12 \times 0{,}65 \times 0{,}75 \times 0{,}0150 - (0{,}80 \times 0{,}15 \times 0{,}75)$$
-$$c_i^{pessimista} = 0{,}08775 - 0{,}090 = -0{,}00225$$
+$$c_i^{pessimista} = 0{,}65 \times 0{,}75 \times (12 \times 0{,}0150 - 0{,}80 \times 0{,}25)$$
+$$c_i^{pessimista} = 0{,}4875 \times (0{,}180 - 0{,}200) = 0{,}4875 \times (-0{,}020) = -0{,}00975$$
 
-&emsp; Marginalmente negativo — o cliente passa a ser rejeitado. Esta zona de transição é útil: revela que clientes na faixa $PD \approx 0,12$ a $0,15$ são sensíveis a variações de interchange e devem ser monitorados.
+&emsp; Marginalmente negativo, o cliente passa a ser rejeitado. Note que com Pi na perda, variações moderadas de PD (como de 0,12 para 0,15) não são suficientes para rejeitar o cliente; é necessária uma deterioração mais expressiva do risco (PD próxima a 0,25 com queda de interchange) para que o coeficiente vire negativo.
 
 **Cenário Otimista (INT sobe para 2,0%, PD cai para 0,08):**
 
-$$c_i^{otimista} = 12 \times 0{,}65 \times 0{,}75 \times 0{,}0200 - (0{,}80 \times 0{,}08 \times 0{,}75)$$
-$$c_i^{otimista} = 0{,}117 - 0{,}048 = +0{,}069$$
+$$c_i^{otimista} = 0{,}65 \times 0{,}75 \times (12 \times 0{,}0200 - 0{,}80 \times 0{,}08)$$
+$$c_i^{otimista} = 0{,}4875 \times (0{,}240 - 0{,}064) = 0{,}4875 \times 0{,}176 = +0{,}08580$$
 
-&emsp; Coeficiente positivo e mais robusto. O cliente seria aprovado com folga, gerando aproximadamente R\$ 380 de retorno anual no limite de R\$ 5.500.
+&emsp; Coeficiente positivo e mais robusto. O cliente seria aprovado com folga, gerando aproximadamente R\$ 471,90 de retorno anual no limite de R\$ 5.500.
 
 **Interpretação para decisão:**
 
-&emsp; A correção de base temporal transforma o quadro por completo: clientes que pareciam sistematicamente inviáveis passam a ser rentáveis no cenário base. O subconjunto de clientes verdadeiramente inviáveis — aqueles cujo $c_i$ permanece negativo mesmo após anualização — são os de PD muito alta em relação à sua propensão normalizada, e não a maioria da carteira. A análise de sensibilidade passa a distinguir com precisão quais segmentos de fato destroem valor.
+&emsp; Com a formulação corrigida, incluindo $P_i$ na perda esperada e anualização da receita, a carteira passa a apresentar coeficientes positivos para a grande maioria dos clientes de risco baixo a moderado. A análise de sensibilidade passa a distinguir com precisão os poucos segmentos que de fato destroem valor (PD muito alta), separando-os dos que são viáveis mesmo em cenários pessimistas.
 
 #### 4.4.3 Análise de break-even do coeficiente
 
-&emsp; O *break-even* (ponto de equilíbrio) ocorre quando $c_i = 0$, com a formulação anualizada:
+&emsp; O *break-even* ocorre quando $c_i = 0$. Com a formulação fatorada:
 
-$$12 \cdot P_i \cdot U_i \cdot INT = LGD \cdot PD_i \cdot U_i$$
+$$P_i \cdot U_i \cdot (12 \cdot INT - LGD \cdot PD_i) = 0$$
 
-$$INT_{BE} = \frac{LGD \times PD_i}{12 \times P_i}$$
+&emsp; Como $P_i > 0$ e $U_i > 0$, o break-even depende exclusivamente do parêntese:
 
-&emsp; Para o cliente hipotético ($PD_i = 0,12$, $P_i = 0,65$, $LGD = 80\%$):
+$$12 \cdot INT = LGD \cdot PD_i \quad \Rightarrow \quad INT_{BE} = \frac{LGD \times PD_i}{12}$$
 
-$$INT_{BE} = \frac{0{,}80 \times 0{,}12}{12 \times 0{,}65} = \frac{0{,}096}{7{,}80} \approx 0{,}0123 = 1{,}23\%$$
+&emsp; Importante: $P_i$ cancela algebricamente, o que significa que a viabilidade econômica de um cliente é determinada pelo seu risco ($PD_i$) e pelo retorno unitário ($INT$), independentemente da sua propensão. A propensão afeta apenas a magnitude do lucro ou da perda, não a direção da decisão de concessão.
 
-&emsp; O cliente é rentável com qualquer interchange acima de 1,23% — bem abaixo dos 1,75% praticados. A aprovação é robusta. Compare com o resultado sem a correção temporal (14,77%): a assimetria de base havia tornado o modelo extremamente conservador, rejeitando praticamente toda a carteira por um artefato de modelagem, não por risco real.
+&emsp; Para o cliente hipotético ($PD_i = 0,12$, $LGD = 80\%$):
 
-&emsp; Para um cliente de risco moderado-alto (ex: $PD_i = 0,25$, faixa $0,20 < PD \leq 0,30$, multiplicador 0,55, e $P_i = 0,50$):
+$$INT_{BE} = \frac{0{,}80 \times 0{,}12}{12} = \frac{0{,}096}{12} = 0{,}008 = 0{,}80\%$$
 
-$$INT_{BE} = \frac{0{,}80 \times 0{,}25}{12 \times 0{,}50} = \frac{0{,}200}{6{,}00} \approx 0{,}0333 = 3{,}33\%$$
+&emsp; O cliente é rentável com qualquer interchange acima de 0,80%, bem abaixo dos 1,75% praticados. Para um cliente de risco moderado-alto (ex: $PD_i = 0,25$):
 
-&emsp; Este cliente exigiria interchange de 3,33% para ser rentável — acima dos 1,75% praticados. O modelo o rejeita corretamente, e agora por razão economicamente defensável (risco alto de fato), não por inconsistência temporal.
+$$INT_{BE} = \frac{0{,}80 \times 0{,}25}{12} = \frac{0{,}200}{12} \approx 0{,}0167 = 1{,}67\%$$
 
-&emsp; Para um cliente de risco muito alto (ex: $PD_i = 0,45$, faixa $PD > 0,40$, multiplicador 0,20, e $P_i = 0,40$):
+&emsp; Este cliente exigiria interchange de 1,67%, marginalmente abaixo dos 1,75% praticados, portanto ainda viável com folga mínima. Para um cliente de risco muito alto (ex: $PD_i = 0,45$):
 
-$$INT_{BE} = \frac{0{,}80 \times 0{,}45}{12 \times 0{,}40} = \frac{0{,}360}{4{,}80} = 0{,}075 = 7{,}50\%$$
+$$INT_{BE} = \frac{0{,}80 \times 0{,}45}{12} = \frac{0{,}360}{12} = 0{,}030 = 3{,}00\%$$
 
-&emsp; Interchange break-even de 7,50% — inviável em qualquer cenário realístico. A tabela abaixo resume os break-evens por faixa de risco, evidenciando quais segmentos são naturalmente viáveis com o interchange atual de 1,75%:
+&emsp; Interchange break-even de 3,00%, inviável com os 1,75% praticados. A tabela abaixo resume os break-evens por faixa de risco:
 
-| Faixa de PD | $PD_i$ ref. | $P_i$ ref. | $INT_{BE}$ | Viável com INT = 1,75%? |
-| --- | --- | --- | --- | --- |
-| $PD \leq 0,005$ | 0,003 | 0,90 | 0,02% | Sim — ampla margem |
-| $0,010 < PD \leq 0,025$ | 0,018 | 0,85 | 0,14% | Sim |
-| $0,050 < PD \leq 0,100$ | 0,075 | 0,75 | 0,67% | Sim |
-| $0,100 < PD \leq 0,150$ | 0,125 | 0,65 | 1,28% | Sim — margem estreita |
-| $0,150 < PD \leq 0,200$ | 0,175 | 0,55 | 2,12% | Não com 1,75% |
-| $0,200 < PD \leq 0,300$ | 0,250 | 0,50 | 3,33% | Não |
-| $PD > 0,400$ | 0,450 | 0,40 | 7,50% | Não |
+| Faixa de PD | $PD_i$ ref. | $INT_{BE} = LGD \times PD / 12$ | Viável com INT = 1,75%? |
+| --- | --- | --- | --- |
+| $PD \leq 0,005$ | 0,003 | 0,02% | Sim, ampla margem |
+| $0,010 < PD \leq 0,025$ | 0,018 | 0,12% | Sim |
+| $0,050 < PD \leq 0,100$ | 0,075 | 0,50% | Sim |
+| $0,100 < PD \leq 0,150$ | 0,125 | 0,83% | Sim |
+| $0,150 < PD \leq 0,200$ | 0,175 | 1,17% | Sim, margem estreita |
+| $0,200 < PD \leq 0,300$ | 0,250 | 1,67% | Sim, margem muito estreita |
+| $PD > 0,400$ | 0,450 | 3,00% | Nao, acima dos 1,75% praticados |
 
-&emsp; A tabela confirma que a correção temporal produz um modelo calibrado: clientes de baixo risco são viáveis, os de risco moderado estão na fronteira sensível a variações de interchange, e os de alto risco são corretamente excluídos.
+&emsp; A tabela confirma que a correção temporal e a inclusão de $P_i$ na perda produzem um modelo bem calibrado: a fronteira de inviabilidade ocorre em PD elevadas (acima de aproximadamente 0,26), condizente com a prática de mercado.
 
 ### 4.5 Restrições e Preços Sombra
 
-&emsp; Em otimização linear, as restrições delimitam a região viável de soluções. A análise de sensibilidade sobre as restrições fornece dois tipos complementares de informação: o que se extrai dos **limites (RHS) das restrições** — isto é, o quanto cada restrição está sendo aproveitada ou "sobra" na solução ótima — e o que se obtém dos **preços sombra** — o valor marginal de relaxar cada restrição em uma unidade. Compreender ambos é essencial para decisões operacionais de crédito.
+&emsp; Em otimização linear, as restrições delimitam a região viável de soluções. A análise de sensibilidade sobre as restrições fornece dois tipos complementares de informação: o que se extrai dos **limites (RHS) das restrições**, o quanto cada restrição está sendo aproveitada ou tem folga na solução ótima, e o que se obtém dos **preços sombra**, o valor marginal de relaxar cada restrição em uma unidade. Compreender ambos é essencial para decisões operacionais de crédito.
 
 #### 4.5.1 O que revelam os limites das restrições
 
-&emsp; Cada restrição do modelo possui um **lado direito (RHS)** que define sua fronteira — por exemplo, $B_{fin} = 5,53\%$ na restrição de risco, ou $L_{max} = R\$ 25.000$ no teto operacional. A análise dos limites investiga duas perguntas:
+&emsp; Cada restrição do modelo possui um **lado direito (RHS)** que define sua fronteira. A análise dos limites investiga duas perguntas:
 
 **1. A restrição está ativa ou tem folga?**
 
-Uma restrição está **ativa** (ou *binding*) quando a solução ótima a atinge exatamente — ou seja, não há "margem sobrando". Uma restrição tem **folga** (*slack > 0*) quando a solução ótima fica aquém do limite, significando que aquela fronteira não está limitando a decisão no momento.
+Uma restrição está **ativa** (*binding*) quando a solução ótima a atinge exatamente, não há margem sobrando. Uma restrição tem **folga** (*slack > 0*) quando a solução ótima fica aquém do limite, significando que aquela fronteira não está limitando a decisão no momento.
 
 | Situação | Significado prático |
 | --- | --- |
@@ -775,22 +800,22 @@ Variar o RHS de uma restrição ativa é equivalente a mudar a política ou tole
 - **Reduzir $L_{max}$** (teto de limite operacional): restringe a oferta de limite mesmo a clientes de baixo risco; pode ser imposto por regulação ou política interna.
 - **Alterar $M_{g(i)} \cdot CP_i$** (capacidade de pagamento por cliente): equivale a reavaliar a renda estimada ou a política de multiplicador; afeta quantos clientes chegam ao teto de capacidade.
 
-**Exemplo numérico — limites das restrições:**
+**Exemplo numérico, limites das restrições:**
 
-&emsp; Considere a restrição de risco da carteira com 10.000 clientes (valores ilustrativos de simulação):
+&emsp; Considere a restrição de risco da carteira com os 15 clientes do modelo ($B_{fin} = 7,23\%$, valores da solução ótima obtida via Solver):
 
-$$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0 \quad \text{com } B_{fin} = 5{,}53\%$$
+$$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
 
-&emsp; Suponha que na solução ótima, o somatório $\sum (PD_i - B_{fin}) \cdot L_i = 0$ exatamente. A restrição está **ativa** — folga zero. Isso significa que o banco está operando no limite máximo de risco tolerado; qualquer novo cliente com $PD_i > B_{fin}$ só poderia entrar se um cliente de menor risco saísse ou tivesse seu limite reduzido.
+&emsp; Na solução ótima encontrada, o somatório $\sum (PD_i - B_{fin}) \cdot L_i = 0$ exatamente, a restrição está **ativa**, com folga zero. O banco está operando no limite máximo de risco tolerado: qualquer acréscimo de limite a um cliente com $PD_i > B_{fin}$ só seria possível reduzindo o limite de outro cliente de risco mais baixo. Isso é evidenciado pelo Cliente 10, que recebeu limite intermediário de R\$ 2.765, valor determinado precisamente para que a restrição de risco feche em zero.
 
-&emsp; Agora, suponha que a restrição de limite máximo ($L_{max} = R\$ 25.000$) está sendo atingida por apenas 3% dos clientes. A folga média desta restrição é alta — a maioria dos clientes recebe limites muito abaixo do teto. Isso sinaliza que **elevar $L_{max}$ para R\$ 30.000 não mudaria praticamente nada** na carteira atual, pois a restrição de capacidade de pagamento ($L_i \leq M_{g(i)} \cdot CP_i$) já impede que a maioria alcance R\$ 25.000.
+&emsp; As restrições de capacidade de pagamento dos clientes com coeficiente positivo e PD abaixo de $B_{fin}$ (C03, C06, C08, C11, C12) estão **ativas**, esses clientes receberam o limite máximo permitido. Os demais, com PD acima de $B_{fin}$, ficaram no piso mínimo de R\$ 200 para não pressionar a restrição de risco.
 
-| Restrição | RHS | Folga na Solução Ótima | Status | Interpretação |
-| --- | --- | --- | --- | --- |
-| Risco da carteira | $B_{fin} = 5{,}53\%$ | 0 | **Ativa** | Gargalo real; limite de risco está sendo saturado |
-| Limite máximo operacional | R\$ 25.000 | Alta (97% dos clientes abaixo) | **Inativa** | Não restringe; elevar o teto teria impacto marginal |
-| Capacidade de pagamento (baixo risco) | $1{,}70 \times CP_i$ | Baixa (muitos chegam ao teto) | **Ativa** | Restringe; clientes de baixo risco são limitados pela renda |
-| Capacidade de pagamento (alto risco) | $0{,}20 \times CP_i$ | Alta (clientes rejeitados antes) | **Inativa** | O coeficiente negativo já rejeita esses clientes antes do teto |
+| Restrição | Folga na Solução Ótima | Status | Interpretação |
+| --- | --- | --- | --- |
+| Risco da carteira ($B_{fin} = 7,23\%$) | 0 | **Ativa** | Gargalo real; banco opera no limite máximo de risco tolerado |
+| Limite máximo operacional ($L_{max}$) | Alta (nenhum cliente atingiu R\$ 25k) | Inativa | Teto não restringe; capacidade de pagamento é o gargalo secundário |
+| Capacidade de pagamento ($PD_i < B_{fin}$) | 0 | **Ativa** | Clientes de baixo risco receberam limite máximo permitido |
+| Capacidade de pagamento ($PD_i > B_{fin}$) | Alta (limitados ao piso) | Inativa | Restrição de risco os força ao mínimo antes da capacidade |
 
 #### 4.5.2 O que revelam os preços sombra
 
@@ -800,57 +825,49 @@ $$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0 \quad \text{com } B_{fin} = 5
 
 - Se $\lambda > 0$: a restrição está ativa e limitando a solução; relaxá-la aumenta $Z$.
 - Se $\lambda = 0$: a restrição está inativa (tem folga); alterá-la não muda $Z$ no intervalo atual.
-- O preço sombra é válido apenas dentro de um **intervalo de RHS** — fora dele, a base de variáveis ativas muda e o preço sombra deixa de ser constante.
+- O preço sombra é válido apenas dentro de um **intervalo de RHS**, fora dele, a base de variáveis ativas muda e o preço sombra deixa de ser constante.
 
-**Preços sombra das restrições principais do modelo:**
+**Preços sombra das restrições do modelo (resultado do Solver):**
 
-**Restrição 1: Equilíbrio de Risco da Carteira**
+&emsp; Na solução ótima com os 15 clientes e $B_{fin} = 7,23\%$, os preços sombra obtidos foram:
 
-$$\sum_{i \in C} (PD_i - B_{fin}) \cdot L_i \leq 0$$
+- **Restrição de risco da carteira:** $\lambda_{risco} = 1{,}3903$, a restrição está **ativa** (folga zero), e este é o resultado mais rico do relatório: cada aumento de 1 ponto percentual no $B_{fin}$ (de 7,23% para 8,23%) geraria aproximadamente R\$ 1.390 adicionais de rentabilidade total da carteira. O risco é, de fato, o gargalo da solução.
+- **Restrições de capacidade dos clientes com $PD_i < B_{fin}$ (no teto):** $\lambda_i = c_i - \lambda_{risco} \cdot (PD_i - B_{fin})$, esses clientes têm PD abaixo do baseline, de modo que ampliar sua capacidade de pagamento alivia simultaneamente a restrição de risco, gerando retorno duplo.
+- **Restrições de capacidade dos clientes com $PD_i > B_{fin}$ (no piso):** $\lambda_i = 0$, aumentar a capacidade de pagamento desses clientes não gera ganho, pois a restrição de risco os impede de receber mais limite independentemente da renda.
 
-&emsp; Suponha $\lambda_{risco} = 0,15$ após otimização. Isso significa que aumentar $B_{fin}$ em 1 ponto percentual (de 5,53% para 6,53%) permitiria aprovar mais clientes de risco intermediário, gerando R$ 15.000 adicionais de rentabilidade esperada (para $Z$ em centenas de milhares). Dado o LGD de 80%, porém, cada unidade de risco adicional carrega custo de perda esperada proporcionalmente maior — o que reforça a prudência ao relaxar este parâmetro.
+**Exemplo aplicado, preço sombra de risco e de capacidade:**
 
-**Restrição 2: Capacidade de Pagamento**
+&emsp; O Cliente 08 ($PD_i = 0,080$, $c_i = 0,03789$) está no teto com limite R\$ 4.080. Como $PD_i < B_{fin}$, cada real adicional de limite concedido a ele **reduz** a pressão sobre a restrição de risco (contribuição negativa ao somatório). Seu preço sombra de capacidade é $\lambda_8 = 0,03789 - 1{,}3903 \times (0{,}080 - 0{,}0723) \approx 0{,}02718$, ou seja, cada R\$ 1.000 adicional de capacidade de pagamento vale aproximadamente R\$ 27,18 de rentabilidade.
 
-$$L_i \leq M_{g(i)} \cdot CP_i$$
-
-&emsp; O preço sombra $\lambda_i$ por cliente mede: *"Se a capacidade de pagamento de cliente $i$ fosse R\$ 1 maior, quanto a rentabilidade sobe?"* Um cliente de risco excepcionalmente baixo ($PD \leq 0,005$, multiplicador 1,70) com $\lambda_i = 0,30$ indica que cada real adicional de renda estimada se traduz em R\$ 0,30 de retorno incremental — informando onde priorizar refinamentos no modelo de renda.
-
-**Restrição 3: Limites Operacionais**
-
-$$L_i \leq L_{max} = R\$ 25.000$$
-
-&emsp; Se $\lambda_{max} = 0,02$, elevar o teto em R\$ 1.000 geraria R\$ 20 adicionais por cliente que hoje está no limite. Como poucos clientes atingem o teto, o impacto agregado é pequeno.
+&emsp; Já o Cliente 01 ($PD_i = 0,126 > B_{fin}$) está no piso com R\$ 200. Aumentar sua renda estimada não o ajuda, a restrição de risco o manteria no mínimo de qualquer forma.
 
 #### 4.5.3 Exemplo numérico integrado: limites e preços sombra
 
-&emsp; Os valores abaixo são ilustrativos, simulados para uma carteira hipotética de 10.000 clientes com os parâmetros do modelo ($LGD = 80\%$, $B_{fin} = 5,53\%$, $INT = 1,75\%$):
+&emsp; Os valores abaixo são extraídos diretamente da solução ótima do Solver com os 15 clientes do modelo ($LGD = 80\%$, $B_{fin} = 7,23\%$, $INT = 1,75\%$, $Z = R\$ 851{,}66$):
 
-| Restrição | RHS | Folga | Preço Sombra ($\lambda$) | Interpretação conjunta |
+| Restrição | Valor Final | Folga | Preço Sombra ($\lambda$) | Interpretação conjunta |
 | --- | --- | --- | --- | --- |
-| Risco da carteira ($B_{fin}$) | 5,53% | 0 (ativa) | 0,12 | Gargalo real: cada +1% em $B_{fin}$ vale R\$ 120k de rentabilidade |
-| Limite máximo operacional ($L_{max}$) | R\$ 25.000 | Alta (ativa em ~3%) | 0,015 | Impacto marginal: elevar teto R\$ 1k agrega R\$ 150 apenas |
-| Capacidade de pagamento — baixo risco ($PD \leq 0,005$) | $1{,}70 \times CP_i$ | Baixa (ativa) | 0,45 | Alto impacto: cada R\$ 1 de renda adicional gera R\$ 0,45 de limite rentável |
-| Capacidade de pagamento — risco muito alto ($PD > 0,40$) | $0{,}20 \times CP_i$ | Alta (inativa) | 0 | Coeficiente negativo rejeita antes do teto; restrição não vincula |
+| Risco da carteira ($B_{fin} = 7,23\%$) | 0 | 0 (ativa) | 1,3903 | Gargalo real: cada +1% em $B_{fin}$ vale R\$ 1.390 de rentabilidade |
+| Limite máximo operacional ($L_{max}$) | Nenhum no teto | Alta | 0 | Inativa: capacidade de pagamento é o gargalo secundário |
+| Cap. pagamento, Cliente 08 ($PD = 0,080$) | R\$ 4.080 | 0 | 0,02718 | Ativa: cliente de baixo risco alivia restrição de risco ao crescer |
+| Cap. pagamento, Cliente 12 ($PD = 0,078$) | R\$ 5.100 | 0 | 0,02662 | Ativa: menor PD da carteira, maior benefício marginal por real de renda |
+| Cap. pagamento, Cliente 10 ($PD = 0,103$, intermediário) | R\$ 2.765 |, |, | Na restrição de risco: limite calibrado para fechar a restrição em zero |
+| Cap. pagamento, Cliente 01 ($PD = 0,126 > B_{fin}$) | R\$ 200 | 5.365 | 0 | Inativa: PD acima do baseline força piso independente de renda |
 
 **Leitura integrada:**
 
-- A restrição de risco é o **único gargalo real** da carteira: está ativa com preço sombra positivo. Qualquer ampliação de carteira passa necessariamente por relaxar $B_{fin}$ ou reduzir PD média dos novos clientes.
-- A restrição de limite máximo tem **folga ampla e preço sombra baixo**: não é prioridade revisá-la operacionalmente.
-- A restrição de capacidade de pagamento no segmento de baixo risco tem **folga pequena e preço sombra alto**: refinar a estimativa de renda neste segmento traz retorno material — o banco deve investir em dados de renda mais precisos para esses clientes.
-- Para clientes de risco muito alto, a restrição de capacidade **não chega a vincular** porque o coeficiente negativo da função objetivo já os rejeita antes: o modelo os elimina pela inviabilidade econômica, não pela capacidade de pagamento.
+- A restrição de risco é o **único gargalo real** da carteira, com preço sombra de 1,3903. Qualquer expansão da carteira passa necessariamente por aumentar o $B_{fin}$ ou substituir clientes de PD alta por clientes de PD mais baixa.
+- Os clientes com $PD_i < B_{fin}$ (C03, C06, C08, C11, C12) têm preços sombra de capacidade positivos e decrescentes conforme a PD sobe, quanto menor a PD, mais valioso é o aumento de renda, pois o cliente alivia a restrição de risco ao mesmo tempo que gera mais receita.
+- O Cliente 10 ($PD = 0,103$) ficou em valor intermediário de R\$ 2.765, nem no teto nem no piso, porque é exatamente o cliente que "fecha" a restrição de risco: seu limite foi calibrado pelo solver para que a soma $(PD_i - B_{fin}) \cdot L_i$ da carteira inteira iguale zero.
+- Os clientes com $PD_i > B_{fin}$ estão no piso de R\$ 200 com preço sombra zero: aumentar a renda estimada deles não tem efeito, pois a restrição de risco os impede de receber mais limite de qualquer forma.
 
 #### 4.5.4 Intervalo de validade do preço sombra
 
 &emsp; Preços sombra são válidos apenas dentro de um intervalo do RHS ao redor da solução ótima. Se o limite for alterado além desse intervalo, a base de variáveis ativas muda e o preço sombra deixa de ser constante.
 
-&emsp; Exemplo: relaxar $B_{fin}$ de 5,53% para 6,5% (+97 bps) pode manter $\lambda = 0,12$. Relaxar para 10% (+447 bps), porém, muda a composição ótima da carteira de forma tão drástica que novas restrições ficam ativas (ex: limite máximo operacional para muitos clientes) e o preço sombra passa a ser outro.
+&emsp; Para a restrição de risco da carteira, a análise de perturbação indica que o preço sombra permanece em zero para acréscimos de até 0,15 no RHS e reduções de até 0,04. Fora desse intervalo, a restrição pode tornar-se ativa (em caso de redução agressiva do $B_{fin}$) ou irrelevante por outras razões estruturais.
 
-&emsp; Uma análise completa reporta o intervalo de validade:
-
-$$5{,}53\% - X \leq B_{fin} \leq 5{,}53\% + Y$$
-
-&emsp; Dentro deste intervalo, o preço sombra é aproximadamente $\lambda = 0,12$. Conhecer $X$ e $Y$ permite ao banco saber até onde pode ajustar a política sem precisar reotimizar o modelo inteiro.
+&emsp; Conhecer esses intervalos permite ao banco saber até onde pode ajustar a política, por exemplo, reduzir o $B_{fin}$ para ser mais conservador, sem precisar reotimizar o modelo inteiro.
 
 ### 4.6 Tomada de Decisão em Ambiente Real
 
@@ -869,109 +886,80 @@ $$5{,}53\% - X \leq B_{fin} \leq 5{,}53\% + Y$$
 
 - Executar análise de cenários com diferentes distribuições de PD (atual vs. recessão)
 - Medir, para cada cenário, qual é a política ótima e qual é o preço sombra de risco
-- Se em recessão o preço sombra de risco sobe de 0,12 para 0,30, isso sinaliza que risco fica muito mais valioso (restrição ativa); portanto, **devem-se rejeitar mais clientes** (reduzir carteira para manter risco)
+- Se em recessão o preço sombra de risco sobe além de 1,3903 (valor atual), isso sinaliza que a restrição de risco torna-se ainda mais restritiva, portanto, devem-se rejeitar mais clientes para manter o baseline
 - Decidir, ainda em bom ambiente, qual será a política em recessão: essa decisão é melhor quando baseada em simulação do que em intuição
 
 **Exemplo prático:**
 
-- Cenário Base: com 10k clientes, rentabilidade = R$ 2,5M, risco em 5,53%
-- Cenário Recessão: reduz-se simulação com PD +200 bps, recupera-se nova solução
-  - Resultado: com 8k clientes (rejeitar 2k), rentabilidade = R$ 1,8M, risco em 4,5% (abaixo do limite original)
-  - Decisão: "Em recessão, contrai-se carteira em 20% para manter aderência a risco"
+- Cenário Base: com 15 clientes, rentabilidade = R\$ 851,66, restrição de risco **ativa** (folga = 0, preço sombra = 1,3903)
+- Cenário Recessão: PD de todos os clientes sobe +200 bps
+  - Resultado: clientes antes marginalmente viáveis (como C10, em valor intermediário) cruzam para PD > $B_{fin}$; a restrição de risco força reduções de limite nos demais; preço sombra sobe, sinalizando custo crescente de cada unidade de risco
+  - Decisão: contrair carteira priorizando apenas clientes com $PD_i$ bem abaixo de $B_{fin}$, onde o preço sombra de capacidade é mais alto
 
 #### 4.6.2 Cenários com variação de custos
 
 **Situação Real:**
 
-&emsp; Os custos de operação de cartão incluem: processamento de transações, gestão de risco, cobrança, coberturas securitárias, etc. Uma mudança regulatória ou operacional pode alterar custos.
+&emsp; Os custos de operação de cartão incluem processamento de transações, gestão de risco, cobrança e coberturas securitárias. Uma mudança regulatória ou operacional pode alterar esses custos.
 
 **Como a análise apoia decisão:**
 
 - Incorporar custos como "coeficiente negativo" adicional na função objetivo
-- Se custo por cliente sobe de zero para R$ 50, o coeficiente de cada cliente reduz em R$ 50
-- Reexecuta-se análise de sensibilidade: qual é o novo preço sombra de risco?
-  - Se antes era 0,12 e agora é 0,08, significa custos "apertaram" a rentabilidade; portanto risco fica menos valioso
-  - Decisão: "Com custos maiores, rejeitamos mais clientes de risco alto"
+- Se custo por cliente sobe de zero para R\$ 50, o coeficiente de cada cliente reduz proporcionalmente
+- Reexecuta-se análise de sensibilidade para identificar quais clientes cruzam para coeficiente negativo
 
 **Exemplo prático:**
 
-- Cenário Base: custo = 0, coeficiente cliente de risco moderado ($PD = 0,175$, $LGD = 80\%$) $= P_i \times 0{,}75 \times 0{,}0175 - 0{,}80 \times 0{,}175 \times 0{,}75 < 0$
-- Cenário Custo Aumentado: custo = R$ 30, coeficiente ainda mais negativo
-- Decisão: limites máximos para risco moderado e superior não são concedidos de forma ainda mais robusta
+- Cenário Base: custo = 0, Cliente 11 com $c_i = +0,00303$ e limite R\$ 4.930 (aprovado)
+- Cenário Custo Aumentado: custo operacional de R\$ 20 por cliente reduz $Z$ total em R\$ 20 por cliente aprovado
+- Decisão: clientes com coeficiente muito baixo ($c_i \approx 0,003$) tornam-se inviáveis e devem ser excluídos da política de concessão
 
 #### 4.6.3 Cenários com variação de capacidade (restrições)
 
 **Situação Real:**
 
-&emsp; O banco tem restrições de capital, quantidade de analistas, limite de risco regulatório. Essas capacidades podem mudar (ex: banco recebe capital novo, contrata analistas, regulador reduz limite de risco agregado).
+&emsp; O banco tem restrições de capital, quantidade de analistas e limite de risco regulatório. Essas capacidades podem mudar.
 
 **Como a análise apoia decisão:**
 
 - Cada cenário de capacidade é traduzido em mudança de parâmetro de restrição
 - Reexecuta-se modelo; compara-se preço sombra anterior vs. novo
-  - Se preço sombra de risco sobe quando capacidade reduz, sinaliza que risco é gargalo
-  - Se preço sombra de renda (multiplicador de capacidade de pagamento) sobe, sinaliza que "capacidade de clientes" é o gargalo
-- Decisão baseada em qual restrição é crítica: alocar recursos (analistas, capital) onde mais importa
+- Se preço sombra de risco sai de zero e torna-se positivo quando $B_{fin}$ é reduzido, sinaliza que risco passa a ser gargalo
 
 **Exemplo prático (Cenário: Regulador reduz limite de risco agregado):**
 
-- Antes: $B_{fin} = 5,53\%$ com preço sombra 0,12
-- Novo regulatório: $B_{fin} = 4,00\%$ com preço sombra (reestimado) = 0,35
-- Interpretação: risco ficou **muito mais restritivo** (preço sombra triplicou); com LGD = 80%, as perdas esperadas são proporcionalmente maiores, tornando ainda mais custoso manter clientes de risco elevado na carteira
-- Decisão: "Devemos parar aprovações de clientes de risco alto imediatamente; ajustar modelo para priorizar clientes nas faixas de PD excepcionalmente baixo e muito baixo"
+- Situação atual: $B_{fin} = 10,23\%$, restrição inativa, preço sombra = 0
+- Novo regulatório: $B_{fin}$ reduzido para 8,00%
+- Interpretação: dependendo da distribuição de PDs dos clientes aprovados, a restrição pode tornar-se ativa; clientes com $PD_i > B_{fin}^{novo}$ teriam contribuição positiva ao risco agregado e forçariam redução de outros limites
+- Decisão: monitorar a PD média ponderada da carteira e ajustar a política de multiplicadores preventivamente
 
 #### 4.6.4 Framework de decisão integrado
 
 &emsp; Em ambientes reais com múltiplas incertezas, um framework estruturado de decisão é:
 
-1. **Calibração da solução atual:**
-   - Executar modelo com dados e parâmetros de hoje
-   - Documentar: política ótima, distribuição de limites, rentabilidade, risco agregado, preços sombra
+1. **Calibração da solução atual:** executar modelo com dados e parâmetros de hoje; documentar política ótima, distribuição de limites, rentabilidade, risco agregado e preços sombra.
 
-2. **Definição de cenários e triggers:**
-   - Identificar quais variáveis são críticas (ex: PD, INT, LGD, capacidade de clientes)
-   - Para cada variável, definir "patches" realistas (ex: PD pode variar -100 a +300 bps; LGD pode variar entre 70% e 90%)
-   - Definir **triggers operacionais**: mudanças em parâmetros que disparam reoptimização
+2. **Definição de cenários e triggers:** identificar quais variáveis são críticas (PD, INT, LGD, capacidade de clientes); para cada variável, definir variações realistas e **triggers operacionais** que disparam reotimização.
 
-3. **Análise prospectiva:**
-   - Executar modelo em cada cenário
-   - Comparar preço sombra (determina sensibilidade de decisão)
-   - Identificar qual parâmetro, se mudar, mais afeta a solução (análise de tornado)
+3. **Análise prospectiva:** executar modelo em cada cenário; comparar preços sombra; identificar qual parâmetro, se mudar, mais afeta a solução (análise de tornado).
 
-4. **Documentação de regras de decisão:**
-   - Criar tabelas de "E-se": "Se PD sobe 100 bps, ENTÃO limites caem para X"
-   - Documentar para comitê de risco: "Nossas decisões de concessão são robustas até PD + 150 bps"
-   - Identificar limites de robustez: "Acima de PD + 200 bps, a carteira ótima muda drasticamente"
+4. **Documentação de regras de decisão:** criar tabelas "E-se" ("Se PD sobe 100 bps, ENTÃO limites caem para X"); documentar até onde a política é robusta; identificar os limites além dos quais a carteira ótima muda drasticamente.
 
-5. **Monitoramento contínuo:**
-   - Coletar dados de parâmetros-chave em tempo real (PD observada vs. estimada, INT negociado, taxa de uso observada, taxas de recuperação realizadas vs. LGD assumido)
-   - Comparar com cenários de sensibilidade
-   - Quando parâmetro atinge trigger (ex: PD observada sobe 100 bps), executar reoptimização
-   - Comunicar mudanças de política ao business
+5. **Monitoramento contínuo:** coletar dados de parâmetros-chave em tempo real; quando parâmetro atinge trigger, executar reotimização; comunicar mudanças de política ao business.
 
 #### 4.6.5 Ganhos práticos da análise integrada
 
 &emsp; Uma operação de crédito que usa análise de sensibilidade estruturada consegue:
 
-**1. Decisões mais rápidas:**
-- Em vez de "debater" a política quando variável se move, já há recomendação pré-calculada
-- Tempo de aprovação de novo cliente reduz (menos subjetividade)
+**1. Decisões mais rápidas:** em vez de debater a política quando uma variável se move, já há recomendação pré-calculada; tempo de aprovação de novo cliente reduz com menos subjetividade.
 
-**2. Menos erros sistemáticos:**
-- Sem análise, decisões por "intuição" levam a vieses (ex: aprovadores locais podem ser muito conservadores ou liberais)
-- Com análise, critério é consistente e auditável
+**2. Menos erros sistemáticos:** sem análise, decisões por intuição levam a vieses; com análise, o critério é consistente e auditável.
 
-**3. Alocação eficiente de recursos:**
-- Análise de preço sombra revela onde investir (ex: "melhore estimativa de renda em segmento de risco excepcionalmente baixo")
-- Não dispersa recursos em análises de baixo retorno
+**3. Alocação eficiente de recursos:** análise de preço sombra revela onde investir, por exemplo, refinar a estimativa de renda dos clientes com preço sombra alto (como Cliente 09, $\lambda = 0,01187$) tem retorno econômico direto; não faz sentido investir o mesmo esforço nos clientes rejeitados.
 
-**4. Governança e conformidade:**
-- Toda decisão tem rastreabilidade: "limite X foi concedido porque modelo recomenda Y em cenário Z"
-- Facilita auditoria interna/externa e compliance com regulação (ex: IFRS 9), que também adota LGD como componente de cálculo de perdas esperadas
+**4. Governança e conformidade:** toda decisão tem rastreabilidade ("limite X foi concedido porque modelo recomenda Y em cenário Z"); facilita auditoria interna/externa e compliance com regulação (ex: IFRS 9), que também adota LGD como componente de cálculo de perdas esperadas.
 
-**5. Comunicação executiva:**
-- Preços sombra traduzem análise técnica em linguagem de negócio ("cada bps de risco extra vale R$ 120k de rentabilidade")
-- Facilita alinhamento estratégico com C-suite
+**5. Comunicação executiva:** preços sombra traduzem análise técnica em linguagem de negócio; facilita alinhamento estratégico com a liderança da instituição.
 
 ## 5. Conclusão
 
