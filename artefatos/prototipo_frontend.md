@@ -87,6 +87,8 @@ Para refletir a natureza dinâmica do uso, a tela foi prototipada em **dois esta
 
 #### 4.2.2 Estado antes da execução do algoritmo
 
+![Tela 1 - Solicitantes](/assets/tela_home.png)
+
 Neste estado, o analista acabou de acessar a tela e o algoritmo de otimização ainda não foi executado para o conjunto atual de solicitações. A tela comunica claramente esse contexto por meio de quatro decisões de design:
 
 - **Etiqueta superior "ANTES DO ALGORITMO"** em cinza, posicionada acima do título, sinalizando inequivocamente em qual estado da jornada o usuário se encontra (atende à Heurística 1 de Nielsen — Visibilidade do status do sistema).
@@ -97,6 +99,8 @@ Neste estado, o analista acabou de acessar a tela e o algoritmo de otimização 
 Os campos de filtro, ordenação e os demais dados de cada solicitante (nome, CPF mascarado, propósito do crédito, valor solicitado e score) já estão disponíveis nesse estado, pois são informações que existem independentemente da execução do algoritmo. A ordenação padrão neste estado é por **Score (maior)**, refletindo o critério mais útil ao analista antes de ter uma sugestão de limite.
 
 #### 4.2.3 Estado depois da execução do algoritmo
+
+![Tela 1.1 - Solicitantes](/assets/home_algoritmo.png)
 
 Após o analista clicar em "Rodar Algoritmo" e a simulação ser processada, a mesma tela é re-renderizada apresentando os resultados. As mudanças entre os dois estados foram cuidadosamente planejadas para que o analista perceba imediatamente que algo mudou:
 
