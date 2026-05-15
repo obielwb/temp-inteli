@@ -118,7 +118,7 @@ A consistência da estrutura geral (sidebar, header, filtros, cards) é mantida 
 
 #### 4.2.4 Modal "Ver detalhes" — estado antes da execução do algoritmo
 
-![Tela 1.1 - Solicitantes](/assets/modal_ver_detalhes_1.png)
+![Tela 1.2 - modal ver detalhes 1](/assets/modal_ver_detalhes_1.png)
 
 Ao clicar em **"Ver detalhes"** em qualquer card de solicitação, abre-se um modal centralizado sobre a tela, com overlay escuro azul-marinho atrás. O modal apresenta uma visão consultiva e organizada de todas as informações disponíveis sobre o solicitante naquele momento da jornada — antes da execução do algoritmo de otimização. A escolha por um modal informativo (sem ações decisórias no rodapé) é deliberada: decisões sensíveis como aprovação ou reprovação de crédito não devem ser tomadas dentro de um popup, mas sim em um fluxo dedicado, o que reduz o risco de cliques acidentais e reforça a separação entre "consultar" e "agir".
 
@@ -133,7 +133,7 @@ O modal apresenta as seguintes seções, organizadas verticalmente e separadas p
 
 #### 4.2.5 Modal "Ver detalhes" — estado depois da execução do algoritmo
 
-![Tela 1.1 - Solicitantes](/assets/modal_ver_detalhes_2.png)
+![Tela 1.3 - modal ver detallhes 2](/assets/modal_ver_detalhes_2.png)
 
 No estado pós-algoritmo, o mesmo modal é exibido com a mesma estrutura visual e os mesmos dados estáticos do solicitante (cabeçalho, dados pessoais, análise de crédito e solicitação atual). A diferença está concentrada na **seção da decisão do algoritmo**, que agora aparece preenchida com a recomendação completa e suas justificativas.
 
@@ -143,9 +143,34 @@ A seção "Decisão do algoritmo" é apresentada como um card verde de destaque,
 - **Badge semântico** — Pílula colorida no canto superior direito do card, classificando rapidamente a decisão. Os possíveis estados são: Integral, Acima do solicitado, X% do pedido (parcial) e Negado, cada um com cor e ícone próprios.
 - **Principais fatores na decisão** — Lista de três itens que aponta as variáveis com maior peso na recomendação (no exemplo: Score elevado, Histórico de relacionamento e Baixo comprometimento de renda), cada uma com o peso classificado como alto ou médio. Essa lista atende diretamente à necessidade do analista de **justificar tecnicamente** a política de crédito, conforme expresso na User Story US03.
 
-O rodapé permanece simples, com apenas o botão **"Fechar"** alinhado à direita, mantendo a coerência com o estado anterior. Eventuais ações de aprovação, ajuste manual ou reprovação ficam reservadas a um fluxo dedicado fora deste modal, garantindo que decisões de impacto exijam intencionalidade do analista e não sejam tomadas em meio à consulta.
+O rodapé permanece simples, com apenas o botão **"Fechar"** alinhado à direita, mantendo a coerência com o estado anterior. Eventuais ações de aprovação, ajuste manual ou reprovação ficam reservadas a um fluxo dedicado fora deste modal, garantindo que decisões de impacto exijam intencionalidade do analista e não sejam tomadas em meio à consulta. 
 
-#### 4.2.6 Elementos principais da tela
+#### 4.2.6 Modal de carregamento — execução do algoritmo
+
+![Tela 1.4 - Carregamento Algoritmo](/assets/modal_carregamento_algoritmo.png)
+
+Entre o clique no botão "Rodar Algoritmo" e a re-renderização da tela com os resultados, um modal de carregamento centralizado é exibido sobre a interface, bloqueando temporariamente a interação com a tela de fundo por meio do mesmo overlay escuro já utilizado nos modais de "Ver detalhes". Essa tela intermediária foi pensada para resolver um problema clássico de UX em ações que envolvem processamento: a ausência de feedback durante a espera. Em vez de exibir apenas um spinner indefinido, o modal de carregamento comunica de forma transparente o que o algoritmo está fazendo a cada momento, reduzindo a ansiedade do analista e reforçando a confiabilidade do sistema.
+
+O modal é composto pelos seguintes elementos, dispostos verticalmente e centralizados:
+
+- **Animação visual** — Três círculos concêntricos em laranja-Pan, com opacidades crescentes (8%, 16% e sólido), e um ícone de "sparkle" branco no centro. A animação remete a um pulso de processamento e funciona como ponto focal da tela, comunicando atividade mesmo antes do usuário ler qualquer texto.
+- **Título** — "Otimizando limites de crédito", em fonte bold de 22px, indicando com clareza qual operação está em curso. A escolha por uma frase descritiva (e não um genérico "Carregando...") reforça a percepção de que o sistema está executando uma tarefa específica e inteligente.
+- **Subtítulo dinâmico** — Texto contextual indicando a quantidade de solicitações que estão sendo analisadas no momento (por exemplo, "Analisando 248 solicitações com base nos parâmetros configurados"). Esse número é o mesmo exibido na faixa de KPIs da tela anterior, mantendo continuidade contextual.
+- **Barra de progresso com porcentagem** — Apresenta o avanço quantificado da execução. O track cinza com fill laranja-Pan e a porcentagem em destaque (no exemplo, 62%) comunicam ao analista que a operação tem fim previsível, o que é fundamental para reduzir a sensação de espera indefinida.
+- **Lista de etapas do processamento** — Cinco passos do algoritmo são apresentados sequencialmente, cada um com seu estado visual distinto:
+  - **Carregando dados das solicitações** — Concluído (marcador verde com check, label "Concluído").
+  - **Aplicando parâmetros configurados** — Concluído.
+  - **Calculando matriz de otimização** — Em andamento (marcador laranja com ponto interno, label "Em andamento..." em negrito).
+  - **Gerando recomendações de limite** — Pendente (marcador apenas com borda cinza, sem label de status).
+  - **Validando restrições de negócio** — Pendente.
+
+  A representação das etapas atende a duas funções: deixar visível o que ainda falta para a conclusão e demonstrar que o algoritmo segue um processo estruturado, o que reforça a explicabilidade da solução — necessidade central da User Story do analista de crédito.
+- **Mensagem contextual** — Pequena caixa em fundo cinza claro, com ícone de informação e o texto "Não é necessário fechar a tela. Você será notificado ao final." A mensagem reduz a ansiedade ao deixar explícito que o analista não precisa permanecer interagindo com o modal.
+- **Botão "Cancelar"** — Posicionado no rodapé, em estilo discreto (fundo branco, borda fina, texto em cinza). A presença do botão garante controle e liberdade ao usuário (Heurística 3 de Nielsen), permitindo que o analista interrompa o processamento caso perceba algum erro ou queira ajustar parâmetros antes de continuar.
+
+O modal atende, em um único componente, a três das dez Heurísticas de Nielsen: **visibilidade do status do sistema** (etapas e porcentagem), **controle e liberdade do usuário** (botão cancelar) e **ajuda e documentação** (mensagem contextual). Além disso, comunica visualmente que o produto não é uma caixa-preta — o analista enxerga as etapas que o algoritmo de otimização linear executa, o que reforça a confiança no resultado final.
+
+#### 4.2.7 Elementos principais da tela
 
 Os elementos visuais e funcionais que compõem a tela, em ambos os estados, são:
 
@@ -156,6 +181,7 @@ Os elementos visuais e funcionais que compõem a tela, em ambos os estados, são
 - **Card de filtros** — Permite ao analista refinar a lista por busca textual (nome ou CPF), faixa de score, faixa de valor e período. O botão "Aplicar", em azul-marinho, é secundário em relação ao CTA principal da tela.
 - **Header da lista** — Linha com a contagem total de solicitações encontradas à esquerda e o controle de ordenação à direita.
 - **Cards de solicitação** — Cada linha da lista é um card horizontal com: avatar com iniciais, nome do solicitante, CPF mascarado, propósito do crédito (capital de giro, consignado INSS, etc.), valor solicitado, score numérico com label qualitativo (Excelente, Bom, Regular), coluna de limite sugerido (variável conforme o estado) e botão "Ver detalhes" com seta indicando navegação.
+- **Camada de modais sobrepostos** — Acima da tela principal podem ser invocadas três sobreposições distintas, cada uma descrita em detalhes nas seções anteriores: o **modal "Ver detalhes" no estado pré-algoritmo** (seção 4.2.4), o **modal "Ver detalhes" no estado pós-algoritmo** (seção 4.2.5) e o **modal de carregamento** exibido durante a execução do algoritmo (seção 4.2.6). Todos compartilham o mesmo padrão visual — overlay azul-marinho semitransparente, modal centralizado com cantos arredondados e sombra suave —, garantindo consistência de design e reforçando para o analista que se trata sempre de uma camada temporária sobre o conteúdo principal.
 
 ### 4.3 Tela 2 — Dashboard de Indicadores
 
