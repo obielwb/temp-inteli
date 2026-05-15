@@ -30,7 +30,7 @@
 
 &emsp; Ao fazer um pedido de solicitação de crédito, o cliente passa por uma análise de crédito para determinar se ele é elegível ao produto e qual será o limite pré-aprovado ideal. Dados como sua capacidade de pagamento, renda, utilização de outros produtos do banco e se deixou de pagar alguma parcela são considerados para a decisão final sobre o limite a ser ofertado para ele. Esses dados podem ser intrabanco, quando dizem respeito ao relacionamento do cliente com uma instituição financeira específica, ou externos, quando estão públicos e acessíveis em bureaus de crédito, por exemplo.
 
-&emsp; Atualmente, a definição de scores, entendimento do risco de cada cliente e a definição de seu limite ofertado são tarefas estruturadas como problemas não lineares, o que aumenta a complexidade e diminui a velocidade de resposta das soluções já existentes. O principal objetivo do modelo matemático a ser apresentado é tratar das variáveis já citadas em um problema linear, dando respostas próximas à otimalidade de forma mais rápida e afim de auxiliar na tomada de decisão do banco.
+&emsp; A definição de limites envolve relações complexas entre risco, retorno, capacidade de pagamento e regras de negócio. Neste projeto, propõe-se uma formulação linear simplificada e interpretável, adequada ao escopo acadêmico da disciplina, com o objetivo de apoiar análises de cenários e decisões de política de crédito.
 
 ### 1.2 Dados disponíveis
 
@@ -246,11 +246,15 @@ onde:
 
 #### 2.6.1 Restrição operacional de limite
 
-&emsp; O limite concedido deve respeitar tanto o teto máximo de R$ 25.000 quanto o mínimo operacional de R$ 200. Caso o modelo sugira um valor abaixo do mínimo, este deve ser igualado a zero (não concessão):
+Durante a otimização, o limite concedido é tratado como uma variável contínua limitada superiormente:
 
-$$L_i \in \{0\} \cup [L_{min}, L_{max}]$$
+$$
+0 \leq L_i \leq L_{max}
+$$
 
-Essa restrição garante que não sejam emitidos cartões com limites irrisórios, mantendo a viabilidade operacional e comercial do produto.
+O limite mínimo operacional de R$ 200 não é imposto diretamente como restrição ativa do modelo linear, pois a regra $L_i \in \{0\} \cup [L_{min}, L_{max}]$ tornaria o conjunto viável não convexo e exigiria uma formulação inteira mista com variável binária auxiliar.
+
+Assim, para preservar a formulação linear contínua, valores positivos inferiores a $L_{min}$ são tratados em etapa posterior de pós-processamento. Nessa etapa, se o limite sugerido for inferior a R$ 200, a recomendação é convertida para não concessão ou ajustada conforme regra operacional definida pelo negócio.
 
 #### 2.6.2 Restrição de capacidade de pagamento
 
@@ -260,11 +264,15 @@ onde $M_{g(i)}$ é o multiplicador da faixa de risco do cliente $i$.
 
 #### 2.6.3 Restrição de monotonicidade de risco
 
-Se um cliente possui PD maior, não pode receber alavancagem maior do que um cliente menos arriscado:
+A monotonicidade de risco não é tratada como uma restrição ativa do modelo de otimização, mas como uma regra de construção da tabela de multiplicadores. Dessa forma, os valores de $M_{g(i)}$ são definidos previamente de modo que faixas de maior PD nunca recebam multiplicadores superiores aos de faixas de menor PD.
 
-$$PD_a > PD_b \Rightarrow M_{g(a)} \leq M_{g(b)}$$
+Formalmente, a tabela é construída para respeitar:
 
-Essa regra formaliza a política de crédito por risco.
+$$
+PD_a > PD_b \Rightarrow M_{g(a)} \leq M_{g(b)}
+$$
+
+Como os multiplicadores são parâmetros pré-calculados antes da otimização, essa regra não adiciona complexidade ao modelo e preserva a linearidade da formulação.
 
 #### 2.6.4 Restrição de inadimplência financeira linearizada
 
@@ -282,7 +290,7 @@ onde:
 
 ### 2.7 Definição dos Multiplicadores de Alavancagem
 
-Como o banco não disponibilizou diretamente uma política ótima de concessão de limites por cliente, foi necessário propor uma estrutura paramétrica para controlar a relação entre risco e alavancagem financeira.
+A tabela adotada pela equipe utiliza faixas mais granulares de PD, especialmente nas regiões de menor risco, priorizando interpretabilidade, prudência na alavancagem e aderência à regra de que clientes mais arriscados não devem receber maior multiplicador que clientes menos arriscados.
 
 A lógica central é:
 
@@ -342,7 +350,7 @@ Sujeito a:
 
 ## 3. Limitações da modelagem e análise dos efeitos de variações em parâmetros
 
-&emsp; O modelo apresenta limitações relevantes. A primeira diz respeito ao uso do score_propensao_contrato como proxy de utilização do limite: contratação e uso efetivo são comportamentos distintos, e essa aproximação introduz erro sistemático na estimativa de receita, podendo superestimar o retorno de clientes com alta propensão mas baixo engajamento real - levando o banco a ofertar limites maiores do que o comportamento histórico justificaria. A segunda limitação é a estaticidade dos parâmetros: PD, taxa de uso e interchange são tratados como fixos, ignorando que choques econômicos ou mudanças comportamentais podem alterar simultaneamente risco e receita esperada, tornando a política ótima calibrada em dados históricos inadequada para cenários futuros e potencialmente gerando decisões de concessão sistematicamente equivocadas.
+&emsp; O modelo apresenta limitações relevantes. A primeira limitação diz respeito ao uso do `score_propensao_contrato` como proxy da probabilidade de contratação. Embora esse score seja útil para priorização comercial, contratação e intensidade de uso são comportamentos distintos. Assim, mesmo clientes com alta propensão a contratar podem apresentar baixo uso efetivo do limite, o que afeta diretamente a estimativa de receita de interchange.. A segunda limitação é a estaticidade dos parâmetros: PD, taxa de uso e interchange são tratados como fixos, ignorando que choques econômicos ou mudanças comportamentais podem alterar simultaneamente risco e receita esperada, tornando a política ótima calibrada em dados históricos inadequada para cenários futuros e potencialmente gerando decisões de concessão sistematicamente equivocadas.
 
 &emsp; Em relação aos efeitos de mudanças nos parâmetros, variações na taxa de uso ($U_{i}$) afetam simultaneamente receita e perda esperada, criando efeitos assimétricos por perfil de risco. Para clientes de baixo risco, um aumento em $U_{i}$ eleva a receita de interchange proporcionalmente mais do que a perda esperada, incentivando limites maiores. Para clientes de alto risco, o mesmo aumento amplifica a EAD e pressiona a restrição de inadimplência financeira - podendo forçar redução de limites mesmo antes de atingir o teto operacional. Do ponto de vista da tomada de decisão, isso significa que uma calibração incorreta de $U_{i}$ pode levar o banco a aprovar uma carteira aparentemente rentável que, na prática, concentra risco acima do tolerado - recomendando-se análise de cenários com diferentes faixas de $U_{i}$ antes de implementar a política comercialmente.
 
