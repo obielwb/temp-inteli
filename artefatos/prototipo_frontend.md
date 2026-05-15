@@ -41,11 +41,14 @@ Fora do escopo desta entrega estão a implementação de autenticação/autoriza
 
 ### 2.1 Visão geral
 
-<!-- Texto curto sobre o papel dos wireframes nesta fase: estruturar a arquitetura de informação e os principais elementos de cada tela antes de aplicar a identidade visual. -->
+Os wireframes apresentados nesta seção têm por objetivo estruturar a arquitetura de informação e a hierarquia visual das telas antes da aplicação da identidade visual do Banco Pan. Nessa etapa priorizamos a disposição dos componentes, fluxos principais e estados críticos (antes/depois do algoritmo), garantindo que a navegação e as ações primárias estejam bem definidas antes de avançar para o protótipo de alta fidelidade.
 
 ### 2.2 Wireframe — Tela de Lista de Solicitações
 
-![Wireframe 1 - Solicitantes](/assets/wireframe_home.png)
+<figure style="text-align: center;">
+   <img src="../assets/wireframe_home.png" alt="Wireframe 1 - Solicitantes" style="max-width: 100%;">
+   <figcaption>Wireframe 1 - Solicitantes</figcaption>
+</figure>
 
 O wireframe da Tela de Lista de Solicitações foi construído em baixa fidelidade com o objetivo de validar a arquitetura de informação e a hierarquia visual antes da aplicação da identidade visual do Banco Pan. Nessa etapa, optou-se por representações genéricas — retângulos com X no lugar de imagens e traços no lugar de textos dinâmicos — de modo a manter o foco da discussão na estrutura da tela e no fluxo do analista, e não em decisões estéticas.
 
@@ -58,10 +61,13 @@ Os elementos estruturais previstos no wireframe foram:
 - **Card de filtros** contendo campos para busca por nome/CPF, status, faixa de valor e data de envio, além de um botão "Aplicar".
 - **Lista de cards de solicitação**, cada um composto por avatar circular (placeholder com X), traços representando o nome e dados do solicitante, valor solicitado, status (ainda como elemento genérico nesta fase), score e botão "Ver detalhes".
 
-A estrutura desse wireframe serviu de base direta para o protótipo de alta fidelidade descrito na seção 4.2.
+A estrutura desse wireframe serviu de base direta para o protótipo de alta fidelidade descrito na seção 3.2.
 
 ### 2.3 Wireframe — Tela de Dashboard de Indicadores
-![Configurações - pré análise](/assets/prototipo/Wireframe%20-%20Estatisticas.svg)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Wireframe%20-%20Estatisticas.svg" alt="Configurações - pré análise" style="max-width: 100%;">
+   <figcaption>Wireframe 2 -Indicadores</figcaption>
+</figure>
 
 Descrição geral: o Dashboard de Indicadores consolida métricas e visualizações destinadas a apoiar a comparação entre o cenário atual e cenários simulados. Seu propósito é oferecer uma visão de alto nível (panorama) para que o analista identifique rapidamente impactos relevantes antes de aprovar ou propor ajustes de política.
 
@@ -90,15 +96,22 @@ Critérios de aceite mínimos:
 
 ### 2.4 Wireframe — Tela de Parâmetros do Algoritmo
 
-![Tela 1.x - Parâmetros (wireframe)](/assets/prototipo/Desktop%20-%202%20(1).svg)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Desktop%20-%202%20(1).svg" alt="Tela 1.x - Parâmetros (wireframe)" style="max-width: 100%;">
+   <figcaption>Wireframe 3 - Pré análiae</figcaption>
+</figure>
 
-![Tela 1.x - Parâmetros (wireframe)](/assets/prototipo/Desktop%20-%203%20(1).svg)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Desktop%20-%203%20(1).svg" alt="Tela 1.x - Parâmetros (wireframe)" style="max-width: 100%;">
+   <figcaption>Wireframe 4 - Definição de limites</figcaption>
+</figure>
 
-![Tela 1.x - Parâmetros (wireframe)](/assets/prototipo/Desktop%20-%204%20(1).svg)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Desktop%20-%204%20(1).svg" alt="Tela 1.x - Parâmetros (wireframe)" style="max-width: 100%;">
+   <figcaption>Wireframe 5 - Pós processamento</figcaption>
+</figure>
 
 Descrição geral: a Tela de Parâmetros é a interface de governança onde o analista configura cenários. O objetivo é expor de forma segura apenas os parâmetros autorizados, apresentar faixas técnicas e fornecer feedback imediato (pré‑impacto) antes da execução da simulação.
-
-
 
 Estrutura e elementos principais:
 
@@ -124,27 +137,36 @@ Critérios de aceite mínimos:
 
 ### 2.5 Evolução do wireframe ao protótipo
 
-<!-- Comentar o que mudou do wireframe para o hi-fi: adição da identidade visual do Pan, refinamento de hierarquia, inclusão dos estados antes/depois do algoritmo. -->
+Entre a versão em baixa fidelidade (wireframe) e o protótipo de alta fidelidade houve três frentes principais de evolução:
+
+- Aplicação da identidade visual do Banco Pan (paleta, tipografia e iconografia). 
+- Refinamento da hierarquia de informação e espaçamentos para melhorar a escaneabilidade dos KPIs e listas. 
+- Inclusão de estados transicionais (antes/depois da execução do algoritmo) e modais de carregamento que comunicam processo e rastreabilidade.
+
+Essas mudanças visam manter o foco no fluxo do usuário, reduzir ambiguidades na passagem para desenvolvimento e garantir que os comportamentos críticos sejam testáveis no protótipo interativo.
 
 ---
 
 ## 3. Protótipo interativo — telas
 
-### 4.1 Acesso ao protótipo no Figma
+### 3.1 Acesso ao protótipo no Figma
 
-<!-- Link para o arquivo Figma e instruções de navegação. -->
+O protótipo interativo está disponível no [Figma](https://figma.com/design/hnw5PseQQ5zA5JEBljrufS/Simplex-Squad?node-id=170-758&t=BneAv5tcSq8S8e4K-0)
 
-### 4.2 Tela 1 — Lista de Solicitações de Crédito
+### 3.2 Tela 1 — Lista de Solicitações de Crédito
 
-#### 4.2.1 Descrição geral
+#### 3.2.1 Descrição geral
 
 A Tela de Lista de Solicitações de Crédito é a tela central do fluxo do analista de Políticas de Crédito. É a partir dela que o analista visualiza todas as solicitações pré-aprovadas que ainda não passaram pela análise de limite, aciona o algoritmo de otimização e acompanha os resultados da simulação. A tela foi pensada para atender principalmente à **US02** (simulação de cenários de política de crédito), funcionando como ponto de partida e de retorno da jornada.
 
 Para refletir a natureza dinâmica do uso, a tela foi prototipada em **dois estados distintos**: antes e depois da execução do algoritmo. A diferença entre eles não é apenas o preenchimento de dados, mas também o destaque de elementos diferentes — refletindo as prioridades do analista em cada momento. Antes da execução, o foco visual está no botão de ação principal; depois, no resultado retornado pelo algoritmo.
 
-#### 4.2.2 Estado antes da execução do algoritmo
+#### 3.2.2 Estado antes da execução do algoritmo
 
-![Tela 1 - Solicitantes](/assets/tela_home.png)
+<figure style="text-align: center;">
+   <img src="../assets/tela_home.png" alt="Tela 1 - Solicitantes" style="max-width: 100%;">
+   <figcaption>Tela 1 - Solicitantes</figcaption>
+</figure>
 
 Neste estado, o analista acabou de acessar a tela e o algoritmo de otimização ainda não foi executado para o conjunto atual de solicitações. A tela comunica claramente esse contexto por meio de três decisões de design:
 
@@ -154,9 +176,12 @@ Neste estado, o analista acabou de acessar a tela e o algoritmo de otimização 
 
 Os campos de filtro, ordenação e os demais dados de cada solicitante (nome, CPF mascarado, propósito do crédito, valor solicitado e score) já estão disponíveis nesse estado, pois são informações que existem independentemente da execução do algoritmo. A ordenação padrão neste estado é por **Score (maior)**, refletindo o critério mais útil ao analista antes de ter uma sugestão de limite.
 
-#### 4.2.3 Estado depois da execução do algoritmo
+#### 3.2.3 Estado depois da execução do algoritmo
 
-![Tela 1.1 - Solicitantes](/assets/home_algoritmo.png)
+<figure style="text-align: center;">
+   <img src="../assets/home_algoritmo.png" alt="Tela 1.1 - Solicitantes" style="max-width: 100%;">
+   <figcaption>Tela 2 - Solicitantes</figcaption>
+</figure>
 
 Após o analista clicar em "Rodar Algoritmo" e a simulação ser processada, a mesma tela é re-renderizada apresentando os resultados. As mudanças entre os dois estados foram cuidadosamente planejadas para que o analista perceba imediatamente que algo mudou:
 
@@ -171,9 +196,12 @@ Após o analista clicar em "Rodar Algoritmo" e a simulação ser processada, a m
 
 A consistência da estrutura geral (sidebar, header, filtros, cards) é mantida entre os dois estados — apenas os elementos diretamente afetados pelo algoritmo mudam. Isso reduz a carga cognitiva do analista e facilita a comparação mental entre os dois momentos.
 
-#### 4.2.4 Modal "Ver detalhes" — estado antes da execução do algoritmo
+#### 3.2.4 Modal "Ver detalhes" — estado antes da execução do algoritmo
 
-![Modal 1 - Solicitantes](/assets/modal_ver_detalhes_1.png)
+<figure style="text-align: center;">
+   <img src="../assets/modal_ver_detalhes_1.png" alt="Modal 1 - Solicitantes" style="max-width: 100%;">
+   <figcaption>Modal 1 - Solicitantes</figcaption>
+</figure>
 
 Ao clicar em **"Ver detalhes"** em qualquer card de solicitação, abre-se um modal centralizado sobre a tela, com overlay escuro azul-marinho atrás. O modal apresenta uma visão consultiva e organizada das variáveis de risco do solicitante e dos parâmetros que serão aplicados pelo algoritmo, antes da execução da otimização. A escolha por um modal informativo (sem ações decisórias no rodapé) é deliberada: decisões sensíveis como aprovação ou reprovação de crédito não devem ser tomadas dentro de um popup, mas sim em um fluxo dedicado, o que reduz o risco de cliques acidentais e reforça a separação entre "consultar" e "agir". Além disso, todas as informações exibidas correspondem estritamente às variáveis que o algoritmo utiliza como entrada, evitando poluição visual com dados que não influenciam a decisão.
 
@@ -185,9 +213,12 @@ O modal apresenta as seguintes seções, organizadas verticalmente e separadas p
 - **Decisão do algoritmo (estado vazio)** — Card com borda tracejada cinza, ícone de cadeado em círculo, título **"Recomendação ainda não gerada"** e uma descrição orientando o analista a voltar à lista e clicar em "Rodar Algoritmo" para gerar a recomendação. Essa apresentação respeita a heurística de visibilidade do status do sistema, deixando claro o que ainda falta para o analista ter a recomendação completa.
 - **Rodapé** — Contém apenas o botão **"Fechar"**, em azul-marinho, alinhado à direita.
 
-#### 4.2.5 Modal "Ver detalhes" — estado depois da execução do algoritmo
+#### 3.2.5 Modal "Ver detalhes" — estado depois da execução do algoritmo
 
-![Modal 2 - Solicitantes](/assets/modal_ver_detalhes_2.png)
+<figure style="text-align: center;">
+   <img src="../assets/modal_ver_detalhes_2.png" alt="Modal 2 - Solicitantes" style="max-width: 100%;">
+   <figcaption>Modal 2 - Solicitantes</figcaption>
+</figure>
 
 No estado pós-algoritmo, o mesmo modal é exibido com a mesma estrutura visual e os mesmos dados de entrada do algoritmo (cabeçalho, variáveis do modelo e parâmetros aplicáveis da simulação). A diferença está concentrada na seção **"Decisão do algoritmo"**, que agora aparece preenchida com a recomendação completa e com o cálculo que justifica o valor sugerido. Além disso, no topo da tela de fundo, a etiqueta "DEPOIS DO ALGORITMO" indica que o estado da jornada mudou.
 
@@ -199,9 +230,12 @@ A seção "Decisão do algoritmo" é apresentada como um card verde de destaque,
 
 O rodapé permanece simples, com apenas o botão **"Fechar"** alinhado à direita, mantendo a coerência com o estado anterior. Eventuais ações de aprovação, ajuste manual ou reprovação ficam reservadas a um fluxo dedicado fora deste modal, garantindo que decisões de impacto exijam intencionalidade do analista e não sejam tomadas em meio à consulta.
 
-#### 4.2.6 Modal de carregamento — execução do algoritmo
+#### 3.2.6 Modal de carregamento — execução do algoritmo
 
-![Modal 3 - Solicitantes](/assets/modal_carregamento_algoritmo.png)
+<figure style="text-align: center;">
+   <img src="../assets/modal_carregamento_algoritmo.png" alt="Modal 3 - Solicitantes" style="max-width: 100%;">
+   <figcaption>Modal 3 - Solicitantes</figcaption>
+</figure>
 
 Entre o clique no botão "Rodar Algoritmo" e a re-renderização da tela com os resultados, um modal de carregamento centralizado é exibido sobre a interface, bloqueando temporariamente a interação com a tela de fundo por meio do mesmo overlay escuro já utilizado nos modais de "Ver detalhes". Essa tela intermediária foi pensada para resolver um problema clássico de UX em ações que envolvem processamento: a ausência de feedback durante a espera. Em vez de exibir apenas um spinner indefinido, o modal de carregamento comunica de forma transparente o que o algoritmo está fazendo a cada momento, reduzindo a ansiedade do analista e reforçando a confiabilidade do sistema.
 
@@ -224,7 +258,7 @@ O modal é composto pelos seguintes elementos, dispostos verticalmente e central
 
 O modal atende, em um único componente, a três das dez Heurísticas de Nielsen: **visibilidade do status do sistema** (etapas e porcentagem), **controle e liberdade do usuário** (botão cancelar) e **ajuda e documentação** (mensagem contextual). Além disso, comunica visualmente que o produto não é uma caixa-preta, o analista enxerga as etapas que o algoritmo de otimização linear executa, o que reforça a confiança no resultado final.
 
-#### 4.2.7 Elementos principais da tela
+#### 3.2.7 Elementos principais da tela
 
 Os elementos visuais e funcionais que compõem a Tela de Lista de Solicitações de Crédito, considerando tanto a tela principal quanto os modais sobrepostos descritos nas seções anteriores, são:
 
@@ -235,19 +269,22 @@ Os elementos visuais e funcionais que compõem a Tela de Lista de Solicitações
 - **Card de filtros** — Permite ao analista refinar a lista por busca textual (nome ou CPF), faixa de score, faixa de valor e período. O botão "Aplicar", em azul-marinho, é secundário em relação ao CTA principal da tela.
 - **Header da lista** — Linha com a contagem total de solicitações encontradas à esquerda e o controle de ordenação à direita.
 - **Cards de solicitação** — Cada linha da lista é um card horizontal com: avatar com iniciais, nome do solicitante, CPF mascarado, propósito do crédito (capital de giro, consignado INSS, etc.), valor solicitado, score numérico com label qualitativo (Excelente, Bom, Regular), coluna de limite sugerido (variável conforme o estado) e botão "Ver detalhes" com seta indicando navegação.
-- **Camada de modais sobrepostos** — Acima da tela principal podem ser invocadas três sobreposições distintas, cada uma descrita em detalhes nas seções anteriores: o **modal "Ver detalhes" no estado pré-algoritmo** (seção 4.2.4), o **modal "Ver detalhes" no estado pós-algoritmo** (seção 4.2.5) e o **modal de carregamento** exibido durante a execução do algoritmo (seção 4.2.6). Todos compartilham o mesmo padrão visual, overlay azul-marinho semitransparente, modal centralizado com cantos arredondados e sombra suave, garantindo consistência de design e reforçando para o analista que se trata sempre de uma camada temporária sobre o conteúdo principal.
+- **Camada de modais sobrepostos** — Acima da tela principal podem ser invocadas três sobreposições distintas, cada uma descrita em detalhes nas seções anteriores: o **modal "Ver detalhes" no estado pré-algoritmo** (seção 3.2.4), o **modal "Ver detalhes" no estado pós-algoritmo** (seção 3.2.5) e o **modal de carregamento** exibido durante a execução do algoritmo (seção 3.2.6). Todos compartilham o mesmo padrão visual, overlay azul-marinho semitransparente, modal centralizado com cantos arredondados e sombra suave, garantindo consistência de design e reforçando para o analista que se trata sempre de uma camada temporária sobre o conteúdo principal.
 
-### 4.3 Tela 2 — Dashboard de Indicadores
+### 3.3 Tela 2 — Dashboard de Indicadores
 
-#### 4.3.1 Descrição geral
+#### 3.3.1 Descrição geral
 
-![Configurações - pré análise](/assets/prototipo/Tela%20de%20Estátisiticas.png)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Tela%20de%20Estátisiticas.png" alt="Configurações - pré análise" style="max-width: 100%;">
+   <figcaption>Tela 3 - pré análise</figcaption>
+</figure>
 
 Descrição geral: o Dashboard de Indicadores exibido no protótipo interativo é a superfície analítica principal para avaliar e comparar resultados de simulações. Ele organiza KPIs de alto nível, séries temporais e distribuições, permitindo ao analista identificar rapidamente desvios entre o cenário atual e cenários simulados.
 
 Escopo desta seção: detalhar os widgets, estados (antes/depois da simulação), interações esperadas, casos de uso principais (drilldown, comparação e exportação) e critérios de aceite.
 
-#### 4.3.2 Elementos principais da tela
+#### 3.3.2 Elementos principais da tela
 
 Elementos e descrição:
 
@@ -284,9 +321,9 @@ Observações de usabilidade e acessibilidade:
 - Garantir contraste suficiente em badges semânticos e tooltips explicativos para qualquer indicador com status de alerta.
 
 
-### 4.4 Tela 3 — Parâmetros de Análise do Algoritmo
+### 3.4 Tela 3 — Parâmetros de Análise do Algoritmo
 
-#### 4.4.1 Descrição geral
+#### 3.4.1 Descrição geral
 
 A Tela 3 corresponde ao protótipo interativo da área de parâmetros do algoritmo. Ela representa a etapa em que o analista deixa de apenas visualizar uma estrutura de configuração e passa a interagir com campos, seleções e feedbacks que preparam a simulação.
 
@@ -294,31 +331,40 @@ O objetivo dessa tela é permitir que o analista configure os parâmetros autori
 
 O protótipo da tela foi pensado principalmente para atender à US01 e à US05: a primeira define os inputs permitidos ao analista, e a segunda garante que cada execução fique registrada com os parâmetros usados e o contexto da simulação.
 
-#### 4.4.2 Pré análise
+#### 3.4.2 Pré análise
 
-![Configurações - pré análise](/assets/prototipo/Configura%C3%A7%C3%B5es%20-%20pr%C3%A9%20an%C3%A1lise.png)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Configura%C3%A7%C3%B5es%20-%20pr%C3%A9%20an%C3%A1lise.png" alt="Configurações - pré análise" style="max-width: 100%;">
+   <figcaption>Tela 5 - pré análise</figcaption>
+</figure>
 
 Nesta etapa, a interface mostra o estado inicial da configuração, antes de qualquer ajuste dos parâmetros. O analista visualiza os campos disponíveis, os valores padrão e a estrutura geral da tela, de modo a compreender rapidamente quais variáveis podem ser manipuladas.
 
 A pré-análise também serve para contextualizar a simulação: o usuário identifica o cenário em uso, entende o que está sendo configurado e consegue comparar o estado atual com as mudanças que pretende aplicar.
 
-#### 4.4.3 Definição de limites
+#### 3.4.3 Definição de limites
 
-![Configurações - definição de limite](/assets/prototipo/Configura%C3%A7%C3%B5es%20-%20defini%C3%A7%C3%A3o%20de%20limite.png)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Configura%C3%A7%C3%B5es%20-%20defini%C3%A7%C3%A3o%20de%20limite.png" alt="Configurações - definição de limite" style="max-width: 100%;">
+   <figcaption>Tela 6 - definição de limite</figcaption>
+</figure>
 
 Na fase de definição de limites, o analista ajusta os campos autorizados dentro das faixas permitidas pela equipe técnica. A interface destaca os valores alterados e apresenta sinais visuais de validação para evitar combinações incoerentes ou fora de regra.
 
 Esse estado é importante porque traduz a relação entre liberdade de configuração e governança: o analista pode explorar cenários, mas sempre dentro dos limites previamente definidos pela Ciência de Dados. Esses parâmetros afetam diretamente os limites do modelo em conjunto com os parâmetros definidos na pré-análise, por isso a interface precisa deixar claro como cada ajuste impacta o resultado final da simulação.
 
-#### 4.4.4 Pós processamento
+#### 3.4.4 Pós processamento
 
-![Configurações - pós análise](/assets/prototipo/Configura%C3%A7%C3%B5es%20-%20p%C3%B3s%20an%C3%A1lise%20(1).png)
+<figure style="text-align: center;">
+   <img src="../assets/prototipo/Configura%C3%A7%C3%B5es%20-%20p%C3%B3s%20an%C3%A1lise%20(1).png" alt="Configurações - pós análise" style="max-width: 100%;">
+   <figcaption>Tela 7 - pós análise</figcaption>
+</figure>
 
 Após a execução, o protótipo mostra o resultado processado com os parâmetros aplicados. Esse estado permite verificar se a alteração foi aceita, como ela impactou a simulação e quais informações precisam ser registradas para rastreabilidade.
 
 O pós-processamento fecha o ciclo da interação, conectando a configuração feita pelo analista à resposta gerada pela aplicação e reforçando a transparência do sistema.
 
-#### 4.4.5 Elementos principais da tela
+#### 3.4.5 Elementos principais da tela
 
 O conjunto de imagens mostra o estado visual do protótipo em três momentos: pré-análise, definição de limite e pós-análise. Essa sequência ajuda a demonstrar a continuidade da experiência, desde a configuração inicial até o resultado da simulação aplicada.
 
@@ -333,7 +379,7 @@ Os elementos principais do protótipo são:
 
 Esse arranjo visual deixa o fluxo mais previsível para o analista e mais controlado para a equipe técnica, sem perder a fluidez da interação.
 
-#### 4.4.6 Restrições aplicadas (alinhamento com US01)
+#### 3.4.6 Restrições aplicadas (alinhamento com US01)
 
 As restrições aplicadas ao protótipo seguem o princípio de governança definido no entendimento de UX e no fluxo técnico do projeto:
 
