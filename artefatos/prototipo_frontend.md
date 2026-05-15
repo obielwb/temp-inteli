@@ -116,7 +116,36 @@ Após o analista clicar em "Rodar Algoritmo" e a simulação ser processada, a m
 
 A consistência da estrutura geral (sidebar, header, filtros, cards) é mantida entre os dois estados — apenas os elementos diretamente afetados pelo algoritmo mudam. Isso reduz a carga cognitiva do analista e facilita a comparação mental entre os dois momentos.
 
-#### 4.2.4 Elementos principais da tela
+#### 4.2.4 Modal "Ver detalhes" — estado antes da execução do algoritmo
+
+![Tela 1.1 - Solicitantes](/assets/modal_ver_detalhes_1.png)
+
+Ao clicar em **"Ver detalhes"** em qualquer card de solicitação, abre-se um modal centralizado sobre a tela, com overlay escuro azul-marinho atrás. O modal apresenta uma visão consultiva e organizada de todas as informações disponíveis sobre o solicitante naquele momento da jornada — antes da execução do algoritmo de otimização. A escolha por um modal informativo (sem ações decisórias no rodapé) é deliberada: decisões sensíveis como aprovação ou reprovação de crédito não devem ser tomadas dentro de um popup, mas sim em um fluxo dedicado, o que reduz o risco de cliques acidentais e reforça a separação entre "consultar" e "agir".
+
+O modal apresenta as seguintes seções, organizadas verticalmente e separadas por divisores sutis:
+
+- **Cabeçalho** — Avatar circular com as iniciais do solicitante, nome completo em destaque, e abaixo o CPF mascarado e o propósito do crédito. À direita, um botão de fechar discreto (ícone X em fundo cinza claro).
+- **Dados do solicitante** — Idade, profissão, renda mensal declarada e tempo de relacionamento com o banco, dispostos em quatro colunas para leitura rápida.
+- **Análise de crédito** — Apresenta o score numérico em destaque (847, em verde) junto ao label qualitativo ("Excelente"), acompanhado de uma decomposição em três barras de progresso que mostram o desempenho do solicitante em comportamento de pagamento, comprometimento de renda e histórico de crédito. Logo abaixo, uma faixa verde confirma de forma direta que não há restrições ativas em SPC/Serasa.
+- **Solicitação atual** — Valor solicitado em destaque, parcelas pretendidas, comprometimento estimado de renda e tipo de garantia.
+- **Decisão do algoritmo (estado vazio)** — Card com borda tracejada cinza, ícone de cadeado em círculo, título **"Recomendação ainda não gerada"** e uma descrição explicando que o algoritmo ainda não foi executado para esta solicitação. Essa apresentação respeita a heurística de visibilidade do status do sistema, deixando claro o que ainda falta para o analista ter a recomendação completa.
+- **Rodapé** — Contém apenas o botão **"Fechar"**, em azul-marinho, alinhado à direita.
+
+#### 4.2.5 Modal "Ver detalhes" — estado depois da execução do algoritmo
+
+![Tela 1.1 - Solicitantes](/assets/modal_ver_detalhes_2.png)
+
+No estado pós-algoritmo, o mesmo modal é exibido com a mesma estrutura visual e os mesmos dados estáticos do solicitante (cabeçalho, dados pessoais, análise de crédito e solicitação atual). A diferença está concentrada na **seção da decisão do algoritmo**, que agora aparece preenchida com a recomendação completa e suas justificativas.
+
+A seção "Decisão do algoritmo" é apresentada como um card verde de destaque, contendo:
+
+- **Limite sugerido em destaque** — Valor numérico grande (R$ 50.000,00), em fonte bold e cor verde, acompanhado do label "LIMITE SUGERIDO" acima e de uma frase de contexto logo abaixo ("R$ 5.000,00 acima do valor solicitado"), permitindo ao analista entender em três linhas o que o algoritmo decidiu.
+- **Badge semântico** — Pílula colorida no canto superior direito do card, classificando rapidamente a decisão. Os possíveis estados são: Integral, Acima do solicitado, X% do pedido (parcial) e Negado, cada um com cor e ícone próprios.
+- **Principais fatores na decisão** — Lista de três itens que aponta as variáveis com maior peso na recomendação (no exemplo: Score elevado, Histórico de relacionamento e Baixo comprometimento de renda), cada uma com o peso classificado como alto ou médio. Essa lista atende diretamente à necessidade do analista de **justificar tecnicamente** a política de crédito, conforme expresso na User Story US03.
+
+O rodapé permanece simples, com apenas o botão **"Fechar"** alinhado à direita, mantendo a coerência com o estado anterior. Eventuais ações de aprovação, ajuste manual ou reprovação ficam reservadas a um fluxo dedicado fora deste modal, garantindo que decisões de impacto exijam intencionalidade do analista e não sejam tomadas em meio à consulta.
+
+#### 4.2.6 Elementos principais da tela
 
 Os elementos visuais e funcionais que compõem a tela, em ambos os estados, são:
 
