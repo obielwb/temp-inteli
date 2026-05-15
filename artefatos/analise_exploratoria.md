@@ -13,7 +13,8 @@ Este documento contém a análise exploratória detalhada e o entendimento dos d
     - [2.5 Distribuição da PD e Segmentação de Risco](#25-distribuição-da-pd-e-segmentação-de-risco)
     - [2.6 Propensão de Contratação e Conversão](#26-propensão-de-contratação-e-conversão)
     - [2.7 Filtros de Elegibilidade](#27-filtros-de-elegibilidade)
-    - [2.8 Conclusão da Análise Exploratória](#28-conclusão-da-análise-exploratória)
+    - [2.8 Escolha de clientes](#28-escolha)
+    - [2.9 Conclusão da Análise Exploratória](#29-conclusão-da-análise-exploratória)
 
 ---
 
@@ -221,9 +222,13 @@ Embora o banco tenha indicado que os multiplicadores podem chegar a **1,7x**, os
 
 &emsp; O modelo de otimização integrará essa lógica como uma restrição binária de elegibilidade, garantindo que nenhum limite seja proposto para clientes com `flag_filtros = 0`.
 
----
+### 2.8. Escolha de clientes
 
-### 2.8 Conclusão da Análise Exploratória
+&emsp; Para utilização na planilha de análise de sensibilidade, foram escolhidos 15 clientes aleatórios do banco pan, de safras diferentes. Essa escolha se deu para que fosse possível analisar como certas variações em parâmetros que compõem a função objetivo podem afetar a rentabilidade.
+
+&emsp; Os clientes passaram por filtros de contratação e atribuição do limite. Além disso, a propensão contratual foi normalizada, utilizando o `MinMaxScaler()`, de modo a tornar os valores entre 0 e 1 e facilitar a interpretação futura desse dado.
+
+### 2.9 Conclusão da Análise Exploratória
 
 &emsp; A análise exploratória fundamenta tecnicamente todos os pilares do modelo matemático:
 1.  **Risco:** Confirma PD como driver principal.

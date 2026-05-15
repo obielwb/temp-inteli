@@ -1,3 +1,10 @@
+"""
+Módulo de modelos de dados para o sistema de otimização de limites de crédito.
+
+Define as estruturas de dados imutáveis (dataclasses) usadas em todo o pipeline,
+representando clientes, parâmetros, avaliações e resultados.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

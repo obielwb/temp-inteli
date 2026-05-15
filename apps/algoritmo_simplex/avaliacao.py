@@ -10,6 +10,8 @@ from modelos import (
     ResultadoCliente,
 )
 
+# Faixas de PD (Probabilidade de Inadimplência) com seus respectivos multiplicadores de alavancagem.
+# Cada tupla representa (PD máximo, multiplicador).
 FAIXAS_MULTIPLICADOR: list[tuple[float, float]] = [
     (0.10, 1.70),
     (0.15, 1.40),
@@ -20,8 +22,14 @@ FAIXAS_MULTIPLICADOR: list[tuple[float, float]] = [
 
 
 def multiplicador_por_pd(pd_produto: float) -> float:
-    """Retorna o multiplicador de alavancagem para a faixa de PD."""
+    """Retorna o multiplicador de alavancagem para a faixa de PD.
 
+    Args:
+        pd_produto: Probabilidade de inadimplência do produto do cliente.
+
+    Returns:
+        Multiplicador correspondente à faixa de PD.
+    """
     for pd_maximo, multiplicador in FAIXAS_MULTIPLICADOR:
         if pd_produto <= pd_maximo:
             return multiplicador
@@ -29,10 +37,23 @@ def multiplicador_por_pd(pd_produto: float) -> float:
 
 
 def limite_maximo_cliente(cliente: Cliente, parametros: ParametrosModelo) -> float:
-    """Calcula o teto operacional individual antes da otimizacao."""
+    """Calcula o teto operacional individual antes da otimização.
 
+    O limite é determinado pelo mínimo entre o limite máximo global e o limite baseado no risco,
+    arredondado para baixo ao passo definido.
+
+    Args:
+        cliente: Dados do cliente.
+        parametros: Parâmetros globais do modelo.
+
+    Returns:
+        Limite máximo possível para o cliente.
+    """
+    # Calcula o limite baseado no risco: multiplicador * capacidade de pagamento
     teto_por_risco = multiplicador_por_pd(cliente.pd_produto) * cliente.capacidade_pagamento
+    # Limite final é o mínimo entre global e por risco
     teto = min(parametros.limite_maximo, teto_por_risco)
+    # Arredonda para baixo ao passo definido
     return floor(teto / parametros.passo_limite) * parametros.passo_limite
 
 
@@ -41,14 +62,25 @@ def calcular_metricas(
     cliente: Cliente,
     parametros: ParametrosModelo,
 ) -> AvaliacaoCliente:
-    """Calcula renda, perda e retorno esperados para um limite definido."""
+    """Calcula renda, perda e retorno esperados para um limite definido.
 
+    Args:
+        limite: Limite de crédito proposto.
+        cliente: Dados do cliente.
+        parametros: Parâmetros globais do modelo.
+
+    Returns:
+        Avaliação financeira do limite para o cliente.
+    """
+    # Exposure at Default (EAD): limite * taxa de uso esperada
     ead = limite * parametros.taxa_uso
+    # Renda esperada: propensão * EAD * interchange * 12 (anualizado)
     renda = (
         cliente.score_propensao_contrato
         * ead
         * parametros.interchange
     ) * 12
+    # Perda esperada: LGD * PD * EAD * propensão
     perda = parametros.lgd * cliente.pd_produto * ead * cliente.score_propensao_contrato
 
     return AvaliacaoCliente(
@@ -66,8 +98,20 @@ def montar_resultados(
     parametros: ParametrosModelo,
     algoritmo: str,
 ) -> ResultadoCarteira:
-    """Monta os resultados individuais e o resumo agregado da carteira."""
+    """Monta os resultados individuais e o resumo agregado da carteira.
 
+    Args:
+        clientes: Lista de clientes processados.
+        limites_otimos: Limites otimizados para cada cliente.
+        parametros: Parâmetros globais do modelo.
+        algoritmo: Nome do algoritmo usado.
+
+    Returns:
+        Resultado agregado da carteira.
+
+    Raises:
+        ValueError: Se o número de limites não corresponder ao número de clientes.
+    """
     if len(clientes) != len(limites_otimos):
         raise ValueError("A quantidade de limites deve ser igual a quantidade de clientes.")
 
@@ -87,12 +131,12 @@ def montar_resultados(
             )
         )
 
+    # Cálculos agregados da carteira
     limite_total = sum(resultado.limite_sugerido for resultado in resultados)
     renda_total = sum(resultado.renda_esperada for resultado in resultados)
     perda_total = sum(resultado.perda_esperada for resultado in resultados)
     retorno_total = sum(resultado.retorno_esperado for resultado in resultados)
-    # Mesma metrica financeira usada nas restricoes dos otimizadores:
-    # perda esperada por real de limite concedido.
+    # Inadimplência financeira: perda esperada por real de limite concedido
     inadimplencia = perda_total / limite_total if limite_total > 0 else 0.0
 
     return ResultadoCarteira(

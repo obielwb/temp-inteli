@@ -7,6 +7,7 @@ from typing import Any
 
 from modelos import Cliente, ResultadoCarteira
 
+# Colunas obrigatórias no arquivo de entrada
 COLUNAS_OBRIGATORIAS = {
     "token",
     "probabilidade_inadimplencia",
@@ -16,16 +17,31 @@ COLUNAS_OBRIGATORIAS = {
 
 
 def float_decimal(valor: Any) -> float:
-    """Converte numeros com ponto ou virgula decimal para float."""
+    """Converte números com ponto ou vírgula decimal para float.
 
+    Args:
+        valor: Valor a ser convertido.
+
+    Returns:
+        Valor convertido para float.
+    """
     if isinstance(valor, str):
         return float(valor.replace(",", "."))
     return float(valor)
 
 
 def carregar_dados(caminho: str | Path) -> list[dict[str, Any]]:
-    """Le um arquivo CSV ou Parquet e devolve linhas como dicionarios."""
+    """Lê um arquivo CSV ou Parquet e devolve linhas como dicionários.
 
+    Args:
+        caminho: Caminho para o arquivo de entrada.
+
+    Returns:
+        Lista de dicionários representando as linhas do arquivo.
+
+    Raises:
+        ValueError: Se o formato não for suportado.
+    """
     caminho = Path(caminho)
     sufixo = caminho.suffix.lower()
 
@@ -34,10 +50,11 @@ def carregar_dados(caminho: str | Path) -> list[dict[str, Any]]:
     if sufixo in {".parquet", ".pq"}:
         return _carregar_parquet(caminho)
 
-    raise ValueError(f"Formato nao suportado: '{sufixo}'. Use .csv ou .parquet.")
+    raise ValueError(f"Formato não suportado: '{sufixo}'. Use .csv ou .parquet.")
 
 
 def _carregar_csv(caminho: Path) -> list[dict[str, Any]]:
+    """Carrega dados de um arquivo CSV."""
     with caminho.open(newline="", encoding="utf-8") as arquivo:
         leitor = csv.DictReader(arquivo)
         _validar_colunas(leitor.fieldnames or [])
@@ -45,6 +62,7 @@ def _carregar_csv(caminho: Path) -> list[dict[str, Any]]:
 
 
 def _carregar_parquet(caminho: Path) -> list[dict[str, Any]]:
+    """Carrega dados de um arquivo Parquet usando pandas."""
     try:
         import pandas as pd
     except ImportError as erro:
@@ -56,6 +74,7 @@ def _carregar_parquet(caminho: Path) -> list[dict[str, Any]]:
 
 
 def _validar_colunas(colunas: Iterable[str]) -> None:
+    """Valida se todas as colunas obrigatórias estão presentes."""
     faltando = COLUNAS_OBRIGATORIAS - set(colunas)
     if faltando:
         colunas_faltando = ", ".join(sorted(faltando))
@@ -63,14 +82,22 @@ def _validar_colunas(colunas: Iterable[str]) -> None:
 
 
 def pre_processar(linhas: Iterable[Mapping[str, Any]]) -> list[Cliente]:
-    """Remove linhas incompletas, normaliza propensao e instancia clientes."""
+    """Remove linhas incompletas, normaliza propensão e instancia clientes.
 
+    Args:
+        linhas: Linhas brutas do arquivo.
+
+    Returns:
+        Lista de objetos Cliente processados.
+    """
+    # Filtra linhas com valores válidos em todas as colunas obrigatórias
     registros = [
         linha
         for linha in linhas
         if all(_tem_valor(linha.get(coluna)) for coluna in COLUNAS_OBRIGATORIAS)
     ]
 
+    # Extrai propensões para normalização
     propensoes = [
         float_decimal(linha["propensao_contratacao"])
         for linha in registros
@@ -91,19 +118,57 @@ def pre_processar(linhas: Iterable[Mapping[str, Any]]) -> list[Cliente]:
 
 
 def _tem_valor(valor: Any) -> bool:
+    """Verifica se um valor é considerado válido (não nulo e não vazio)."""
     return valor is not None and str(valor).strip() != ""
 
 
 def _normalizar_minmax(valores: list[float]) -> list[float]:
+    """Normaliza uma lista de valores para o intervalo [0, 1] usando min-max."""
     if not valores:
         return []
+    minimo = min(valores)
+    maximo = max(valores)
+    if minimo == maximo:
+        return [1.0] * len(valores)  # Se todos iguais, define como 1.0
+    return [(v - minimo) / (maximo - minimo) for v in valores]
 
-    menor = min(valores)
-    maior = max(valores)
-    if maior == menor:
-        return [0.5 for _ in valores]
 
-    return [(valor - menor) / (maior - menor) for valor in valores]
+def salvar_resultado_csv(resultado: ResultadoCarteira, caminho: str | Path) -> None:
+    """Salva os resultados da carteira em um arquivo CSV.
+
+    Args:
+        resultado: Resultado da otimização da carteira.
+        caminho: Caminho para o arquivo de saída.
+    """
+    import csv
+    from pathlib import Path
+
+    caminho = Path(caminho)
+    with caminho.open("w", newline="", encoding="utf-8") as arquivo:
+        writer = csv.writer(arquivo)
+        # Cabeçalho
+        writer.writerow([
+            "token",
+            "pd_produto",
+            "capacidade_pagamento",
+            "score_propensao_normalizado",
+            "limite_sugerido",
+            "renda_esperada",
+            "perda_esperada",
+            "retorno_esperado",
+        ])
+        # Dados
+        for cliente in resultado.clientes:
+            writer.writerow([
+                cliente.token,
+                cliente.pd_produto,
+                cliente.capacidade_pagamento,
+                cliente.score_propensao_normalizado,
+                cliente.limite_sugerido,
+                cliente.renda_esperada,
+                cliente.perda_esperada,
+                cliente.retorno_esperado,
+            ])
 
 
 def ler_clientes(caminho: str | Path) -> list[Cliente]:

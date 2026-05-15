@@ -1,3 +1,9 @@
+"""
+Módulo do pipeline principal para processamento de dados e otimização.
+
+Coordena as etapas de carregamento, pré-processamento, otimização e montagem dos resultados.
+"""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -13,8 +19,16 @@ def executar_pipeline(
     algoritmo: str,
     parametros: ParametrosModelo,
 ) -> ResultadoCarteira:
-    """Executa o fluxo completo de leitura, otimizacao e montagem da carteira."""
+    """Executa o fluxo completo de leitura, otimização e montagem da carteira.
 
+    Args:
+        caminho_arquivo: Caminho para o arquivo de entrada (CSV ou Parquet).
+        algoritmo: Nome do algoritmo de otimização a usar.
+        parametros: Parâmetros globais do modelo.
+
+    Returns:
+        Resultado completo da carteira otimizada.
+    """
     linhas = carregar_dados(caminho_arquivo)
     clientes = pre_processar(linhas)
     limites = executar_algoritmo(algoritmo, clientes, parametros)

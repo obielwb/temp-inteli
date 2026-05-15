@@ -10,8 +10,11 @@ from pipeline import executar_pipeline
 
 
 def imprimir_resultado(resultado: ResultadoCarteira) -> None:
-    """Imprime no console o resumo da carteira e a decisao por cliente."""
+    """Imprime no console o resumo da carteira e a decisão por cliente.
 
+    Args:
+        resultado: Resultado da otimização da carteira.
+    """
     print("\n=== Resumo da carteira ===")
     print(f"Algoritmo utilizado: {resultado.algoritmo}")
     print(f"Total de clientes: {len(resultado.clientes)}")
@@ -19,7 +22,7 @@ def imprimir_resultado(resultado: ResultadoCarteira) -> None:
     print(f"Renda esperada total: R$ {resultado.renda_total:,.2f}")
     print(f"Perda esperada total: R$ {resultado.perda_total:,.2f}")
     print(f"Retorno esperado total: R$ {resultado.retorno_total:,.2f}")
-    print(f"Inadimplencia financeira estimada: {resultado.inadimplencia_financeira:.4%}")
+    print(f"Inadimplência financeira estimada: {resultado.inadimplencia_financeira:.4%}")
     print(f"Baseline financeiro permitido: {resultado.baseline_inadimplencia_financeira:.4%}")
 
     print("\n=== Limites por cliente ===")
@@ -33,33 +36,42 @@ def imprimir_resultado(resultado: ResultadoCarteira) -> None:
 
 
 def criar_parser() -> argparse.ArgumentParser:
-    """Define a interface de linha de comando da aplicacao."""
+    """Define a interface de linha de comando da aplicação.
 
+    Returns:
+        Parser configurado com os argumentos necessários.
+    """
     parser = argparse.ArgumentParser(
-        description="Pipeline modular para sugestao de limites pre-aprovados de credito."
+        description="Pipeline modular para sugestão de limites pré-aprovados de crédito."
     )
-    parser.add_argument("--entrada", type=Path, required=True, help="Arquivo CSV ou Parquet.")
-    parser.add_argument("--saida", type=Path, help="Arquivo CSV para gravar os resultados.")
+    parser.add_argument("--entrada", type=Path, required=True, help="Arquivo CSV ou Parquet com dados dos clientes.")
+    parser.add_argument("--saida", type=Path, help="Arquivo CSV para gravar os resultados (opcional).")
     parser.add_argument(
         "--algoritmo",
         choices=sorted(ALGORITMOS),
         default="simplex",
-        help="Algoritmo usado para escolher os limites.",
+        help="Algoritmo usado para escolher os limites (padrão: simplex).",
     )
-    parser.add_argument("--interchange", type=float, default=0.0175)
-    parser.add_argument("--lgd", type=float, default=0.80)
-    parser.add_argument("--limite-minimo", type=float, default=200.0)
-    parser.add_argument("--limite-maximo-rejeitado", type=float, default=200.0)
-    parser.add_argument("--limite-maximo", type=float, default=25000.0)
-    parser.add_argument("--baseline-financeiro", type=float, default=0.0553)
-    parser.add_argument("--passo-limite", type=float, default=50.0)
-    parser.add_argument("--taxa-uso", type=float, default=0.70)
+    parser.add_argument("--interchange", type=float, default=0.0175, help="Taxa de interchange (padrão: 0.0175).")
+    parser.add_argument("--lgd", type=float, default=0.80, help="Loss Given Default (padrão: 0.80).")
+    parser.add_argument("--limite-minimo", type=float, default=200.0, help="Limite mínimo operacional (padrão: 200.0).")
+    parser.add_argument("--limite-maximo-rejeitado", type=float, default=200.0, help="Limite máximo para rejeitados (padrão: 200.0).")
+    parser.add_argument("--limite-maximo", type=float, default=25000.0, help="Limite máximo global (padrão: 25000.0).")
+    parser.add_argument("--baseline-financeiro", type=float, default=0.0553, help="Baseline de inadimplência financeira (padrão: 0.0553).")
+    parser.add_argument("--passo-limite", type=float, default=50.0, help="Passo para arredondamento de limites (padrão: 50.0).")
+    parser.add_argument("--taxa-uso", type=float, default=0.70, help="Taxa de uso esperada do limite (padrão: 0.70).")
     return parser
 
 
 def criar_parametros(args: argparse.Namespace) -> ParametrosModelo:
-    """Converte argumentos de CLI para o objeto de parametros compartilhado."""
+    """Converte argumentos de CLI para o objeto de parâmetros compartilhado.
 
+    Args:
+        args: Argumentos parseados da linha de comando.
+
+    Returns:
+        Objeto ParametrosModelo com os valores configurados.
+    """
     return ParametrosModelo(
         interchange=args.interchange,
         lgd=args.lgd,
@@ -73,8 +85,7 @@ def criar_parametros(args: argparse.Namespace) -> ParametrosModelo:
 
 
 def main() -> None:
-    """Executa o fluxo completo: ingestao, algoritmo, impressao e saida opcional."""
-
+    """Executa o fluxo completo: ingestão, algoritmo, impressão e saída opcional."""
     args = criar_parser().parse_args()
     parametros = criar_parametros(args)
 
