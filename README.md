@@ -53,12 +53,25 @@
 ```
 g03/
 ├── README.md
-├── artefatos/          # Resultados finais, modelos exportados e relatórios
-├── assets/             # Logos, imagens e arquivos de estilo
-├── documentos/         # Documentação administrativa e geral do projeto assim como técnica e teórica
-├── notebooks/          # Análises exploratórias e protótipos
-├── outros/             # Scripts utilitários, templates ou arquivos diversos
-└── src/                # Código e script principal do projeto
+├── apps/
+│   └── algoritmo_simples/
+│       ├── algoritmos/
+│       │   ├── branch_bound.py  # Otimização com restrição de limite mínimo operacional
+│       │   └── simplex.py       # Otimização linear contínua por Simplex
+│       ├── exemplos/            # Bases de exemplo para execução local
+│       ├── avaliacao.py         # Regras financeiras, métricas e agregação da carteira
+│       ├── ingestao.py          # Leitura, validação e pré-processamento dos dados
+│       ├── main.py              # Interface de linha de comando da aplicação
+│       ├── modelos.py           # Dataclasses compartilhadas pela pipeline
+│       ├── pipeline.py          # Orquestra ingestão, algoritmo e montagem da saída
+│       ├── restricoes.py        # Compatibilidade para funções de avaliação/restrição
+│       └── README.md            # Documentação específica da aplicação modular
+├── artefatos/                   # Entregáveis técnicos, UX, negócio, modelagem e algoritmo
+├── assets/                      # Imagens, diagramas e recursos visuais dos artefatos
+├── documentos/                  # Documentos administrativos e apresentações
+├── notebooks/                   # Análises exploratórias e protótipos em notebook
+├── outros/                      # Materiais auxiliares reservados ao projeto
+└── src/                         # Pasta reservada para futuras evoluções do código
 ```
 
 ## Instalação
@@ -69,7 +82,7 @@ Para executar este projeto, você precisará ter instalado:
 
   - **Python 3.x**: [Link para download](https://www.python.org/)
   - **Git**: [Link para download](https://git-scm.com/)
-  - **Bibliotecas de Otimização**:
+  - **Bibliotecas Python**: `numpy` para os algoritmos; `pandas` e `pyarrow` apenas para leitura de arquivos Parquet; `jupyter` para execução dos notebooks.
 
 ### Clonar o repositório
 
@@ -84,9 +97,26 @@ cd g03
 # Crie um ambiente virtual (recomendado)
 python -m venv venv
 source venv/bin/activate  # No Windows: venv\Scripts\activate
+pip install numpy pandas pyarrow jupyter
 ```
 
 ## Como rodar o projeto
+
+### Executar a aplicação modular
+
+```bash
+PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
+  --entrada apps/algoritmo_simples/exemplos/clientes.csv \
+  --algoritmo simplex
+```
+
+Para executar com Branch and Bound:
+
+```bash
+PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
+  --entrada apps/algoritmo_simples/exemplos/clientes.csv \
+  --algoritmo branch_bound
+```
 
 ### Executar o notebook
 
@@ -110,6 +140,8 @@ Com o ambiente virtual ativado, abra o notebook no navegador e execute as celula
 
 ## Histórico de lançamentos
 
+  * 0.2.0 - 15/05/2026
+      * Sprint 2 - Refinamento da modelagem matemática, análise de sensibilidade, documentação de UX e protótipo de front-end, além da implementação da aplicação modular com pipeline de ingestão, avaliação financeira e algoritmos Simplex e Branch and Bound.
   * 0.1.0 - 29/04/2026
       * Sprint 1 - Definição do problema, análise exploratória dos dados e do contexto de industria e definição da função objetivo.
 
