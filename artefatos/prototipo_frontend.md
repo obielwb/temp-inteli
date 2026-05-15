@@ -460,7 +460,7 @@ Demonstra como o analista acessa as Estatísticas após a execução do algoritm
 - **Solicitações de Crédito (depois do algoritmo)** — Lista com limites sugeridos, KPIs e botão "Reanalisar".
 
 <figure style="text-align: center;">
-  <img src="..\assets\Fluxo 1 - US01.png" alt="Fluxo 1 — Configuração da Simulação Completa" style="max-width: 100%;">
+  <img src="../assets/Fluxo 1 - US01.png" alt="Fluxo 1 — Configuração da Simulação Completa" style="max-width: 100%;">
   <figcaption>Fluxo 1 — Configuração da Simulação Completa</figcaption>
 </figure>
 
@@ -507,7 +507,7 @@ Ao concluir o fluxo, a Ana Júlia tem a garantia de que os parâmetros do modelo
 - **Detalhes da Solicitação (individual)** — Tela de detalhe do cliente com score, histórico e racional do limite (referenciada pelo botão "Ver detalhes").
 
 <figure style="text-align: center;">
-  <img src="..\assets\Fluxo 2 - US03.png" alt="Fluxo 2 - Visualiação dos Resultado e Recomendações" style="max-width: 100%;">
+  <img src="../assets/Fluxo 2 - US03.png" alt="Fluxo 2 - Visualiação dos Resultado e Recomendações" style="max-width: 100%;">
   <figcaption>Fluxo 2 - Visualiação dos Resultado e Recomendações</figcaption>
 </figure>
 
@@ -564,7 +564,7 @@ O Ygor consegue identificar rapidamente quais clientes representam as melhores o
 - **Estatísticas** — KPIs consolidados, gráfico de rentabilidade vs. inadimplência, distribuição das linhas sugeridas, logs de execução por safra.
 
 <figure style="text-align: center;">
-  <img src="..\assets\Fluxo 3 - US04.png" alt="Fluxo 3 — Análise de Indicadores Consolidados da Carteira" style="max-width: 100%;">
+  <img src="../assets/Fluxo 3 - US04.png" alt="Fluxo 3 — Análise de Indicadores Consolidados da Carteira" style="max-width: 100%;">
   <figcaption>Fluxo 3 — Análise de Indicadores Consolidados da Carteira</figcaption>
 </figure>
 
