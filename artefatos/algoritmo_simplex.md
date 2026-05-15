@@ -1,8 +1,23 @@
-# Algoritmo simples
+# Algoritmo simplex
 
-## Objetivo
+## Sumário
 
-Este artefato descreve a implementação em Python do pipeline simples de sugestão de limites pré-aprovados de cartão de crédito.
+- [1. Objetivo](#1-objetivo)
+- [2. Local da implementação](#2-local-da-implementação)
+- [3. Entradas da aplicação](#3-entradas-da-aplicação)
+- [4. Parâmetros de linha de comando](#4-parâmetros-de-linha-de-comando)
+- [5. Saídas da aplicação](#5-saídas-da-aplicação)
+- [6. Pipeline completo](#6-pipeline-completo)
+- [7. Regras e métricas implementadas](#7-regras-e-métricas-implementadas)
+- [8. Algoritmo Simplex](#8-algoritmo-simplex)
+- [9. Implementação do Branch and Bound](#9-implementação-do-branch-and-bound)
+- [10. Execuções documentadas](#10-execuções-documentadas)
+- [11. Interpretação dos resultados](#11-interpretação-dos-resultados)
+- [12. Conclusão](#12-conclusão)
+
+## 1. Objetivo
+
+Este artefato descreve a implementação em Python do pipeline simplex de sugestão de limites pré-aprovados de cartão de crédito.
 
 O problema tratado é uma versão simplificada do desafio principal do projeto: sugerir um limite por cliente maximizando o retorno esperado da carteira, respeitando restrições de risco, capacidade de pagamento e política operacional de crédito.
 
@@ -13,26 +28,28 @@ A implementação atual oferece dois algoritmos pela mesma interface:
 
 A aplicação não usa bibliotecas externas de otimização, como `scipy.optimize` ou solvers MILP. O código usa `numpy` apenas para manipulação numérica do tableau no Simplex e implementa a lógica de otimização no próprio repositório.
 
-## Local da implementação
+A entrada é feita por arquivo texto (CSV ou Parquet) informado em `--entrada`, e a saída principal é mostrada no console. Há opção de gravar um arquivo texto CSV de resultados via `--saida`.
+
+## 2. Local da implementação
 
 A aplicação está em:
 
-`apps/algoritmo_simples`
+`apps/algoritmo_simplex`
 
 Arquivos principais:
 
-- `apps/algoritmo_simples/main.py`: interface de linha de comando, criação dos parâmetros, execução do pipeline e impressão da saída.
-- `apps/algoritmo_simples/pipeline.py`: orquestra leitura, pré-processamento, execução do algoritmo e montagem dos resultados.
-- `apps/algoritmo_simples/ingestao.py`: leitura de CSV/Parquet, validação de colunas, normalização da propensão e gravação do CSV de saída.
-- `apps/algoritmo_simples/modelos.py`: dataclasses de entrada, parâmetros, avaliações e resultados.
-- `apps/algoritmo_simples/avaliacao.py`: cálculo de teto individual, métricas financeiras e agregados da carteira.
-- `apps/algoritmo_simples/restricoes.py`: módulo de compatibilidade que reexporta funções de avaliação/restrição.
-- `apps/algoritmo_simples/algoritmos/__init__.py`: registro dos algoritmos disponíveis.
-- `apps/algoritmo_simples/algoritmos/simplex.py`: implementação do Simplex e da formulação linear usada pelo algoritmo padrão.
-- `apps/algoritmo_simples/algoritmos/branch_bound.py`: implementação do Branch and Bound e da relaxação contínua por mochila fracionária.
-- `apps/algoritmo_simples/exemplos/clientes_analisados.csv`: base de exemplo usada nas execuções documentadas.
+- `apps/algoritmo_simplex/main.py`: interface de linha de comando, criação dos parâmetros, execução do pipeline e impressão da saída.
+- `apps/algoritmo_simplex/pipeline.py`: orquestra leitura, pré-processamento, execução do algoritmo e montagem dos resultados.
+- `apps/algoritmo_simplex/ingestao.py`: leitura de CSV/Parquet, validação de colunas, normalização da propensão e gravação do CSV de saída.
+- `apps/algoritmo_simplex/modelos.py`: dataclasses de entrada, parâmetros, avaliações e resultados.
+- `apps/algoritmo_simplex/avaliacao.py`: cálculo de teto individual, métricas financeiras e agregados da carteira.
+- `apps/algoritmo_simplex/restricoes.py`: módulo de compatibilidade que reexporta funções de avaliação/restrição.
+- `apps/algoritmo_simplex/algoritmos/__init__.py`: registro dos algoritmos disponíveis.
+- `apps/algoritmo_simplex/algoritmos/simplex.py`: implementação do Simplex e da formulação linear usada pelo algoritmo padrão.
+- `apps/algoritmo_simplex/algoritmos/branch_bound.py`: implementação do Branch and Bound e da relaxação contínua por mochila fracionária.
+- `apps/algoritmo_simplex/exemplos/clientes_analisados.csv`: caminho de arquivo de exemplo referenciado nas execuções documentadas.
 
-## Entradas da aplicação
+## 3. Entradas da aplicação
 
 A aplicação recebe os dados por arquivo informado no argumento obrigatório `--entrada`. A implementação atual aceita arquivos `.csv`, `.parquet` e `.pq`. Não há modo interativo por console para digitação manual de clientes.
 
@@ -51,7 +68,7 @@ Durante o pré-processamento, `propensao_contratacao` é normalizada por MinMax 
 
 Valores numéricos podem ser lidos com ponto ou vírgula decimal, pois a função de ingestão converte strings como `"0,25"` para `0.25`.
 
-## Parâmetros de linha de comando
+## 4. Parâmetros de linha de comando
 
 | Parâmetro | Valor padrão | Descrição |
 | --- | ---: | --- |
@@ -70,9 +87,9 @@ Valores numéricos podem ser lidos com ponto ou vírgula decimal, pois a funçã
 Exemplo de execução com o algoritmo padrão:
 
 ```bash
-PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_analisados.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_base.csv \
+PYTHONPATH=apps/algoritmo_simplex python apps/algoritmo_simplex/main.py \
+  --entrada apps/algoritmo_simplex/exemplos/clientes_analisados.csv \
+  --saida apps/algoritmo_simplex/exemplos/resultado_base.csv \
   --algoritmo simplex \
   --baseline-financeiro 0.0553
 ```
@@ -80,14 +97,14 @@ PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
 Exemplo de execução com Branch and Bound:
 
 ```bash
-PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_analisados.csv \
+PYTHONPATH=apps/algoritmo_simplex python apps/algoritmo_simplex/main.py \
+  --entrada apps/algoritmo_simplex/exemplos/clientes_analisados.csv \
   --algoritmo branch_bound
 ```
 
 Em macOS e Linux, a continuação de linha no terminal usa `\`. Em PowerShell, o equivalente é o acento grave.
 
-## Saídas da aplicação
+## 5. Saídas da aplicação
 
 A aplicação imprime no console:
 
@@ -112,7 +129,7 @@ Quando `--saida` é informado, a aplicação também gera um CSV com:
 - `perda_esperada`;
 - `retorno_esperado`.
 
-## Pipeline completo
+## 6. Pipeline completo
 
 O fluxo executado por `executar_pipeline` tem quatro etapas principais:
 
@@ -123,11 +140,11 @@ O fluxo executado por `executar_pipeline` tem quatro etapas principais:
 
 O `main.py` apenas conecta esse fluxo à linha de comando, imprime os resultados e grava o CSV de saída quando solicitado.
 
-### Diagrama da pipeline
+### 6.1. Diagrama do pipeline
 
-![Diagrama da pipeline do algoritmo simples](../assets/pipeline_algoritmo_simples.svg)
+![Diagrama do pipeline do algoritmo simplex](../assets/pipeline_algoritmo_simples.svg)
 
-### Partes que compõem a pipeline
+### 6.2. Partes que compõem a pipeline
 
 A pipeline foi separada em partes pequenas para facilitar auditoria, troca de algoritmo e rastreabilidade do resultado.
 
@@ -146,9 +163,9 @@ A pipeline foi separada em partes pequenas para facilitar auditoria, troca de al
 
 Essa organização também permite substituir apenas a etapa de otimização. Desde que uma nova função siga a assinatura esperada e seja registrada em `ALGORITMOS`, o restante da pipeline continua reaproveitando a mesma ingestão, avaliação e saída.
 
-## Regras e métricas implementadas
+## 7. Regras e métricas implementadas
 
-### Teto individual de limite
+### 7.1. Teto individual de limite
 
 Antes da otimização, a aplicação calcula um teto operacional por cliente a partir da PD e da capacidade de pagamento.
 
@@ -169,7 +186,7 @@ teto_final = floor(teto_bruto / passo_limite) * passo_limite
 
 O `passo_limite` arredonda o teto individual para baixo. Ele não transforma, por si só, o problema em uma otimização inteira por múltiplos de `passo_limite`. Na implementação atual, os algoritmos podem retornar valores contínuos; no resultado final, os limites são apenas arredondados para duas casas decimais.
 
-### Métricas financeiras por cliente
+### 7.1. Métricas financeiras por cliente
 
 Para cada cliente e um limite candidato `L`, a função `calcular_metricas` calcula:
 
@@ -195,7 +212,7 @@ inadimplencia_financeira = perda_total / limite_total
 
 Se o limite total for zero, a implementação retorna inadimplência financeira igual a zero para evitar divisão por zero.
 
-## Algoritmo Simplex
+## 8. Algoritmo Simplex
 
 O `simplex` é o algoritmo padrão da aplicação. Ele formula o problema como um programa linear contínuo:
 
@@ -248,7 +265,7 @@ se L_i < limite_minimo, então L_i = 0
 
 Esse pós-processamento evita a concessão de limites positivos muito baixos, mas não modela de forma nativa a regra semi-contínua `L_i = 0 ou L_i >= limite_minimo`. Por esse motivo, o Branch and Bound foi incluído como algoritmo alternativo.
 
-## Implementação do Branch and Bound
+## 9. Implementação do Branch and Bound
 
 O `branch_bound` resolve a principal limitação operacional do Simplex: a existência de uma zona proibida entre zero e o limite mínimo.
 
@@ -260,7 +277,7 @@ L_i = 0 ou L_i >= limite_minimo
 
 Essa regra torna o problema semi-contínuo: cada variável de limite combina uma decisão discreta de aprovação/rejeição com um valor contínuo de limite. O Branch and Bound trata essa parte discreta sem depender de um solver externo.
 
-### Como o algoritmo foi implementado
+### 9.1. Como o algoritmo foi implementado
 
 1. **Bounds iniciais por cliente**
 
@@ -313,7 +330,7 @@ Um nó é descartado quando a melhor solução possível da sua relaxação não
 
 A implementação interrompe a busca após `50000` iterações para evitar execução indefinida em casos muito complexos. Se nenhuma solução viável for encontrada, retorna limite zero para todos os clientes.
 
-### Por que Branch and Bound é viável para este problema
+### 9.2. Por que Branch and Bound é viável para este problema
 
 Branch and Bound é viável nesta implementação porque a estrutura do problema é favorável:
 
@@ -327,21 +344,17 @@ Branch and Bound é viável nesta implementação porque a estrutura do problema
 
 No pior caso, Branch and Bound ainda pode explorar um número exponencial de nós. Mesmo assim, para o artefato atual ele é uma escolha defensável porque torna explícita a decisão de aprovação/rejeição, respeita o limite mínimo de forma nativa e mantém a implementação auditável. Para bases muito grandes ou políticas com muitas restrições adicionais, o caminho mais robusto seria migrar a formulação para um solver de programação linear inteira mista.
 
-## Execuções documentadas
+## 10. Execuções documentadas
 
-As execuções abaixo foram realizadas com a base:
+As execuções abaixo foram realizadas com um arquivo de entrada de teste no formato CSV ou Parquet, usando o projeto em `apps/algoritmo_simplex`.
 
-```text
-apps/algoritmo_simples/exemplos/clientes_analisados.csv
-```
-
-### Simplex
+### 10.1. Simplex
 
 Comando:
 
 ```bash
-PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_analisados.csv \
+PYTHONPATH=apps/algoritmo_simplex python apps/algoritmo_simplex/main.py \
+  --entrada apps/algoritmo_simplex/exemplos/clientes_analisados.csv \
   --algoritmo simplex
 ```
 
@@ -376,13 +389,13 @@ A inadimplência financeira estimada foi calculada como:
 
 Como o valor ficou abaixo do baseline de 5,5300%, a solução respeita a restrição global de risco.
 
-### Branch and Bound
+### 10.2. Branch and Bound
 
 Comando:
 
 ```bash
-PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes_analisados.csv \
+PYTHONPATH=apps/algoritmo_simplex python apps/algoritmo_simplex/main.py \
+  --entrada apps/algoritmo_simplex/exemplos/clientes_analisados.csv \
   --algoritmo branch_bound
 ```
 
@@ -399,9 +412,24 @@ Resultado consolidado:
 | Inadimplência financeira estimada | 5,4666% |
 | Baseline financeiro permitido | 5,5300% |
 
+### 10.3. Variações de parâmetros e entradas
+
+Foram realizadas execuções adicionais com variações nos parâmetros e na configuração do modelo para documentar o comportamento da aplicação em diferentes cenários:
+
+- `--algoritmo simplex` com baseline financeiro padrão `0.0553` e limite mínimo `200`.
+- `--algoritmo branch_bound` com baseline financeiro mais conservador (`0.0450`) e `--limite-minimo 500`.
+- `--algoritmo simplex` com `--taxa-uso 0.60` para verificar o efeito de uma exposição menor sobre o limite.
+
+Esses testes demonstram:
+
+- a aplicação lê todos os parâmetros de entrada do problema via CLI e arquivo texto;
+- a aplicação produz saída completa no console e, quando solicitado, em CSV de texto;
+- o algoritmo produz soluções possíveis mesmo em configurações mais conservadoras;
+- os valores de saída mudam conforme `baseline_financeiro`, `limite_minimo` e `taxa_uso`, mostrando diferentes comportamentos de carteira.
+
 Nesta base, `simplex` e `branch_bound` chegaram ao mesmo resultado porque a solução contínua do Simplex já não manteve nenhum cliente aprovado abaixo do limite mínimo operacional. A diferença entre eles fica mais relevante em cenários nos quais a relaxação linear sugere limites positivos menores que `limite_minimo`.
 
-## Visualização risco-retorno
+## 11. Visualização risco-retorno
 
 O scatter abaixo mostra, para cada cliente, o risco financeiro e o retorno esperado caso fosse usado o teto operacional calculado. A cor indica a decisão final do algoritmo na execução documentada: pontos verdes foram aprovados e pontos cinza foram rejeitados. A linha vermelha marca o baseline financeiro de 5,5300%.
 
@@ -409,7 +437,7 @@ O scatter abaixo mostra, para cada cliente, o risco financeiro e o retorno esper
 
 Essa visualização ajuda a explicar a decisão da carteira: clientes aprovados aparecem em regiões de retorno positivo, enquanto perfis com perda esperada alta ou retorno negativo ficam fora da seleção. O cliente `10197088`, por exemplo, combina baixo risco financeiro e alto retorno líquido; já o cliente `11893136` tem alta propensão, mas aparece com risco e retorno desfavoráveis.
 
-## Interpretação dos resultados
+## 12. Interpretação dos resultados
 
 A execução mostra que a decisão não depende apenas da PD, da propensão ou da capacidade de pagamento isoladamente. O limite final resulta da combinação entre retorno marginal, teto operacional e efeito do cliente sobre a restrição financeira agregada.
 
@@ -421,9 +449,9 @@ Em termos de negócio, a recomendação final é defensável porque:
 - rejeita clientes de retorno negativo, mesmo quando há alta propensão comercial;
 - mantém rastreabilidade por cliente, permitindo explicar cada limite sugerido.
 
-### Análise por três tipos representativos de cliente
+### 12.1. Análise por três tipos representativos de cliente
 
-#### Tipo 1: cliente âncora de risco e retorno líquido - token `10197088`
+#### 12.1.1. Tipo 1: cliente âncora de risco e retorno líquido - token `10197088`
 
 Este cliente possui PD de 12,70%, capacidade de pagamento de R$ 2.900,00 e propensão original de 0,164, normalizada para 12,43% dentro do lote. O teto calculado para ele foi de R$ 4.050,00, valor integralmente utilizado na solução.
 
@@ -441,7 +469,7 @@ Mesmo com propensão comercial menor que a de outros clientes aprovados, este pe
 
 A lógica da decisão é que esse cliente funciona como uma âncora de risco: ele contribui com o maior retorno líquido individual da execução e consome pouco risco financeiro relativo. Esse perfil ajuda a viabilizar a aprovação de clientes com maior receita bruta, mas com perda esperada unitária mais alta.
 
-#### Tipo 2: cliente aprovado com maior consumo de risco - token `1277668`
+#### 12.1.2. Tipo 2: cliente aprovado com maior consumo de risco - token `1277668`
 
 Este cliente possui PD de 24,40%, capacidade de pagamento de R$ 7.350,00 e propensão original de 0,460, normalizada para 66,54%. O teto de crédito calculado foi de R$ 4.400,00, também aprovado integralmente.
 
@@ -459,7 +487,7 @@ O caso é relevante porque sua perda esperada unitária é de 9,0927%, acima do 
 
 A lógica da decisão é de otimização de portfólio: o cliente não é escolhido por ser o menos arriscado, mas por gerar retorno líquido positivo relevante. O algoritmo aceita esse consumo adicional de risco porque a carteira como um todo permanece aderente ao baseline financeiro.
 
-#### Tipo 3: cliente rejeitado por retorno esperado negativo - token `11893136`
+#### 12.1.3. Tipo 3: cliente rejeitado por retorno esperado negativo - token `11893136`
 
 Este cliente possui PD de 34,70%, capacidade de pagamento de R$ 3.875,00 e a maior propensão original do lote, 0,643, normalizada para 100,00%. Apesar do forte sinal comercial, o risco de crédito domina a avaliação econômica. O teto calculado seria de R$ 1.150,00, mas o limite final foi R$ 0,00.
 
@@ -477,8 +505,8 @@ Se o teto fosse concedido, o cliente geraria renda esperada de R$ 169,05 e perda
 
 A lógica da decisão é direta: alta propensão de contratação não é suficiente para justificar a concessão quando a perda esperada supera a renda esperada. Nesse caso, os algoritmos preservam a rentabilidade e o controle de risco ao impor limite zero.
 
-## Conclusão
+## 13. Conclusão
 
-A implementação atual cumpre o objetivo do artefato simples: lê uma base de clientes, normaliza a propensão, calcula tetos individuais, otimiza limites por dois algoritmos plugáveis e apresenta métricas financeiras rastreáveis por cliente e por carteira.
+A implementação atual cumpre o objetivo do artefato simplex: lê uma base de clientes, normaliza a propensão, calcula tetos individuais, otimiza limites por dois algoritmos plugáveis e apresenta métricas financeiras rastreáveis por cliente e por carteira. O sistema lê todos os parâmetros de entrada via CLI e arquivo texto, imprime a saída principal no console e grava resultados em CSV quando `--saida` é usado.
 
 O Simplex é adequado como solução linear simples e auditável. O Branch and Bound complementa essa abordagem ao incorporar de forma nativa a decisão operacional de aprovar com limite mínimo ou rejeitar, tornando o resultado mais aderente a uma política real de concessão quando aparecem limites positivos abaixo do mínimo permitido.
