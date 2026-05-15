@@ -1,3 +1,8 @@
+"""
+Módulo para implementação do algoritmo Simplex para otimização de limites de crédito.
+Resolve o problema de programação linear para maximizar retorno sujeito a restrições de risco.
+"""
+
 from __future__ import annotations
 
 from modelos import Cliente, ParametrosModelo
@@ -6,8 +11,22 @@ import numpy as np
 
 
 def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo, ) -> list[float]:
+    """
+    Otimiza os limites de crédito usando o algoritmo Simplex.
+
+    Maximiza o retorno esperado total sujeito a restrições de risco individual e global.
+
+    Args:
+        clientes: Lista de clientes.
+        parametros: Parâmetros do modelo.
+
+    Returns:
+        Lista de limites ótimos para cada cliente.
+    """
+
     n = len(clientes)
 
+    # Calcula métricas unitárias para cada cliente (retorno e perda por real de limite)
     metricas_unitarias = [
         calcular_metricas(
             limite=1.0,
@@ -61,8 +80,7 @@ def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo, ) ->
         np.array(b),
     )
 
-    # Pós-processamento:
-    # abaixo do mínimo operacional → não concessão
+    # Pós-processamento: limites abaixo do mínimo operacional são rejeitados
     return [
         float(xi) if xi >= parametros.limite_minimo else 0.0
         for xi in x
@@ -70,43 +88,46 @@ def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo, ) ->
 
 def simplex(c, A, b):
     """
+    Implementa o algoritmo Simplex para resolver problemas de programação linear.
+
     Resolve:
         max c^T x
         s.a. Ax <= b, x >= 0
 
-    tal que:
-        c é um array com todos os coeficientes da função objetivo (a parte que a gente sabe de cada cliente que vai ser multiplicada pelo limite sugerido)
-        A é uma matriz com os coeficientes das restrições
-        b é um array com os limites das restrições
-        x é o vetor de variáveis de decisão (o limite sugerido para cada cliente,
-        (T é o numero de clientes)
+    Args:
+        c: Vetor de coeficientes da função objetivo (array numpy).
+        A: Matriz de restrições (array numpy).
+        b: Vetor de limites das restrições (array numpy).
+
+    Returns:
+        Tupla (x, z) onde x é o vetor solução ótimo e z é o valor ótimo da função objetivo.
     """
 
     m, n = A.shape  # Linhas e Colunas de A
 
-    # Montar o tableau inicial
-    tableau = np.zeros((m + 1, n + m + 1))  # Cria o tableau
+    # Monta o tableau inicial para o Simplex
+    tableau = np.zeros((m + 1, n + m + 1))  # Linhas: restrições + objetivo, Colunas: variáveis + folga + RHS
 
-    # Inserir A
+    # Insere a matriz A
     tableau[:m, :n] = A  # Coloca A no tableau
 
-    # Inserir variáveis de folga
-    tableau[:m, n:n+m] = np.eye(m)  # eye(m): matriz identidade m x m
+    # Insere variáveis de folga (para converter <= em =)
+    tableau[:m, n:n+m] = np.eye(m)  # Matriz identidade para folga
 
-    # Inserir b
-    tableau[:m, -1] = b  # Coloca b na última coluna
+    # Insere o vetor b (lados direitos das restrições)
+    tableau[:m, -1] = b  # Última coluna
 
-    # Função objetivo
-    tableau[-1, :n] = -c # Coloca -c na última linha
+    # Função objetivo: -c (para maximização)
+    tableau[-1, :n] = -c  # Última linha, primeiras n colunas
 
     while True:
-        # Escolher variável que entra (coeficiente mais negativo na última linha)
+        # Escolhe variável que entra na base (coeficiente mais negativo na linha objetivo)
         pivot_col = np.argmin(tableau[-1, :-1])
 
         if tableau[-1, pivot_col] >= -1e-10:
-            break  # ótimo encontrado
+            break  # Ótimo encontrado (todos coeficientes >= 0)
 
-        # Teste do quociente mínimo
+        # Teste do quociente mínimo para escolher variável que sai
         ratios = []
         for i in range(m):
             if tableau[i, pivot_col] > 1e-10:
@@ -117,9 +138,9 @@ def simplex(c, A, b):
         pivot_row = np.argmin(ratios)
 
         if ratios[pivot_row] == np.inf:
-            raise Exception("Problema ilimitado")
+            raise Exception("Problema ilimitado")  # Não há solução ótima
 
-        # Pivotamento
+        # Pivotamento: atualiza o tableau
         pivot = tableau[pivot_row, pivot_col]
         tableau[pivot_row, :] /= pivot
 
@@ -127,20 +148,19 @@ def simplex(c, A, b):
             if i != pivot_row:
                 tableau[i, :] -= tableau[i, pivot_col] * tableau[pivot_row, :]
 
-    # Extraindo solução: uma variavel original so e basica se sua coluna inteira
-    # forma um vetor unitario nas linhas de restricao.
+    # Extrai a solução: variáveis básicas têm valor na última coluna
     x = np.zeros(n)
     for coluna in range(n):
         coluna_tableau = tableau[:m, coluna]
         linhas_unitarias = np.where(np.isclose(coluna_tableau, 1.0, atol=1e-9))[0]
         if len(linhas_unitarias) != 1:
-            continue
+            continue  # Não é básica
 
         linha = linhas_unitarias[0]
         demais_linhas = np.delete(coluna_tableau, linha)
         if np.all(np.isclose(demais_linhas, 0.0, atol=1e-9)):
-            x[coluna] = tableau[linha, -1]
+            x[coluna] = tableau[linha, -1]  # Valor da variável básica
 
-    z = tableau[-1, -1]
+    z = tableau[-1, -1]  # Valor ótimo da função objetivo
 
     return x, z

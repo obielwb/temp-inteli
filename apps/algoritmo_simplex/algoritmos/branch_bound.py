@@ -1,3 +1,8 @@
+"""
+Módulo para implementação do algoritmo Branch and Bound para otimização de limites de crédito.
+Garante soluções inteiras evitando a 'zona proibida' entre 0 e o limite mínimo.
+"""
+
 import heapq
 import numpy as np
 
@@ -9,14 +14,23 @@ def resolver_relaxacao_lp(clientes: list[Cliente], parametros: ParametrosModelo,
     Resolve o LP contínuo usando algoritmo guloso (Mochila Fracionária).
     É a solução exata para a relaxação contínua deste problema e roda em O(N log N).
     Usamos este solver porque o Simplex básico não lida nativamente com L_min (b negativo na conversão).
+
+    Args:
+        clientes: Lista de clientes.
+        parametros: Parâmetros do modelo.
+        bounds: Limites inferior e superior para cada variável (L_i).
+
+    Returns:
+        Tupla com o lucro total e a lista de valores L_i ótimos.
+        Retorna (-inf, []) se o nó for inviável.
     """
     n = len(clientes)
-    L = [0.0] * n
+    L = [0.0] * n  # Valores iniciais das variáveis (limites)
     
-    c = []
-    w = []
+    c = []  # Coeficientes da função objetivo (retorno por unidade de limite)
+    w = []  # Pesos (risco por unidade de limite)
     for cliente in clientes:
-        # Usa limite 1.0 para obter retorno e perda financeira por real concedido.
+        # Calcula métricas unitárias (para L=1.0) para obter retorno e perda por real concedido
         metricas_unitarias = calcular_metricas(1.0, cliente, parametros)
         peso_risco = metricas_unitarias.perda_esperada - parametros.baseline_inadimplencia_financeira
         c.append(metricas_unitarias.retorno_esperado)
@@ -80,23 +94,32 @@ def otimizar_branch_and_bound(clientes: list[Cliente], parametros: ParametrosMod
     """
     Executa o Branch and Bound para garantir que nenhum limite sugerido caia
     na "zona proibida" (entre 0 e o Limite Mínimo), mantendo a otimização global.
+
+    Args:
+        clientes: Lista de clientes.
+        parametros: Parâmetros do modelo.
+
+    Returns:
+        Lista de limites ótimos para cada cliente.
     """
     n = len(clientes)
     L_min = parametros.limite_minimo
     
+    # Bounds iniciais: (0, teto) para clientes viáveis, (0,0) para inviáveis
     initial_bounds = []
     for cliente in clientes:
         teto = limite_maximo_cliente(cliente, parametros)
         retorno = calcular_metricas(1.0, cliente, parametros).retorno_esperado
         if retorno <= 0 or teto < L_min:
-            initial_bounds.append((0.0, 0.0))
+            initial_bounds.append((0.0, 0.0))  # Cliente inviável
         else:
-            initial_bounds.append((0.0, teto))
+            initial_bounds.append((0.0, teto))  # Cliente viável
             
+    # Resolve relaxação na raiz
     best_lucro = -np.inf
     best_L = None
     
-    pq = []
+    pq = []  # Fila de prioridade máxima (usando negativo para simular max-heap com min-heap)
     
     lucro_raiz, L_raiz = resolver_relaxacao_lp(clientes, parametros, initial_bounds)
     if lucro_raiz == -np.inf:
