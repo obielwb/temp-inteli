@@ -48,8 +48,32 @@ Fora do escopo desta entrega estão a implementação de autenticação/autoriza
 <!-- Imagem do wireframe + descrição dos elementos: sidebar, filtros, lista de cards, botão de rodar algoritmo. -->
 
 ### 2.3 Wireframe — Tela de Dashboard de Indicadores
+![Configurações - pré análise](/assets/prototipo/Wireframe%20-%20Estatisticas.svg)
 
-<!-- Imagem do wireframe + descrição dos elementos: KPIs principais, gráficos de comparação, indicadores consolidados da carteira. -->
+Descrição geral: o Dashboard de Indicadores consolida métricas e visualizações destinadas a apoiar a comparação entre o cenário atual e cenários simulados. Seu propósito é oferecer uma visão de alto nível (panorama) para que o analista identifique rapidamente impactos relevantes antes de aprovar ou propor ajustes de política.
+
+Elementos principais:
+
+- Faixa superior de KPIs resumidos: inadimplência prevista, retorno esperado (R$), volume total ofertado e variação percentual frente ao cenário base. Cada KPI é clicável e abre um drilldown no painel central.
+- Linha de tempo / seletor de período (últimos 7/30/90 dias) para filtrar séries temporais dos gráficos.
+- Gráfico de séries (linha) para inadimplência física e financeira com capacidade de sobrepor cenários (Atual vs Simulado).
+- Histograma/distribuição de limites sugeridos por cohort (por faixa de score ou segmento) que permite selecionar faixas para aplicar filtros na lista de solicitações.
+- Cartões de destaque com indicadores de risco (ex.: "% operações acima do limite"), com badge de severidade (verde/amarelo/vermelho).
+- Painel lateral de filtros (segmento, score, carta de produto, carteira) e botão CTA para exportar relatórios ou iniciar comparação detalhada.
+- Área central de comparação rápida: tabela resumida de KPIs por cenário, com botão para visualizar detalhes (abrir modal de comparação com gráficos e tabela de diferenças).
+
+Comportamentos e interações:
+
+- Ao selecionar um KPI, o gráfico central atualiza com o drilldown; múltiplos KPIs podem ser sobrepostos para análise de correlação.
+- Filtros aplicados (e.g., segmento, período) atualizam todos os gráficos e a lista de solicitações vinculada ao dashboard.
+- Exportação permite CSV e PNG dos gráficos visíveis; as exportações carregam metadados do cenário (nome, autor, timestamp).
+- Indicadores com desempenho ruim exibem recomendações rápidas (texto curto) e link para a Tela de Parâmetros para ajuste.
+
+Critérios de aceite mínimos:
+
+- O dashboard mostra, no mínimo, 4 KPIs na faixa superior e pelo menos 2 gráficos (série temporal e distribuição).
+- Filtros ativam/filtram todos os componentes da página de forma síncrona.
+- A função de comparação exibe diferenças absolutas e percentuais entre dois cenários selecionados.
 
 ### 2.4 Wireframe — Tela de Parâmetros do Algoritmo
 
@@ -59,24 +83,31 @@ Fora do escopo desta entrega estão a implementação de autenticação/autoriza
 
 ![Tela 1.x - Parâmetros (wireframe)](/assets/prototipo/Desktop%20-%204%20(1).svg)
 
-Descrição geral: a Tela de Parâmetros organiza os controles que permitem ao analista configurar cenários de simulação. Seu foco é expor somente os parâmetros autorizados, apresentar faixas técnicas claras e oferecer feedback imediato sobre impactos e validações.
+Descrição geral: a Tela de Parâmetros é a interface de governança onde o analista configura cenários. O objetivo é expor de forma segura apenas os parâmetros autorizados, apresentar faixas técnicas e fornecer feedback imediato (pré‑impacto) antes da execução da simulação.
 
-Elementos do wireframe:
 
-- Header com breadcrumb e seleção de cenário (`Cenário Atual`, `Cenário Base`, `Novo Cenário`).
-- Painel resumo do cenário (amostra, data, responsável pela simulação).
-- Formulário agrupado por categorias: Econômicos, Regras de Negócio e Risco. Cada campo mostra label, unidade, valor atual, faixa mínima/máxima e tooltip explicativo.
-- Indicadores de governança (badge com versão do template, nome da pessoa que aprovou as faixas, botão `Restaurar Padrões`).
-- Área de validação inline com mensagens e badges de severidade (info/aviso/erro) quando uma combinação de parâmetros é potencialmente problemática.
-- Ações: `Salvar como Rascunho`, `Salvar e Aplicar (Simular)` e `Salvar como Template`.
 
-Comportamentos esperados:
+Estrutura e elementos principais:
 
-- Somente parâmetros aprovados pela Ciência de Dados aparecem editáveis; parâmetros sensíveis aparecem em `readonly` com justificativa técnica.
-- Alterações exibem um preview rápido (mini-cálculo amostral) que estima impacto em KPIs principais antes de submeter a simulação.
-- Submissões exigem comentário curto e registram autor e timestamp para rastreabilidade.
+- Header: seleção de cenário (`Pré análise`, `Definição de limites`, `Pós processamento`) e botão de ajuda/contexto.
+- Áreas de parâmetros agrupadas por categoria: Econômicos, Regras de Negócio, Risco. Cada grupo colapsável contém campos com:
+	- Label, unidade (R$, %, dias), valor atual, input editável (onde permitido), faixa mínima/máxima visível e tooltip explicativo.
+- Botão `Restaurar Padrões` para retornar aos padrões definidos pelo time de Ciência de Dados.
 
-Por que importa: este wireframe formaliza a governança de inputs (US01) e prepara a experiência para que o analista execute simulações confiáveis sem comprometer a integridade do modelo.
+Comportamentos esperados e regras UX:
+
+- Edição: apenas parâmetros liberados pela Ciência de Dados são editáveis; parâmetros sensíveis aparecem como `readonly` com tooltip justificando a restrição.
+- Validação imediata: mudanças fora da faixa técnica exibem aviso inline e bloqueiam a submissão até correção.
+- Submissão: ao acionar `Salvar Avançar`, o sistema salva as novas configurações e vai para o próximo cenários.
+
+Exemplos de campos e restrições:
+
+- `Multiplicador de Alavancagem`: somente leitura para perfis não autorizados; quem altera vê modal explicativo.
+- `Limite Máximo por Cliente (R$)`: editável com faixa absoluta definida pelo template.
+
+Critérios de aceite mínimos:
+
+- Parâmetros sensíveis exibidos em `readonly` quando não autorizados.
 
 ### 2.5 Evolução do wireframe ao protótipo
 
@@ -134,15 +165,48 @@ fonte: inter
 
 #### 4.3.1 Descrição geral
 
-<!-- Função da tela: apresentar visão consolidada da carteira simulada para apoiar decisão. -->
+![Configurações - pré análise](/assets/prototipo/Tela%20de%20Estátisiticas.png)
+
+Descrição geral: o Dashboard de Indicadores exibido no protótipo interativo é a superfície analítica principal para avaliar e comparar resultados de simulações. Ele organiza KPIs de alto nível, séries temporais e distribuições, permitindo ao analista identificar rapidamente desvios entre o cenário atual e cenários simulados.
+
+Escopo desta seção: detalhar os widgets, estados (antes/depois da simulação), interações esperadas, casos de uso principais (drilldown, comparação e exportação) e critérios de aceite.
 
 #### 4.3.2 Elementos principais da tela
 
-<!-- Gráficos de inadimplência física e financeira, retorno esperado, volume de limite ofertado, distribuição dos limites sugeridos. -->
+Elementos e descrição:
 
-#### 4.3.3 Comparativo cenário atual vs. cenário simulado
+- Faixa de KPIs (topo): cartões clicáveis com resumo rápido — `Inadimplência (prevista)`, `Retorno Esperado (R$)`, `Volume de Limites Ofertados`, `% de Aprovação`. Cada cartão exibe valor atual, delta em relação ao cenário base e pequeno sparkline.
+- Controle de seleção de cenário: dropdown para escolher os cenários a comparar (p.ex. `Cenário Atual` x `Novo Cenário`) e buttons para alternar vista `Comparar / Somente Simulado`.
+- Gráfico de séries temporais: mostra evolução (linha) de inadimplência e retorno; suporta hover para tooltip com valores por dia e seleção de intervalo (zoom por seleção de área).
+- Gráfico de distribuição (histograma): apresenta a distribuição dos limites sugeridos por cohort (score, produto). Permite seleção de barras para filtrar a lista de solicitações vinculada.
+- Painel de KPIs por segmento: tabela resumida com indicadores por faixa de score/segmento (Variação Absoluta, % Delta, Volume), com possibilidade de ordenar e exportar.
+- Indicadores de alerta: badges que sinalizam quando um KPI ultrapassa thresholds configuráveis (ex.: inadimplência acima de 2% → badge amarela/vermelha).
+- Lista de top‑issues: cartões com itens que demandam atenção (ex.: concentração de propostas em faixa de risco alto), com link direto para `Parâmetros` para ajuste.
+- Ações utilitárias: `Exportar` (CSV/PDF), `Salvar Relatório` e `Gerar Snapshot` (captura do estado atual com metadados do cenário).
 
-<!-- Como a tela apresenta as duas visões lado a lado ou em camadas. -->
+Estados e interações principais:
+
+- Estado inicial (antes da simulação): KPIs mostram valores baselines; botões de comparação aparecem desabilitados até selecionar um cenário simulado.
+- Estado pós‑simulação: KPIs atualizam com valores simulados; tabela e gráficos destacam deltas e permitem alternância rápida entre vistas (absoluto/percentual).
+- Drilldown: clicar em um KPI abre painel lateral com: série histórica detalhada, top drivers (variáveis que mais impactaram a métrica) e tabela com amostra de registros.
+- Filtragem cruzada: selecionar um bin no histograma aplica filtro a todos os componentes (KPIs, séries e lista), mantendo o contexto do cenário escolhido.
+
+Critérios de aceite mínimos:
+
+- Comparação entre dois cenários apresenta diferenças absolutas e percentuais de forma legível.
+- Drilldown em pelo menos 2 KPIs principais (Inadimplência e Retorno) com dados tabulares e série histórica.
+- Exportação inclui metadados do cenário (nome, autor, timestamp) junto com os valores.
+
+Comportamentos de governança e rastreabilidade:
+
+- Todas as visualizações exibem o nome e versão do cenário atualmente aplicado; snapshots são persistidos com metadados para auditoria.
+- Ação de exportar ou gerar snapshot requer registro do usuário (autor) e carimbo temporal.
+
+Observações de usabilidade e acessibilidade:
+
+- Fornecer textos alternativos nos gráficos e permitir navegação por teclado nos painéis interativos.
+- Garantir contraste suficiente em badges semânticos e tooltips explicativos para qualquer indicador com status de alerta.
+
 
 ### 4.4 Tela 3 — Parâmetros de Análise do Algoritmo
 
