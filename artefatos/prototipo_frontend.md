@@ -106,7 +106,7 @@ Após o analista clicar em "Rodar Algoritmo" e a simulação ser processada, a m
 
 - **Etiqueta superior "DEPOIS DO ALGORITMO"** muda de fundo cinza para fundo azul-marinho com bolinha laranja, oferecendo um contraste visual claro entre os dois estados.
 - **Botão CTA principal é rebaixado**: deixa de ser o laranja vibrante e passa a ser um botão **"Reanalisar"** em estilo secundário (fundo branco, borda fina, texto em azul-marinho). Essa hierarquia rebaixada comunica que a ação principal já foi executada e que rodar novamente é uma ação secundária, não mais o foco da tela.
-- **KPIs trocam de foco**: passam a exibir métricas de **resultado** — Total Analisadas, Limite Total Sugerido, Taxa de Aprovação e Score Médio. Essas métricas dão ao analista uma visão consolidada do que o algoritmo decidiu para toda a carteira simulada.
+- **KPIs trocam de foco**: passam a exibir métricas de **resultado** Total Analisadas, Limite Total Sugerido, Taxa de Aprovação e Score Médio. Essas métricas dão ao analista uma visão consolidada do que o algoritmo decidiu para toda a carteira simulada.
 - **Coluna "Limite sugerido"** é preenchida com o valor recomendado pelo algoritmo, seguido de um **badge semântico** que classifica visualmente a decisão:
   - **Integral** (verde) — algoritmo aprovou exatamente o valor solicitado.
   - **Acima do solicitado** (verde) — algoritmo aprovou valor maior que o pedido.
@@ -120,7 +120,7 @@ A consistência da estrutura geral (sidebar, header, filtros, cards) é mantida 
 
 ![Tela 1.2 - modal ver detalhes 1](/assets/modal_ver_detalhes_1.png)
 
-Ao clicar em **"Ver detalhes"** em qualquer card de solicitação, abre-se um modal centralizado sobre a tela, com overlay escuro azul-marinho atrás. O modal apresenta uma visão consultiva e organizada de todas as informações disponíveis sobre o solicitante naquele momento da jornada — antes da execução do algoritmo de otimização. A escolha por um modal informativo (sem ações decisórias no rodapé) é deliberada: decisões sensíveis como aprovação ou reprovação de crédito não devem ser tomadas dentro de um popup, mas sim em um fluxo dedicado, o que reduz o risco de cliques acidentais e reforça a separação entre "consultar" e "agir".
+Ao clicar em **"Ver detalhes"** em qualquer card de solicitação, abre-se um modal centralizado sobre a tela, com overlay escuro azul-marinho atrás. O modal apresenta uma visão consultiva e organizada de todas as informações disponíveis sobre o solicitante naquele momento da jornada, antes da execução do algoritmo de otimização. A escolha por um modal informativo (sem ações decisórias no rodapé) é deliberada: decisões sensíveis como aprovação ou reprovação de crédito não devem ser tomadas dentro de um popup, mas sim em um fluxo dedicado, o que reduz o risco de cliques acidentais e reforça a separação entre "consultar" e "agir".
 
 O modal apresenta as seguintes seções, organizadas verticalmente e separadas por divisores sutis:
 
@@ -168,7 +168,7 @@ O modal é composto pelos seguintes elementos, dispostos verticalmente e central
 - **Mensagem contextual** — Pequena caixa em fundo cinza claro, com ícone de informação e o texto "Não é necessário fechar a tela. Você será notificado ao final." A mensagem reduz a ansiedade ao deixar explícito que o analista não precisa permanecer interagindo com o modal.
 - **Botão "Cancelar"** — Posicionado no rodapé, em estilo discreto (fundo branco, borda fina, texto em cinza). A presença do botão garante controle e liberdade ao usuário (Heurística 3 de Nielsen), permitindo que o analista interrompa o processamento caso perceba algum erro ou queira ajustar parâmetros antes de continuar.
 
-O modal atende, em um único componente, a três das dez Heurísticas de Nielsen: **visibilidade do status do sistema** (etapas e porcentagem), **controle e liberdade do usuário** (botão cancelar) e **ajuda e documentação** (mensagem contextual). Além disso, comunica visualmente que o produto não é uma caixa-preta — o analista enxerga as etapas que o algoritmo de otimização linear executa, o que reforça a confiança no resultado final.
+O modal atende, em um único componente, a três das dez Heurísticas de Nielsen: **visibilidade do status do sistema** (etapas e porcentagem), **controle e liberdade do usuário** (botão cancelar) e **ajuda e documentação** (mensagem contextual). Além disso, comunica visualmente que o produto não é uma caixa-preta, o analista enxerga as etapas que o algoritmo de otimização linear executa, o que reforça a confiança no resultado final.
 
 #### 4.2.7 Elementos principais da tela
 
@@ -181,7 +181,7 @@ Os elementos visuais e funcionais que compõem a tela, em ambos os estados, são
 - **Card de filtros** — Permite ao analista refinar a lista por busca textual (nome ou CPF), faixa de score, faixa de valor e período. O botão "Aplicar", em azul-marinho, é secundário em relação ao CTA principal da tela.
 - **Header da lista** — Linha com a contagem total de solicitações encontradas à esquerda e o controle de ordenação à direita.
 - **Cards de solicitação** — Cada linha da lista é um card horizontal com: avatar com iniciais, nome do solicitante, CPF mascarado, propósito do crédito (capital de giro, consignado INSS, etc.), valor solicitado, score numérico com label qualitativo (Excelente, Bom, Regular), coluna de limite sugerido (variável conforme o estado) e botão "Ver detalhes" com seta indicando navegação.
-- **Camada de modais sobrepostos** — Acima da tela principal podem ser invocadas três sobreposições distintas, cada uma descrita em detalhes nas seções anteriores: o **modal "Ver detalhes" no estado pré-algoritmo** (seção 4.2.4), o **modal "Ver detalhes" no estado pós-algoritmo** (seção 4.2.5) e o **modal de carregamento** exibido durante a execução do algoritmo (seção 4.2.6). Todos compartilham o mesmo padrão visual — overlay azul-marinho semitransparente, modal centralizado com cantos arredondados e sombra suave —, garantindo consistência de design e reforçando para o analista que se trata sempre de uma camada temporária sobre o conteúdo principal.
+- **Camada de modais sobrepostos** — Acima da tela principal podem ser invocadas três sobreposições distintas, cada uma descrita em detalhes nas seções anteriores: o **modal "Ver detalhes" no estado pré-algoritmo** (seção 4.2.4), o **modal "Ver detalhes" no estado pós-algoritmo** (seção 4.2.5) e o **modal de carregamento** exibido durante a execução do algoritmo (seção 4.2.6). Todos compartilham o mesmo padrão visual, overlay azul-marinho semitransparente, modal centralizado com cantos arredondados e sombra suave, garantindo consistência de design e reforçando para o analista que se trata sempre de uma camada temporária sobre o conteúdo principal.
 
 ### 4.3 Tela 2 — Dashboard de Indicadores
 
