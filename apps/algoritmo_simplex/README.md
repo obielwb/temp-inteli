@@ -1,16 +1,14 @@
 # Pipeline modular de limite pre-aprovado
 
-Este app implementa um fluxo simples para sugerir limites pre-aprovados de cartao
-de credito. A ideia principal e separar cada etapa para facilitar leitura,
-testes e troca de algoritmos.
+Este app implementa um fluxo simples para sugerir limites pré-aprovados de cartão de crédito. A ideia principal é separar cada etapa para facilitar leitura, testes e troca de algoritmos.
 
 ## Fluxo
 
 1. Carregar CSV ou Parquet.
-2. Validar as colunas obrigatorias.
+2. Validar as colunas obrigatórias.
 3. Remover linhas incompletas e normalizar `propensao_contratacao` por MinMax.
 4. Executar o algoritmo escolhido.
-5. Montar metricas individuais e agregadas da carteira.
+5. Montar métricas individuais e agregadas da carteira.
 6. Imprimir o resultado e, opcionalmente, salvar um CSV.
 
 ## Entrada
@@ -22,39 +20,39 @@ O arquivo precisa ter as colunas:
 - `capacidade_pagamento`
 - `propensao_contratacao`
 
-Campos extras sao ignorados. A taxa de uso e um parametro global do modelo.
+Campos extras são ignorados. A taxa de uso é um parametro global do modelo.
 
 ## Execucao
 
 ```bash
-PYTHONPATH=apps/algoritmo_simples \
-python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes.csv \
+PYTHONPATH=apps/algoritmo_simplex \
+python apps/algoritmo_simplex/main.py \
+  --entrada apps/algoritmo_simplex/exemplos/clientes.csv \
   --algoritmo simplex
 ```
 
-Para salvar a saida:
+Para salvar a saída:
 
 ```bash
-PYTHONPATH=apps/algoritmo_simples \
-python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes.csv \
-  --saida apps/algoritmo_simples/exemplos/resultado_base.csv \
+PYTHONPATH=apps/algoritmo_simplex \
+python apps/algoritmo_simplex/main.py \
+  --entrada apps/algoritmo_simplex/exemplos/clientes.csv \
+  --saida apps/algoritmo_simplex/exemplos/resultado_base.csv \
   --algoritmo branch_bound
 ```
 
-## Organizacao
+## Organização
 
-- `modelos.py`: dataclasses de entrada, parametros e resultados.
-- `ingestao.py`: leitura, validacao e pre-processamento.
-- `avaliacao.py`: calculos financeiros e agregacao da carteira.
-- `restricoes.py`: compatibilidade para funcoes de avaliacao e restricao.
-- `algoritmos/`: estrategias plugaveis que retornam uma lista de limites.
-- `algoritmos/simplex.py`: implementacao do Simplex para a relaxacao linear continua.
-- `algoritmos/branch_bound.py`: implementacao do Branch and Bound para respeitar o limite minimo operacional.
-- `pipeline.py`: orquestracao do fluxo completo.
+- `modelos.py`: dataclasses de entrada, parâmetros e resultados.
+- `ingestao.py`: leitura, validação e pré-processamento.
+- `avaliacao.py`: cálculos financeiros e agregação da carteira.
+- `restricoes.py`: compatibilidade para funções de avaliação e restrição.
+- `algoritmos/`: estratégias plugáveis que retornam uma lista de limites.
+- `algoritmos/simplex.py`: implementação do Simplex para a relaxação linear continua.
+- `algoritmos/branch_bound.py`: implementação do Branch and Bound para respeitar o limite mínimo operacional.
+- `pipeline.py`: orquestração do fluxo completo.
 - `main.py`: interface de linha de comando.
-- `exemplos/`: arquivos de entrada para execucao local.
+- `exemplos/`: arquivos de entrada para execução local.
 
 ## Algoritmos
 
@@ -65,18 +63,17 @@ def meu_algoritmo(clientes: list[Cliente], parametros: ParametrosModelo) -> list
     ...
 ```
 
-O retorno deve ter um limite por cliente, na mesma ordem recebida. Depois, registre
-a funcao em `algoritmos/__init__.py`.
+O retorno deve ter um limite por cliente, na mesma ordem recebida. Depois, registre a função em `algoritmos/__init__.py`.
 
 Algoritmos atuais:
 
-- `simplex`: algoritmo padrao, com relaxacao linear continua resolvida por tableau e pivotamento.
-- `branch_bound`: alternativa que evita limites positivos abaixo do limite minimo operacional.
+- `simplex`: algoritmo padrão, com relaxação linear contínua resolvida por tableau e pivotamento.
+- `branch_bound`: alternativa que evita limites positivos abaixo do limite mínimo operacional.
 
 ## Validacao local
 
 ```bash
-PYTHONPATH=apps/algoritmo_simples python apps/algoritmo_simples/main.py \
-  --entrada apps/algoritmo_simples/exemplos/clientes.csv \
+PYTHONPATH=apps/algoritmo_simplex python apps/algoritmo_simplex/main.py \
+  --entrada apps/algoritmo_simplex/exemplos/clientes.csv \
   --algoritmo simplex
 ```
