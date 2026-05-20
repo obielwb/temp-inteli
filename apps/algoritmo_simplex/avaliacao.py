@@ -36,7 +36,7 @@ def multiplicador_por_pd(pd_produto: float) -> float:
     return FAIXAS_MULTIPLICADOR[-1][1]
 
 
-def limite_maximo_cliente(cliente: Cliente, parametros: ParametrosModelo) -> float:
+def calcular_limite_maximo_cliente(cliente: Cliente, parametros: ParametrosModelo) -> float:
     """Calcula o teto operacional individual antes da otimização.
 
     O limite é determinado pelo mínimo entre o limite máximo global e o limite baseado no risco,

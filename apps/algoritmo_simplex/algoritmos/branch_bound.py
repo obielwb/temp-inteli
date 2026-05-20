@@ -7,7 +7,7 @@ import heapq
 import numpy as np
 
 from modelos import Cliente, ParametrosModelo
-from avaliacao import limite_maximo_cliente, avaliar_rentabilidade_por_cliente
+from avaliacao import calcular_limite_maximo_cliente, avaliar_rentabilidade_por_cliente
 
 def resolver_relaxacao_lp(clientes: list[Cliente], parametros: ParametrosModelo, bounds: list[tuple[float, float]]) -> tuple[float, list[float]]:
     """
@@ -108,7 +108,7 @@ def otimizar_branch_and_bound(clientes: list[Cliente], parametros: ParametrosMod
     # Bounds iniciais: (0, teto) para clientes viáveis, (0,0) para inviáveis
     initial_bounds = []
     for cliente in clientes:
-        teto = limite_maximo_cliente(cliente, parametros)
+        teto = calcular_limite_maximo_cliente(cliente, parametros)
         retorno = avaliar_rentabilidade_por_cliente(1.0, cliente, parametros).retorno_esperado
         if retorno <= 0 or teto < L_min:
             initial_bounds.append((0.0, 0.0))  # Cliente inviável

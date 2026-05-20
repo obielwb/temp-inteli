@@ -6,11 +6,11 @@ Fornece acesso conveniente às funções principais de cálculo de métricas e l
 
 from __future__ import annotations
 
-from avaliacao import avaliar_rentabilidade_por_cliente, limite_maximo_cliente, montar_resultados, multiplicador_por_pd
+from avaliacao import avaliar_rentabilidade_por_cliente, calcular_limite_maximo_cliente, montar_resultados, multiplicador_por_pd
 
 __all__ = [
     "avaliar_rentabilidade_por_cliente",
-    "limite_maximo_cliente",
+    "calcular_limite_maximo_cliente",
     "montar_resultados",
     "multiplicador_por_pd",
 ]

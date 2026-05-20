@@ -6,7 +6,7 @@ Resolve o problema de programação linear para maximizar retorno sujeito a rest
 from __future__ import annotations
 
 from modelos import Cliente, ParametrosModelo
-from avaliacao import limite_maximo_cliente, avaliar_rentabilidade_por_cliente
+from avaliacao import calcular_limite_maximo_cliente, avaliar_rentabilidade_por_cliente
 import numpy as np
 
 
@@ -53,7 +53,7 @@ def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo, ) ->
         linha[idx] = 1.0
         A.append(linha)
 
-        teto = limite_maximo_cliente(cliente, parametros) # renomear função para verbo
+        teto = calcular_limite_maximo_cliente(cliente, parametros)
         b.append(teto)
 
     # Restrição global de inadimplência financeira:
