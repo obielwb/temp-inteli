@@ -36,7 +36,7 @@ def multiplicador_por_pd(pd_produto: float) -> float:
     return FAIXAS_MULTIPLICADOR[-1][1]
 
 
-def limite_maximo_cliente(cliente: Cliente, parametros: ParametrosModelo) -> float:
+def calcular_limite_maximo_cliente(cliente: Cliente, parametros: ParametrosModelo) -> float:
     """Calcula o teto operacional individual antes da otimização.
 
     O limite é determinado pelo mínimo entre o limite máximo global e o limite baseado no risco,
@@ -57,12 +57,12 @@ def limite_maximo_cliente(cliente: Cliente, parametros: ParametrosModelo) -> flo
     return floor(teto / parametros.passo_limite) * parametros.passo_limite
 
 
-def calcular_metricas(
+def avaliar_rentabilidade_por_cliente(
     limite: float,
     cliente: Cliente,
     parametros: ParametrosModelo,
 ) -> AvaliacaoCliente:
-    """Calcula renda, perda e retorno esperados para um limite definido.
+    """Calcula renda, perda e retorno esperados para um limite definido e para um cliente definido.
 
     Args:
         limite: Limite de crédito proposto.
@@ -117,13 +117,10 @@ def montar_resultados(
 
     resultados: list[ResultadoCliente] = []
     for cliente, limite in zip(clientes, limites_otimos):
-        avaliacao = calcular_metricas(limite, cliente, parametros)
+        avaliacao = avaliar_rentabilidade_por_cliente(limite, cliente, parametros)
         resultados.append(
             ResultadoCliente(
-                token=cliente.token,
-                pd_produto=cliente.pd_produto,
-                capacidade_pagamento=cliente.capacidade_pagamento,
-                score_propensao_normalizado=cliente.score_propensao_contrato,
+                cliente=cliente,
                 limite_sugerido=float(round(limite, 2)),
                 renda_esperada=float(round(avaliacao.renda_esperada, 2)),
                 perda_esperada=float(round(avaliacao.perda_esperada, 2)),

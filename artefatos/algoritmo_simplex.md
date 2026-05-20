@@ -188,7 +188,7 @@ O `passo_limite` arredonda o teto individual para baixo. Ele não transforma, po
 
 ### 7.1. Métricas financeiras por cliente
 
-Para cada cliente e um limite candidato `L`, a função `calcular_metricas` calcula:
+Para cada cliente e um limite candidato `L`, a função `avaliar_rentabilidade` calcula:
 
 ```text
 ead = L * taxa_uso
@@ -223,7 +223,7 @@ maximizar Σ c_i * L_i
 Em que:
 
 - `L_i` é o limite sugerido para o cliente `i`;
-- `c_i` é o retorno esperado unitário do cliente, calculado por `calcular_metricas(1.0, cliente, parametros)`.
+- `c_i` é o retorno esperado unitário do cliente, calculado por `avaliar_rentabilidade_por_cliente(1.0, cliente, parametros)`.
 
 As restrições montadas em `otimizar_simplex` são:
 
