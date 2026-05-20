@@ -6,7 +6,7 @@ Resolve o problema de programação linear para maximizar retorno sujeito a rest
 from __future__ import annotations
 
 from modelos import Cliente, ParametrosModelo
-from avaliacao import limite_maximo_cliente, calcular_metricas
+from avaliacao import limite_maximo_cliente, avaliar_rentabilidade_por_cliente
 import numpy as np
 
 
@@ -28,7 +28,7 @@ def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo, ) ->
 
     # Calcula métricas unitárias para cada cliente (retorno e perda por real de limite)
     metricas_unitarias = [
-        calcular_metricas(
+        avaliar_rentabilidade_por_cliente(
             limite=1.0,
             cliente=cliente,
             parametros=parametros,
@@ -53,7 +53,7 @@ def otimizar_simplex(clientes: list[Cliente], parametros: ParametrosModelo, ) ->
         linha[idx] = 1.0
         A.append(linha)
 
-        teto = limite_maximo_cliente(cliente, parametros)
+        teto = limite_maximo_cliente(cliente, parametros) # renomear função para verbo
         b.append(teto)
 
     # Restrição global de inadimplência financeira:
@@ -151,7 +151,7 @@ def simplex(c, A, b):
     # Extrai a solução: variáveis básicas têm valor na última coluna
     x = np.zeros(n)
     for coluna in range(n):
-        coluna_tableau = tableau[:m, coluna]
+        coluna_tableau = tableau[:m, coluna]  
         linhas_unitarias = np.where(np.isclose(coluna_tableau, 1.0, atol=1e-9))[0]
         if len(linhas_unitarias) != 1:
             continue  # Não é básica

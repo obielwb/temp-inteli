@@ -16,7 +16,7 @@ COLUNAS_OBRIGATORIAS = {
 }
 
 
-def float_decimal(valor: Any) -> float:
+def decimal_para_float(valor: Any) -> float:
     """Converte números com ponto ou vírgula decimal para float.
 
     Args:
@@ -94,12 +94,12 @@ def pre_processar(linhas: Iterable[Mapping[str, Any]]) -> list[Cliente]:
     registros = [
         linha
         for linha in linhas
-        if all(_tem_valor(linha.get(coluna)) for coluna in COLUNAS_OBRIGATORIAS)
+        if all(_nao_nulo_nao_vazio(linha.get(coluna)) for coluna in COLUNAS_OBRIGATORIAS)
     ]
 
     # Extrai propensões para normalização
     propensoes = [
-        float_decimal(linha["propensao_contratacao"])
+        decimal_para_float(linha["propensao_contratacao"])
         for linha in registros
     ]
     propensoes_normalizadas = _normalizar_minmax(propensoes)
@@ -109,15 +109,15 @@ def pre_processar(linhas: Iterable[Mapping[str, Any]]) -> list[Cliente]:
         clientes.append(
             Cliente(
                 token=str(linha["token"]),
-                pd_produto=float_decimal(linha["probabilidade_inadimplencia"]),
-                capacidade_pagamento=float_decimal(linha["capacidade_pagamento"]),
+                pd_produto=decimal_para_float(linha["probabilidade_inadimplencia"]),
+                capacidade_pagamento=decimal_para_float(linha["capacidade_pagamento"]),
                 score_propensao_contrato=propensao,
             )
         )
     return clientes
 
 
-def _tem_valor(valor: Any) -> bool:
+def _nao_nulo_nao_vazio(valor: Any) -> bool:
     """Verifica se um valor é considerado válido (não nulo e não vazio)."""
     return valor is not None and str(valor).strip() != ""
 
@@ -131,44 +131,6 @@ def _normalizar_minmax(valores: list[float]) -> list[float]:
     if minimo == maximo:
         return [1.0] * len(valores)  # Se todos iguais, define como 1.0
     return [(v - minimo) / (maximo - minimo) for v in valores]
-
-
-def salvar_resultado_csv(resultado: ResultadoCarteira, caminho: str | Path) -> None:
-    """Salva os resultados da carteira em um arquivo CSV.
-
-    Args:
-        resultado: Resultado da otimização da carteira.
-        caminho: Caminho para o arquivo de saída.
-    """
-    import csv
-    from pathlib import Path
-
-    caminho = Path(caminho)
-    with caminho.open("w", newline="", encoding="utf-8") as arquivo:
-        writer = csv.writer(arquivo)
-        # Cabeçalho
-        writer.writerow([
-            "token",
-            "pd_produto",
-            "capacidade_pagamento",
-            "score_propensao_normalizado",
-            "limite_sugerido",
-            "renda_esperada",
-            "perda_esperada",
-            "retorno_esperado",
-        ])
-        # Dados
-        for cliente in resultado.clientes:
-            writer.writerow([
-                cliente.token,
-                cliente.pd_produto,
-                cliente.capacidade_pagamento,
-                cliente.score_propensao_normalizado,
-                cliente.limite_sugerido,
-                cliente.renda_esperada,
-                cliente.perda_esperada,
-                cliente.retorno_esperado,
-            ])
 
 
 def ler_clientes(caminho: str | Path) -> list[Cliente]:

@@ -49,10 +49,7 @@ class AvaliacaoCliente:
 class ResultadoCliente:
     """Representa a decisao final de um algoritmo para um cliente."""
 
-    token: str
-    pd_produto: float
-    capacidade_pagamento: float
-    score_propensao_normalizado: float
+    cliente: Cliente
     limite_sugerido: float
     renda_esperada: float
     perda_esperada: float

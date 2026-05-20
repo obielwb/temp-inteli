@@ -7,7 +7,7 @@ import heapq
 import numpy as np
 
 from modelos import Cliente, ParametrosModelo
-from avaliacao import limite_maximo_cliente, calcular_metricas
+from avaliacao import limite_maximo_cliente, avaliar_rentabilidade_por_cliente
 
 def resolver_relaxacao_lp(clientes: list[Cliente], parametros: ParametrosModelo, bounds: list[tuple[float, float]]) -> tuple[float, list[float]]:
     """
@@ -31,7 +31,7 @@ def resolver_relaxacao_lp(clientes: list[Cliente], parametros: ParametrosModelo,
     w = []  # Pesos (risco por unidade de limite)
     for cliente in clientes:
         # Calcula métricas unitárias (para L=1.0) para obter retorno e perda por real concedido
-        metricas_unitarias = calcular_metricas(1.0, cliente, parametros)
+        metricas_unitarias = avaliar_rentabilidade_por_cliente(1.0, cliente, parametros)
         peso_risco = metricas_unitarias.perda_esperada - parametros.baseline_inadimplencia_financeira
         c.append(metricas_unitarias.retorno_esperado)
         w.append(peso_risco)
@@ -109,7 +109,7 @@ def otimizar_branch_and_bound(clientes: list[Cliente], parametros: ParametrosMod
     initial_bounds = []
     for cliente in clientes:
         teto = limite_maximo_cliente(cliente, parametros)
-        retorno = calcular_metricas(1.0, cliente, parametros).retorno_esperado
+        retorno = avaliar_rentabilidade_por_cliente(1.0, cliente, parametros).retorno_esperado
         if retorno <= 0 or teto < L_min:
             initial_bounds.append((0.0, 0.0))  # Cliente inviável
         else:
