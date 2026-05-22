@@ -48,6 +48,12 @@
 
 &emsp; As principais bases consultadas foram ScienceDirect, Taylor & Francis, Federal Reserve Economic Research, Moody’s Analytics e mecanismos acadêmicos de busca. As principais consultas utilizadas foram: `"credit card limit optimization"`, `"credit limit adjustment optimization reinforcement learning"`, `"credit line management credit card business"`, `"risk-return optimization digital lending"`, `"credit card default prediction machine learning"` e `"probability of default credit card optimization"`. A seleção dos trabalhos considerou três critérios principais: proximidade com o problema de negócio, presença de modelagem quantitativa ou algoritmo de otimização e contribuição para a compreensão do equilíbrio entre risco, retorno e limite de crédito.
 
+## 3.1 Otimização de ajustes de limite com aprendizado por reforço
+
+&emsp; Alfonso-Sánchez et al. (2024) investigam o problema de ajuste de limites de cartão de crédito utilizando aprendizado por reforço. O estudo formula a decisão como um problema de otimização cujo objetivo é equilibrar dois interesses concorrentes: maximizar a receita da carteira e minimizar provisões ou perdas esperadas associadas ao risco de crédito. Para isso, os autores consideram ações como aumentar ou manter o limite atual de um cliente e utilizam uma estratégia de aprendizado offline, baseada em dados históricos e simulação de negócio, para treinar o agente de decisão. O trabalho também apresenta uso de valores de Shapley para interpretação das variáveis mais relevantes no simulador, o que reforça a preocupação com explicabilidade em decisões financeiras automatizadas (ALFONSO-SÁNCHEZ et al., 2024). 
+
+&emsp; O principal ponto positivo desse estudo é sua forte aderência ao problema de decisão em cartões de crédito, pois trata diretamente de ajustes de limite e da relação entre lucro esperado e risco. Além disso, a abordagem é moderna e mostra como técnicas de inteligência artificial podem ser exploradas em problemas bancários com objetivos conflitantes. Como limitação para o presente projeto, o uso de aprendizado por reforço aumenta a complexidade metodológica, exige uma estrutura robusta de simulação e se distancia da proposta deste trabalho, que busca uma formulação mais simples, linear, interpretável e compatível com o escopo de pesquisa operacional do módulo.
+
 
 
 ## 4. RESULTADOS
