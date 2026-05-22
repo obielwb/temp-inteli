@@ -43,7 +43,11 @@
 
 
 ## 3. TRABALHOS RELACIONADOS
-*(Seção a ser preenchida pelo grupo)*
+
+&emsp; Para fundamentar a modelagem proposta, foram pesquisados trabalhos relacionados à otimização de limites de crédito, gestão de linhas de crédito em cartões, predição de inadimplência e otimização risco-retorno em contextos financeiros. A busca foi realizada com foco em estudos recentes, priorizando artigos científicos e publicações técnicas de fontes reconhecidas. Também foram considerados trabalhos mais antigos quando apresentavam relação direta com o problema de definição ótima de limite de crédito, especialmente por tratarem explicitamente de estratégias de otimização de linha de crédito.
+
+&emsp; As principais bases consultadas foram ScienceDirect, Taylor & Francis, Federal Reserve Economic Research, Moody’s Analytics e mecanismos acadêmicos de busca. As principais consultas utilizadas foram: `"credit card limit optimization"`, `"credit limit adjustment optimization reinforcement learning"`, `"credit line management credit card business"`, `"risk-return optimization digital lending"`, `"credit card default prediction machine learning"` e `"probability of default credit card optimization"`. A seleção dos trabalhos considerou três critérios principais: proximidade com o problema de negócio, presença de modelagem quantitativa ou algoritmo de otimização e contribuição para a compreensão do equilíbrio entre risco, retorno e limite de crédito.
+
 
 
 ## 4. RESULTADOS
