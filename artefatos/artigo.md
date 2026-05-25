@@ -54,6 +54,12 @@
 
 &emsp; O principal ponto positivo desse estudo é sua forte aderência ao problema de decisão em cartões de crédito, pois trata diretamente de ajustes de limite e da relação entre lucro esperado e risco. Além disso, a abordagem é moderna e mostra como técnicas de inteligência artificial podem ser exploradas em problemas bancários com objetivos conflitantes. Como limitação para o presente projeto, o uso de aprendizado por reforço aumenta a complexidade metodológica, exige uma estrutura robusta de simulação e se distancia da proposta deste trabalho, que busca uma formulação mais simples, linear, interpretável e compatível com o escopo de pesquisa operacional do módulo.
 
+## 3.2 Política dinâmica ótima de limite de cartão
+
+&emsp; Licari et al. (2021) propõem uma abordagem baseada em Processo de Decisão de Markov para determinar políticas dinâmicas de limite de cartão de crédito. O estudo utiliza scores comportamentais e saldos como estados do sistema, permitindo segmentar clientes por risco e comportamento de uso ao longo do tempo. A lógica do trabalho é avaliar como diferentes decisões de limite podem impactar a rentabilidade esperada da carteira em períodos futuros, considerando a transição dos clientes entre estados de risco e saldo (LICARI et al., 2021).
+
+&emsp; A contribuição central desse trabalho está em tratar a política de limite como uma decisão dinâmica, e não apenas como uma decisão pontual. Isso é relevante porque o comportamento do cliente pode mudar ao longo do tempo, alterando tanto o retorno esperado quanto a exposição ao risco. O ponto positivo é a visão longitudinal da decisão de crédito, com integração entre comportamento, risco e rentabilidade. Por outro lado, a principal limitação para o presente projeto é a complexidade da modelagem dinâmica. Como o objetivo deste trabalho é desenvolver uma solução inicial de otimização linear para definição de limites pré-aprovados, a abordagem por Processo de Decisão de Markov serve mais como referência conceitual do que como estrutura metodológica diretamente adotada.
+
 
 
 ## 4. RESULTADOS
